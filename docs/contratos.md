@@ -52,3 +52,18 @@ Chave das mensagens: a rede (DC04, uma partição por rede). 3 partições, rete
 | `GET /health` | aberto | estado do Redis |
 
 Sem chave ou com chave inválida: `401`.
+
+## Cenários (tabela `cenario`, P2)
+
+O motor de simulação lê em cada ciclo o cenário com `ativo = true` da sua rede. Sem nenhum ativo, usa os valores da configuração (`simmap.veiculos`). Os parâmetros são JSON e qualquer campo pode faltar:
+
+| Campo | Por omissão | Efeito |
+|---|---|---|
+| `veiculos` | `simmap.veiculos` | número de veículos em circulação |
+| `atrasoMedioS` | 0 | atraso (s) para onde os veículos tendem |
+| `variacaoAtrasoS` | 12 | variação aleatória máxima do atraso por ciclo (s) |
+| `velocidade` | 1.0 | fator de velocidade ao longo da forma |
+| `linhasSuspensas` | `[]` | `route_id` sem serviço: os veículos mudam para outras linhas |
+| `atrasoExtraLinhas` | `{}` | atraso adicional por `route_id`, em segundos |
+
+Cenários de exemplo da Guimabus: `normal` (ativo), `hora-de-ponta`, `perturbacao-linha` e `carga-rnf13` (300 veículos). Para mudar: `./scripts/cenario.sh <nome>`.
