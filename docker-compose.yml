@@ -123,5 +123,15 @@ services:
     ports:
       - "8090:8080"
 
+  # Teste de carga do pipeline (RNF13, RNF14): ./scripts/teste_carga_pipeline.sh
+  carga-pipeline:
+    build: ./tests/carga/pipeline
+    profiles: ["testes"]
+    depends_on:
+      - kafka
+      - api
+    volumes:
+      - ./docs/evidencias:/saida
+
 volumes:
   pgdata:
