@@ -5,8 +5,8 @@
 1. Pega numa issue do board, atribui-ta e move-a para **In Progress**.
 2. Cria um ramo a partir de `main`: `<numero>-descricao-curta` (ex.: `12-gestor-fontes-validacao`).
 3. Commits pequenos, em português, no imperativo: `Valida coordenadas no gestor de fontes`.
-4. Abre um pull request com `Fecha #<numero>` na descrição. A CI tem de ficar verde.
-5. Pelo menos **uma pessoa revê** antes do merge (squash merge). Quem abriu o PR faz o merge.
+4. Abre um pull request com `Closes #<numero>` na descrição (tem de ser em inglês: o GitHub não reconhece "Fecha"). A CI tem de ficar verde.
+5. Pelo menos **uma pessoa revê** antes do merge. Só o João Soares faz merge em `main` (regra do repositório).
 6. Ao fechar, a issue passa para **Done** sozinha.
 
 Nunca fazer push direto para `main`.
