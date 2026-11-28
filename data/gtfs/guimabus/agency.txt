@@ -1,0 +1,2 @@
+agency_id,agency_name,agency_url,agency_timezone,agency_lang,agency_phone,agency_fare_url,agency_email
+GUI,GUIMABUS - EMPRESA TRANSP. DE GUIMARÃES UNIP LDA,https://guimabus.pt/,Europe/Lisbon,pt,253780800,,

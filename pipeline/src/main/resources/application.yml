@@ -1,0 +1,37 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: simmap-pipeline
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: 6379
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/${DB_NAME:simmap}
+    username: ${DB_USER:simmap}
+    password: ${DB_PASSWORD:simmap}
+
+camel:
+  springboot:
+    name: simmap-pipeline
+  component:
+    kafka:
+      brokers: ${KAFKA_BROKERS:localhost:29092}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+simmap:
+  rede: ${SIMMAP_REDE:guimabus}
+  gtfs-dir: ${GTFS_DIR:../data/gtfs}
+  # RNF13: alvo de 300 veículos com ciclo de 15 s. Começar com 30 e subir no teste de carga.
+  veiculos: ${SIMMAP_VEICULOS:30}
+  ciclo-ms: ${SIMMAP_CICLO_MS:15000}
+  atraso-max-s: ${SIMMAP_ATRASO_MAX_S:300}
+  pontos-por-ciclo: ${SIMMAP_PONTOS_POR_CICLO:6}
+  previsoes-por-veiculo: 3

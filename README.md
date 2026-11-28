@@ -1,0 +1,73 @@
+# SimMAP · protótipo (Momento 3)
+
+Simulador de dados de mobilidade em tempo real para o Minho Access Point (cliente: Pentágono Urbano).
+ACSI 2026/27, MEGSI, Universidade do Minho · grupo TP2-6: Carolina, Guilherme, João Reis, João Soares, Marcelo.
+
+O protótipo segue a arquitetura do relatório: **Pipes and Filters**, com **Apache Kafka** nos pipes e **Apache Camel** nos filtros (uma rota por filtro), o último estado em **Redis**, o histórico em **PostgreSQL + PostGIS** e a saída em **GTFS-Realtime** e numa API REST com chaves (DC01–DC12).
+
+## Arrancar (um comando, RNF19)
+
+Precisa de Docker Desktop.
+
+```bash
+cp .env.example .env          # opcional
+docker compose up --build
+```
+
+| O quê | Onde |
+|---|---|
+| App de demonstração (mapa) | http://localhost:8080 |
+| API (documentação interativa) | http://localhost:8000/docs |
+| Feed GTFS-RT, VehiclePositions | http://localhost:8000/gtfs-rt/guimabus/vehicle-positions (`?debug=true` para ler) |
+| Feed GTFS-RT, TripUpdates | http://localhost:8000/gtfs-rt/guimabus/trip-updates |
+| Saúde do pipeline | http://localhost:8081/actuator/health |
+| Kafka UI (opcional) | `docker compose --profile ferramentas up` → http://localhost:8090 |
+
+A API REST pede o cabeçalho `X-API-Key` (em desenvolvimento: `dev-key-simmap`). Sem chave, ou com uma chave errada, responde 401.
+
+Num Mac com Apple Silicon, a imagem `postgis/postgis` corre em emulação (mais lenta, mas funciona).
+
+## Como os dados passam
+
+```
+GTFS (data/gtfs)                                     ┌─► publicador ─► Redis ─► API: feed GTFS-RT, REST ─► app
+     │                                               │
+motor de simulação ─► posicoes.brutas ─► gestor de fontes ─► posicoes.normalizadas ─► calculador ─► estado.enriquecido
+(feed externo, M10) ─┘                        │                                                      │
+                                              └─► posicoes.rejeitadas (M12)                          └─► gravador ─► PostGIS
+```
+
+Os tópicos, o formato `EstadoVeiculo` e as chaves Redis estão em [docs/contratos.md](docs/contratos.md).
+
+## Estrutura
+
+| Pasta | Conteúdo | Tecnologia |
+|---|---|---|
+| `pipeline/` | Filtros: motor de simulação, gestor de fontes, calculador, publicador, gravador | Java 21, Spring Boot 3.3, Apache Camel 4.8 |
+| `api/` | Feed GTFS-RT e API REST com chaves | Python 3.12, FastAPI |
+| `frontend/` | App de demonstração com mapa | React 18, Leaflet |
+| `infra/` | Esquema da base de dados | PostgreSQL 16 + PostGIS |
+| `data/gtfs/guimabus/` | Rede de exemplo (Guimabus, Guimarães) | GTFS |
+| `docs/` | Contratos, tarefas, evidências dos testes | |
+| `scripts/` | Criação do repositório/board no GitHub e scripts de teste | bash |
+
+## Desenvolver uma parte sem Docker
+
+```bash
+docker compose up kafka kafka-init redis postgres        # infraestrutura
+cd pipeline && mvn spring-boot:run                       # Kafka em localhost:29092
+cd api && pip install -r requirements-dev.txt && uvicorn app.main:app --reload && python -m pytest
+cd frontend && npm install && npm run dev                # http://localhost:5173
+```
+
+## Estado
+
+| Parte | Estado |
+|---|---|
+| API (feed GTFS-RT, REST, chaves) | testes a passar (`pytest`: 6) |
+| Frontend | compila (`npm run build`) |
+| Lógica do pipeline (GTFS, motor, calculador, validador) | compilada e testada com os dados da Guimabus |
+| Rotas Camel, Redis, JDBC | escritas, **por compilar** (primeira issue do Sprint 0) |
+| Cenários, importador, feed externo, testes de RNF | issues no board |
+
+Tarefas e responsáveis: [docs/TAREFAS.md](docs/TAREFAS.md) e o board do GitHub. Regras de trabalho: [CONTRIBUTING.md](CONTRIBUTING.md).

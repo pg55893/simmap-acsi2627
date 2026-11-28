@@ -1,0 +1,74 @@
+import json
+import time
+
+import fakeredis
+import pytest
+from fastapi.testclient import TestClient
+from google.transit import gtfs_realtime_pb2 as rt
+
+from app.main import app, get_redis
+
+CHAVE = {"X-API-Key": "dev-key-simmap"}
+
+
+@pytest.fixture
+def r():
+    servidor = fakeredis.FakeRedis(decode_responses=True)
+    agora = int(time.time())
+    e = {
+        "rede": "guimabus", "veiculo": "V001", "viagem": "GUI1-1", "linha": "GUI1",
+        "latitude": 41.44, "longitude": -8.29, "instante": agora, "atraso": 45,
+        "previsoes": [{"paragem": "GUI543", "sequencia": 2, "chegadaPrevista": agora + 60}],
+        "origem": "simulado",
+    }
+    servidor.hset("estado:guimabus", "V001", json.dumps(e))
+    servidor.set("ciclo:guimabus", agora)
+    servidor.hset("previsoes:guimabus:GUI543", "V001", json.dumps(
+        {"veiculo": "V001", "linha": "GUI1", "viagem": "GUI1-1", "chegadaPrevista": agora + 60, "atraso": 45}))
+    app.dependency_overrides[get_redis] = lambda: servidor
+    yield servidor
+    app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def cliente(r):
+    return TestClient(app)
+
+
+def test_health(cliente):
+    assert cliente.get("/health").json()["estado"] == "ok"
+
+
+def test_api_sem_chave_devolve_401(cliente):
+    assert cliente.get("/api/redes/guimabus/veiculos").status_code == 401
+    assert cliente.get("/api/redes/guimabus/veiculos", headers={"X-API-Key": "errada"}).status_code == 401
+
+
+def test_veiculos_com_chave(cliente):
+    res = cliente.get("/api/redes/guimabus/veiculos", headers=CHAVE)
+    assert res.status_code == 200
+    assert res.json()["veiculos"][0]["veiculo"] == "V001"
+
+
+def test_previsoes_paragem(cliente):
+    res = cliente.get("/api/paragens/GUI543/previsoes", headers=CHAVE)
+    assert res.status_code == 200
+    assert res.json()["previsoes"][0]["veiculo"] == "V001"
+
+
+def test_feed_vehicle_positions_protobuf(cliente):
+    res = cliente.get("/gtfs-rt/guimabus/vehicle-positions")
+    assert res.headers["content-type"] == "application/x-protobuf"
+    feed = rt.FeedMessage()
+    feed.ParseFromString(res.content)
+    assert feed.header.gtfs_realtime_version == "2.0"
+    assert feed.entity[0].vehicle.position.latitude == pytest.approx(41.44)
+
+
+def test_feed_trip_updates(cliente):
+    feed = rt.FeedMessage()
+    feed.ParseFromString(cliente.get("/gtfs-rt/guimabus/trip-updates").content)
+    tu = feed.entity[0].trip_update
+    assert tu.trip.trip_id == "GUI1-1"
+    assert tu.delay == 45
+    assert tu.stop_time_update[0].stop_id == "GUI543"
