@@ -25,6 +25,13 @@ def r():
     servidor.set("ciclo:guimabus", agora)
     servidor.hset("previsoes:guimabus:GUI543", "V001", json.dumps(
         {"veiculo": "V001", "linha": "GUI1", "viagem": "GUI1-1", "chegadaPrevista": agora + 60, "atraso": 45}))
+    servidor.set("indicadores:guimabus", json.dumps({
+        "rede": "guimabus", "instante": agora, "janelaS": 300, "pontualMinS": -60, "pontualMaxS": 300,
+        "global": {"linha": "*", "nomeCurto": "rede", "cor": None, "observacoes": 4, "veiculos": 3,
+                   "atrasoMedioS": 172.5, "pontualidadePct": 75.0},
+        "linhas": [{"linha": "GUI1", "nomeCurto": "003", "cor": "339933", "observacoes": 2, "veiculos": 2,
+                    "atrasoMedioS": 300.0, "pontualidadePct": 50.0}],
+    }))
     app.dependency_overrides[get_redis] = lambda: servidor
     yield servidor
     app.dependency_overrides.clear()
@@ -84,3 +91,12 @@ def test_veiculo_que_saiu_de_circulacao_nao_aparece(cliente, r):
     feed = rt.FeedMessage()
     feed.ParseFromString(cliente.get("/gtfs-rt/guimabus/vehicle-positions").content)
     assert [e.id for e in feed.entity] == ["V001"]
+
+
+def test_indicadores(cliente):
+    assert cliente.get("/api/redes/guimabus/indicadores").status_code == 401
+    res = cliente.get("/api/redes/guimabus/indicadores", headers=CHAVE)
+    assert res.status_code == 200
+    assert res.json()["global"]["pontualidadePct"] == 75.0
+    assert res.json()["linhas"][0]["nomeCurto"] == "003"
+    assert cliente.get("/api/redes/outra/indicadores", headers=CHAVE).status_code == 404

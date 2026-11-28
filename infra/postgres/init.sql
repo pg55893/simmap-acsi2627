@@ -55,6 +55,20 @@ CREATE TABLE IF NOT EXISTS historico_estado (
 CREATE INDEX IF NOT EXISTS historico_rede_instante ON historico_estado (rede, instante);
 CREATE INDEX IF NOT EXISTS historico_posicao ON historico_estado USING GIST (posicao);
 
+-- P4 Indicadores: uma linha por linha de autocarro (e '*' para a rede) e por janela de 5 min
+CREATE TABLE IF NOT EXISTS indicador_linha (
+    id                BIGSERIAL PRIMARY KEY,
+    rede              TEXT NOT NULL,
+    linha             TEXT NOT NULL,
+    inicio            TIMESTAMPTZ NOT NULL,
+    fim               TIMESTAMPTZ NOT NULL,
+    observacoes       INTEGER NOT NULL,
+    veiculos          INTEGER NOT NULL,
+    atraso_medio_s    NUMERIC(8,1) NOT NULL,
+    pontualidade_pct  NUMERIC(5,1) NOT NULL
+);
+CREATE INDEX IF NOT EXISTS indicador_rede_fim ON indicador_linha (rede, fim);
+
 -- P5/P7 Chaves de API (M05). Guardar só o hash da chave (DC11: dados pessoais mínimos).
 CREATE TABLE IF NOT EXISTS chave_api (
     hash        TEXT PRIMARY KEY,
