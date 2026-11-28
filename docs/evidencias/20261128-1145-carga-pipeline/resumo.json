@@ -1,0 +1,21 @@
+{
+  "ciclos": 17,
+  "veiculos_min": 300,
+  "veiculos_media": 300,
+  "intervalo_medio_s": 15.0,
+  "ciclos_em_falta": 0,
+  "maior_sequencia_em_falta": 0,
+  "ciclos_incompletos_no_feed": 0,
+  "latencia_p50_s": 0.213,
+  "latencia_p95_s": 0.274,
+  "latencia_max_s": 0.274,
+  "pct_dentro_do_limite": 100.0,
+  "limite_s": 2.0,
+  "alvo_veiculos": 300,
+  "ciclo_s": 15.0,
+  "rnf13_cumpre": true,
+  "rnf14_cumpre": true,
+  "erros_leitura_feed": 0,
+  "minutos": 5.0,
+  "rede": "guimabus"
+}
