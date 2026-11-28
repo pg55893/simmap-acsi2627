@@ -25,14 +25,20 @@ CREATE TABLE IF NOT EXISTS linha (
     PRIMARY KEY (rede, id)
 );
 
--- P2 Cenários
+-- P2 Cenários: o motor de simulação lê o cenário ativo de cada rede em cada ciclo.
+-- Parâmetros (JSON): ver docs/contratos.md. Mudar de cenário: ./scripts/cenario.sh <nome>
 CREATE TABLE IF NOT EXISTS cenario (
     id          BIGSERIAL PRIMARY KEY,
     rede        TEXT NOT NULL REFERENCES rede(id),
     nome        TEXT NOT NULL,
+    descricao   TEXT,
     parametros  JSONB NOT NULL DEFAULT '{}'::jsonb,
-    criado_em   TIMESTAMPTZ NOT NULL DEFAULT now()
+    ativo       BOOLEAN NOT NULL DEFAULT FALSE,
+    criado_em   TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (rede, nome)
 );
+-- No máximo um cenário ativo por rede
+CREATE UNIQUE INDEX IF NOT EXISTS cenario_um_ativo_por_rede ON cenario (rede) WHERE ativo;
 
 -- P3 Gravador de histórico (sem FK para não travar a escrita no pipeline)
 CREATE TABLE IF NOT EXISTS historico_estado (
@@ -58,3 +64,15 @@ CREATE TABLE IF NOT EXISTS chave_api (
 );
 
 INSERT INTO rede (id, nome) VALUES ('guimabus', 'Guimabus (Guimarães)') ON CONFLICT DO NOTHING;
+
+-- Cenários de exemplo da Guimabus (linhas pelo route_id: GUI1 = linha 003, GUI2 = linha 004)
+INSERT INTO cenario (rede, nome, descricao, parametros, ativo) VALUES
+  ('guimabus', 'normal', 'Dia útil sem perturbações',
+   '{"veiculos": 30, "atrasoMedioS": 30, "variacaoAtrasoS": 12, "velocidade": 1.0}', TRUE),
+  ('guimabus', 'hora-de-ponta', 'Mais veículos, trânsito lento e atrasos maiores',
+   '{"veiculos": 60, "atrasoMedioS": 240, "variacaoAtrasoS": 25, "velocidade": 0.7}', FALSE),
+  ('guimabus', 'perturbacao-linha', 'Linha 003 cortada; linha 004 desviada com 10 min de atraso',
+   '{"veiculos": 30, "atrasoMedioS": 30, "variacaoAtrasoS": 12, "velocidade": 1.0, "linhasSuspensas": ["GUI1"], "atrasoExtraLinhas": {"GUI2": 600}}', FALSE),
+  ('guimabus', 'carga-rnf13', 'Teste de carga: 300 veículos (RNF13)',
+   '{"veiculos": 300, "atrasoMedioS": 30, "variacaoAtrasoS": 12, "velocidade": 1.0}', FALSE)
+ON CONFLICT (rede, nome) DO NOTHING;

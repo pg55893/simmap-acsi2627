@@ -6,23 +6,32 @@ import pt.uminho.simmap.pipeline.model.EstadoVeiculo;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 /**
  * Motor de simulação (P3): em cada ciclo move cada veículo ao longo da forma (shape) da sua viagem
- * e produz um {@link EstadoVeiculo} por veículo. Os cenários (P2) ainda não estão ligados:
- * ver issue "Motor: aplicar cenários (atrasos, perturbações)".
+ * e produz um {@link EstadoVeiculo} por veículo, segundo o cenário ativo (P2):
+ * número de veículos, velocidade, atraso médio, linhas suspensas e atraso extra por linha.
  */
 @Component
 public class MotorSimulacao {
 
+    /** Fração da diferença para o atraso-alvo corrigida em cada ciclo. */
+    private static final double APROXIMACAO = 0.2;
+    private static final int ATRASO_MIN = -60;
+
     private final GtfsRepositorio gtfs;
     private final String rede;
+    private final int veiculosPadrao;
     private final int atrasoMax;
     private final double pontosPorCiclo;
     private final Random aleatorio = new Random(42);
     private final List<Veiculo> frota = new ArrayList<>();
+    private int proximoId = 1;
 
     private static final class Veiculo {
         String id;
@@ -37,59 +46,99 @@ public class MotorSimulacao {
                           @Value("${simmap.veiculos}") int veiculos,
                           @Value("${simmap.atraso-max-s}") int atrasoMax,
                           @Value("${simmap.pontos-por-ciclo}") double pontosPorCiclo) {
-        this.gtfs = gtfs;
-        this.rede = rede;
-        this.atrasoMax = atrasoMax;
-        this.pontosPorCiclo = pontosPorCiclo;
-        for (int i = 1; i <= veiculos; i++) {
-            Veiculo v = new Veiculo();
-            v.id = String.format("V%03d", i);
-            novaViagem(v);
-            v.posicao = aleatorio.nextDouble() * Math.max(1, v.forma.size() - 1);
-            frota.add(v);
-        }
-    }
-
-    private void novaViagem(Veiculo v) {
-        List<GtfsRepositorio.Viagem> todas = gtfs.viagens();
-        if (todas.isEmpty()) {
+        if (gtfs.viagens().isEmpty()) {
             throw new IllegalStateException("GTFS sem viagens com forma: verificar simmap.gtfs-dir");
         }
-        v.viagem = todas.get(aleatorio.nextInt(todas.size()));
-        v.forma = gtfs.forma(v.viagem.forma());
-        v.posicao = 0;
-        v.atraso = 0;
+        this.gtfs = gtfs;
+        this.rede = rede;
+        this.veiculosPadrao = veiculos;
+        this.atrasoMax = atrasoMax;
+        this.pontosPorCiclo = pontosPorCiclo;
     }
 
-    /** Um ciclo de simulação: devolve o estado de toda a frota. */
-    public synchronized List<EstadoVeiculo> ciclo() {
+    public String rede() {
+        return rede;
+    }
+
+    /** Ciclo com o cenário por omissão. */
+    public List<EstadoVeiculo> ciclo() {
+        return ciclo(Cenario.padrao());
+    }
+
+    /** Um ciclo de simulação: devolve o estado de toda a frota segundo o cenário. */
+    public synchronized List<EstadoVeiculo> ciclo(Cenario cenario) {
+        ParametrosCenario p = cenario.parametros();
+        Set<String> suspensas = new HashSet<>(p.getLinhasSuspensas());
+        List<GtfsRepositorio.Viagem> disponiveis = gtfs.viagens().stream()
+                .filter(v -> !suspensas.contains(v.linha()))
+                .toList();
+        if (disponiveis.isEmpty()) {
+            frota.clear();
+            return List.of();
+        }
+        ajustarFrota(p.getVeiculos() == null ? veiculosPadrao : Math.max(0, p.getVeiculos()), disponiveis);
+
         long agora = Instant.now().getEpochSecond();
         List<EstadoVeiculo> estados = new ArrayList<>(frota.size());
         for (Veiculo v : frota) {
-            v.posicao += pontosPorCiclo * (0.6 + aleatorio.nextDouble() * 0.8);
-            if (v.posicao >= v.forma.size() - 1) {
-                novaViagem(v);
+            if (suspensas.contains(v.viagem.linha())) {
+                novaViagem(v, disponiveis);
             }
-            v.atraso = Math.max(-60, Math.min(atrasoMax, v.atraso + aleatorio.nextInt(25) - 12));
-
-            int i = (int) Math.floor(v.posicao);
-            int j = Math.min(i + 1, v.forma.size() - 1);
-            double f = v.posicao - i;
-            double[] a = v.forma.get(i);
-            double[] b = v.forma.get(j);
-
-            EstadoVeiculo e = new EstadoVeiculo();
-            e.setRede(rede);
-            e.setVeiculo(v.id);
-            e.setViagem(v.viagem.id());
-            e.setLinha(v.viagem.linha());
-            e.setLatitude(a[0] + (b[0] - a[0]) * f);
-            e.setLongitude(a[1] + (b[1] - a[1]) * f);
-            e.setInstante(agora);
-            e.setAtraso(v.atraso);
-            e.setOrigem("simulado");
-            estados.add(e);
+            v.posicao += pontosPorCiclo * p.getVelocidade() * (0.6 + aleatorio.nextDouble() * 0.8);
+            if (v.posicao >= v.forma.size() - 1) {
+                novaViagem(v, disponiveis);
+            }
+            int alvo = p.getAtrasoMedioS() + p.getAtrasoExtraLinhas().getOrDefault(v.viagem.linha(), 0);
+            int variacao = Math.max(0, p.getVariacaoAtrasoS());
+            int ruido = variacao == 0 ? 0 : aleatorio.nextInt(2 * variacao + 1) - variacao;
+            v.atraso += (int) Math.round((alvo - v.atraso) * APROXIMACAO) + ruido;
+            v.atraso = Math.max(ATRASO_MIN, Math.min(atrasoMax, v.atraso));
+            estados.add(estado(v, agora));
         }
         return estados;
+    }
+
+    private void ajustarFrota(int alvo, List<GtfsRepositorio.Viagem> disponiveis) {
+        while (frota.size() < alvo) {
+            Veiculo v = new Veiculo();
+            v.id = String.format("V%03d", proximoId++);
+            novaViagem(v, disponiveis);
+            v.posicao = aleatorio.nextDouble() * Math.max(1, v.forma.size() - 1);
+            frota.add(v);
+        }
+        Iterator<Veiculo> it = frota.listIterator(alvo);
+        while (it.hasNext()) {
+            it.next();
+            it.remove();
+        }
+        if (frota.isEmpty()) {
+            proximoId = 1;
+        }
+    }
+
+    private void novaViagem(Veiculo v, List<GtfsRepositorio.Viagem> disponiveis) {
+        v.viagem = disponiveis.get(aleatorio.nextInt(disponiveis.size()));
+        v.forma = gtfs.forma(v.viagem.forma());
+        v.posicao = 0;
+    }
+
+    private EstadoVeiculo estado(Veiculo v, long agora) {
+        int i = (int) Math.floor(v.posicao);
+        int j = Math.min(i + 1, v.forma.size() - 1);
+        double f = v.posicao - i;
+        double[] a = v.forma.get(i);
+        double[] b = v.forma.get(j);
+
+        EstadoVeiculo e = new EstadoVeiculo();
+        e.setRede(rede);
+        e.setVeiculo(v.id);
+        e.setViagem(v.viagem.id());
+        e.setLinha(v.viagem.linha());
+        e.setLatitude(a[0] + (b[0] - a[0]) * f);
+        e.setLongitude(a[1] + (b[1] - a[1]) * f);
+        e.setInstante(agora);
+        e.setAtraso(v.atraso);
+        e.setOrigem("simulado");
+        return e;
     }
 }

@@ -27,6 +27,20 @@ A API REST pede o cabeçalho `X-API-Key` (em desenvolvimento: `dev-key-simmap`).
 
 Num Mac com Apple Silicon, a imagem `postgis/postgis` corre em emulação (mais lenta, mas funciona).
 
+## Cenários
+
+O motor aplica o cenário ativo da rede no ciclo seguinte, sem reiniciar nada.
+
+```bash
+./scripts/cenario.sh                    # lista os cenários e mostra o ativo
+./scripts/cenario.sh hora-de-ponta      # 60 veículos, trânsito lento, ~4 min de atraso
+./scripts/cenario.sh perturbacao-linha  # linha 003 cortada, linha 004 com +10 min
+./scripts/cenario.sh carga-rnf13        # 300 veículos (teste RNF13)
+./scripts/cenario.sh normal
+```
+
+Os cenários estão na tabela `cenario` (parâmetros em [docs/contratos.md](docs/contratos.md)). Os de exemplo são criados na primeira vez que a base de dados arranca; se já tinhas o volume de uma versão anterior, recria-o com `docker compose down -v`.
+
 ## Como os dados passam
 
 ```
@@ -68,6 +82,7 @@ cd frontend && npm install && npm run dev                # http://localhost:5173
 | Frontend | compila (`npm run build`) |
 | Lógica do pipeline (GTFS, motor, calculador, validador) | compilada e testada com os dados da Guimabus |
 | Rotas Camel, Redis, JDBC | compilam na CI; falta ver a correr com Kafka (issue #2) |
-| Cenários, importador, feed externo, testes de RNF | issues no board |
+| Cenários (motor) | feito: `scripts/cenario.sh` (#6) |
+| Importador, feed externo, testes de RNF | issues no board |
 
 Tarefas e responsáveis: [docs/TAREFAS.md](docs/TAREFAS.md) e o board do GitHub. Regras de trabalho: [CONTRIBUTING.md](CONTRIBUTING.md).
