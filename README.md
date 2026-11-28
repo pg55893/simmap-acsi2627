@@ -41,6 +41,17 @@ O motor aplica o cenário ativo da rede no ciclo seguinte, sem reiniciar nada.
 
 Os cenários estão na tabela `cenario` (parâmetros em [docs/contratos.md](docs/contratos.md)). Os de exemplo são criados na primeira vez que a base de dados arranca; se já tinhas o volume de uma versão anterior, recria-o com `docker compose down -v`.
 
+## Teste de carga do pipeline (RNF13, RNF14)
+
+Com o sistema a correr (`docker compose up -d`):
+
+```bash
+./scripts/teste_carga_pipeline.sh 5     # ensaio de 5 min
+./scripts/teste_carga_pipeline.sh       # medição de 30 min para o relatório
+```
+
+Ativa o cenário `carga-rnf13` (300 veículos), mede o tempo desde o início de cada ciclo em `posicoes.brutas` até o feed GTFS-RT ter o ciclo completo e repõe o cenário anterior. Resultados (`resumo.md`, `ciclos.csv`, `latencia.png`) em `docs/evidencias/<data>-carga-pipeline/`.
+
 ## Como os dados passam
 
 ```
@@ -84,6 +95,7 @@ cd frontend && npm install && npm run dev                # http://localhost:5173
 | Rotas Camel, Redis, JDBC | compilam na CI; falta ver a correr com Kafka (issue #2) |
 | Cenários (motor) | feito: `scripts/cenario.sh` (#6) |
 | Indicadores de pontualidade (pipeline, API, app) | feito (#21) |
-| Importador, feed externo, testes de RNF | issues no board |
+| Teste de carga RNF13/RNF14 | ferramenta pronta, falta correr 30 min (#15) |
+| Importador, feed externo, outros testes de RNF | issues no board |
 
 Tarefas e responsáveis: [docs/TAREFAS.md](docs/TAREFAS.md) e o board do GitHub. Regras de trabalho: [CONTRIBUTING.md](CONTRIBUTING.md).
