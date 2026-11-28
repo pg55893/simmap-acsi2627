@@ -67,7 +67,7 @@ cd frontend && npm install && npm run dev                # http://localhost:5173
 | API (feed GTFS-RT, REST, chaves) | testes a passar (`pytest`: 6) |
 | Frontend | compila (`npm run build`) |
 | Lógica do pipeline (GTFS, motor, calculador, validador) | compilada e testada com os dados da Guimabus |
-| Rotas Camel, Redis, JDBC | escritas, **por compilar** (primeira issue do Sprint 0) |
+| Rotas Camel, Redis, JDBC | compilam na CI; falta ver a correr com Kafka (issue #2) |
 | Cenários, importador, feed externo, testes de RNF | issues no board |
 
 Tarefas e responsáveis: [docs/TAREFAS.md](docs/TAREFAS.md) e o board do GitHub. Regras de trabalho: [CONTRIBUTING.md](CONTRIBUTING.md).
