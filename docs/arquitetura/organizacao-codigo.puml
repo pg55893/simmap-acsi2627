@@ -1,0 +1,82 @@
+@startuml organizacao-codigo
+' Organização do código do protótipo (repositório simmap-acsi2627): módulos, pacotes e dependências.
+' Entre parênteses retos, os pacotes lógicos (P1–P7) que cada parte realiza.
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam packageStyle folder
+skinparam nodesep 35
+skinparam ranksep 60
+skinparam package {
+  BackgroundColor #EAF2FA
+  BorderColor #1F4E79
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1F4E79
+}
+skinparam database {
+  BackgroundColor #FFF6E5
+  BorderColor #E67E22
+}
+skinparam queue {
+  BackgroundColor #FFF6E5
+  BorderColor #E67E22
+}
+skinparam ArrowColor #44546A
+skinparam ArrowFontSize 15
+left to right direction
+
+package "frontend/  ·  React + Leaflet" as fe {
+  rectangle "App.jsx (mapa) [P4]\nIndicadores.jsx (painel) [P4]" as feC
+}
+
+package "api/  ·  Python, FastAPI" as api {
+  rectangle "main.py: endpoints e chaves [P5, P7]\ngtfs_rt.py: feed GTFS-RT [P5]\nestado.py: leitura do Redis [P4, P5]" as apiC
+}
+
+package "pipeline/  ·  Java, Spring Boot, Apache Camel" as pl {
+  package "routes" as routes {
+    rectangle "um filtro = uma rota Camel\nMotorSimulacaoRoute [P3]\nGestorFontesRoute [P6]\nCalculadorRoute [P3]\nPublicadorRoute [P5]\nGravadorRoute [P3]\nCalculadorIndicadoresRoute [P4]" as routesC
+  }
+  package "simulacao" as sim {
+    rectangle "GtfsRepositorio [P1]\nMotorSimulacao [P3]\nCenarioRepositorio [P2]" as simC
+  }
+  package "servicos" as serv {
+    rectangle "ValidadorPosicao [P6]\nCalculadorPrevisoes [P3]\nUltimoEstadoRepositorio [P5]\nHistoricoRepositorio [P3]" as servC
+  }
+  package "indicadores" as ind {
+    rectangle "CalculadorIndicadores [P4]\nIndicadoresRepositorio [P4]" as indC
+  }
+  package "model" as model {
+    rectangle "EstadoVeiculo, Previsao\n(formato comum, DC02)" as modelC
+  }
+}
+
+package "tests/carga/  ·  Python" as carga {
+  rectangle "medir.py, analise.py\n(RNF13, RNF14)" as cargaC
+}
+
+queue "Apache Kafka\n4 tópicos (pipes)" as kafka
+database "Redis\núltimo estado" as redis
+database "PostgreSQL + PostGIS\ninfra/postgres/init.sql" as pg
+folder "data/gtfs/guimabus" as gtfs
+
+fe ..> api : HTTP /api
+routes ..> sim : <<use>>
+routes ..> serv : <<use>>
+routes ..> ind : <<use>>
+sim ..> model : <<use>>
+serv ..> model : <<use>>
+ind ..> model : <<use>>
+routes --> kafka : consome e produz
+serv --> redis
+serv --> pg
+ind --> redis
+ind --> pg
+sim --> pg : cenário ativo
+sim --> gtfs : lê
+api --> redis : lê
+carga --> kafka : lê posicoes.brutas
+carga ..> api : lê o feed
+@enduml

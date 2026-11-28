@@ -1,0 +1,56 @@
+@startuml instalacao-prototipo
+' Diagrama de instalação do protótipo SimMAP (M3), a partir do docker-compose.yml
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam nodesep 40
+skinparam ranksep 55
+skinparam node {
+  BackgroundColor #EAF2FA
+  BorderColor #1F4E79
+}
+skinparam artifact {
+  BackgroundColor #FFFFFF
+  BorderColor #1F4E79
+}
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #1F4E79
+}
+skinparam ArrowColor #44546A
+skinparam ArrowFontSize 15
+
+node "Computador do utilizador" as pc <<device>> {
+  artifact "Navegador web\n(app de demonstração)" as nav
+}
+node "Sistema consumidor" as consumidor <<device>>
+
+node "Computador com Docker Engine" as host <<device>> {
+  node "Docker Compose · rede simmap" as compose <<executionEnvironment>> {
+    node "frontend\nnginx 1.27 · React + Leaflet\n:8080" as frontend <<container>>
+    node "api\nPython 3.12 · FastAPI\n:8000" as api <<container>>
+    node "pipeline\nJava 21 · Spring Boot · Apache Camel\n:8081 (saúde)" as pipeline <<container>> {
+      artifact "motor-simulacao\ngestor-fontes\ncalculador-previsoes\npublicador\ngravador-historico\nindicadores-*" as rotas <<rotas Camel>>
+    }
+    node "kafka\nApache Kafka 3.8 · KRaft\n:29092" as kafka <<container>> {
+      artifact "posicoes.brutas\nposicoes.normalizadas\nestado.enriquecido\nposicoes.rejeitadas" as topicos <<tópicos>>
+    }
+    node "kafka-init\n(cria os tópicos e termina)" as init <<container>>
+    node "redis\nRedis 7.4\n:6379" as redis <<container>>
+    node "postgres\nPostgreSQL 16 + PostGIS 3.4\n:5432" as postgres <<container>>
+  }
+  database "volume pgdata" as vol
+  artifact "data/gtfs\n(GTFS Guimabus)" as gtfs <<ficheiros>>
+}
+
+nav --> frontend : HTTP\n(página, /api, /gtfs-rt)
+consumidor --> api : HTTP · GTFS-RT\nREST/JSON + X-API-Key
+frontend --> api : HTTP\n(proxy)
+api --> redis : RESP\n(último estado)
+pipeline --> kafka : Kafka\n(produz e consome)
+pipeline --> redis : RESP
+pipeline --> postgres : JDBC
+pipeline ..> gtfs : leitura
+init ..> kafka : cria tópicos
+postgres ..> vol
+@enduml
