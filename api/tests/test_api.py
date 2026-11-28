@@ -72,3 +72,15 @@ def test_feed_trip_updates(cliente):
     assert tu.trip.trip_id == "GUI1-1"
     assert tu.delay == 45
     assert tu.stop_time_update[0].stop_id == "GUI543"
+
+
+def test_veiculo_que_saiu_de_circulacao_nao_aparece(cliente, r):
+    antigo = int(time.time()) - 600
+    r.hset("estado:guimabus", "V099", json.dumps({
+        "rede": "guimabus", "veiculo": "V099", "viagem": "GUI1-1", "linha": "GUI1",
+        "latitude": 41.44, "longitude": -8.29, "instante": antigo, "atraso": 0, "previsoes": [], "origem": "simulado"}))
+    ids = [v["veiculo"] for v in cliente.get("/api/redes/guimabus/veiculos", headers=CHAVE).json()["veiculos"]]
+    assert ids == ["V001"]
+    feed = rt.FeedMessage()
+    feed.ParseFromString(cliente.get("/gtfs-rt/guimabus/vehicle-positions").content)
+    assert [e.id for e in feed.entity] == ["V001"]

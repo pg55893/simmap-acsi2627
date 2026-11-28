@@ -51,7 +51,7 @@ Chave das mensagens: a rede (DC04, uma partição por rede). 3 partições, rete
 | `GET /api/paragens/{id}/previsoes?rede=` | `X-API-Key` | JSON com as próximas chegadas |
 | `GET /health` | aberto | estado do Redis |
 
-Sem chave ou com chave inválida: `401`.
+Sem chave ou com chave inválida: `401`. O feed e `/veiculos` só incluem veículos com estado até 60 s antes do último ciclo (`ESTADO_IDADE_MAX_S`): quem sai de circulação desaparece sem ser preciso limpar o Redis.
 
 ## Cenários (tabela `cenario`, P2)
 

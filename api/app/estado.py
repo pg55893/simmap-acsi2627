@@ -4,10 +4,21 @@ from typing import Any
 
 from redis import Redis
 
+from . import config
+
 
 def veiculos(r: Redis, rede: str) -> list[dict[str, Any]]:
-    dados = r.hgetall(f"estado:{rede}")
-    return sorted((json.loads(v) for v in dados.values()), key=lambda e: e["veiculo"])
+    """Último estado de cada veículo, sem os que deixaram de ser publicados.
+
+    Um veículo que sai de circulação (cenário com menos veículos ou linha suspensa) fica no hash do Redis;
+    só se devolvem os que têm estado com menos de ESTADO_IDADE_MAX_S em relação ao último ciclo.
+    """
+    dados = [json.loads(v) for v in r.hgetall(f"estado:{rede}").values()]
+    if not dados:
+        return []
+    referencia = ultimo_ciclo(r, rede) or max(e["instante"] for e in dados)
+    limite = referencia - config.ESTADO_IDADE_MAX_S
+    return sorted((e for e in dados if e["instante"] >= limite), key=lambda e: e["veiculo"])
 
 
 def ultimo_ciclo(r: Redis, rede: str) -> int | None:
