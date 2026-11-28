@@ -8,7 +8,7 @@ Este é o acordo entre quem escreve e quem lê cada pipe ou chave. Quem o mudar 
 |---|---|---|---|
 | `posicoes.brutas` | motor de simulação; conector do feed externo | gestor de fontes | EstadoVeiculo sem previsões |
 | `posicoes.normalizadas` | gestor de fontes | calculador de atrasos e previsões | EstadoVeiculo validado |
-| `estado.enriquecido` | calculador | publicador (grupo `publicador`); gravador (grupo `gravador`); calculador de indicadores | EstadoVeiculo com previsões |
+| `estado.enriquecido` | calculador | publicador (grupo `publicador`); gravador (grupo `gravador`); calculador de indicadores (grupo `indicadores`) | EstadoVeiculo com previsões |
 | `posicoes.rejeitadas` | gestor de fontes | (consola de administração) | mensagem original + cabeçalho `motivo` |
 
 Chave das mensagens: a rede (DC04, uma partição por rede). 3 partições, retenção 24 h.
@@ -40,6 +40,7 @@ Chave das mensagens: a rede (DC04, uma partição por rede). 3 partições, rete
 | `estado:{rede}` | hash | campo = veículo, valor = EstadoVeiculo JSON |
 | `ciclo:{rede}` | string | instante do último estado publicado |
 | `previsoes:{rede}:{paragem}` | hash | campo = veículo, valor = `{veiculo, linha, viagem, chegadaPrevista, atraso, instante}` |
+| `indicadores:{rede}` | string | JSON de indicadores (abaixo), atualizado a cada 15 s |
 
 ## API (porta 8000)
 
@@ -49,6 +50,7 @@ Chave das mensagens: a rede (DC04, uma partição por rede). 3 partições, rete
 | `GET /gtfs-rt/{rede}/trip-updates` | aberto | GTFS-RT protobuf |
 | `GET /api/redes/{rede}/veiculos` | `X-API-Key` | JSON com o último estado de cada veículo |
 | `GET /api/paragens/{id}/previsoes?rede=` | `X-API-Key` | JSON com as próximas chegadas |
+| `GET /api/redes/{rede}/indicadores` | `X-API-Key` | JSON de indicadores; 404 enquanto não houver dados |
 | `GET /health` | aberto | estado do Redis |
 
 Sem chave ou com chave inválida: `401`. O feed e `/veiculos` só incluem veículos com estado até 60 s antes do último ciclo (`ESTADO_IDADE_MAX_S`): quem sai de circulação desaparece sem ser preciso limpar o Redis.
@@ -67,3 +69,17 @@ O motor de simulação lê em cada ciclo o cenário com `ativo = true` da sua re
 | `atrasoExtraLinhas` | `{}` | atraso adicional por `route_id`, em segundos |
 
 Cenários de exemplo da Guimabus: `normal` (ativo), `hora-de-ponta`, `perturbacao-linha` e `carga-rnf13` (300 veículos). Para mudar: `./scripts/cenario.sh <nome>`.
+
+## Indicadores (calculador de indicadores, P4)
+
+Calculados sobre as observações de `estado.enriquecido` dos últimos 5 min (`simmap.indicadores.janela-s`). Uma observação é **pontual** se o atraso estiver entre −60 s e +300 s (`pontual-min-s`, `pontual-max-s`). As linhas vêm da menos para a mais pontual.
+
+```json
+{
+  "rede": "guimabus", "instante": 1797000000, "janelaS": 300, "pontualMinS": -60, "pontualMaxS": 300,
+  "global": { "linha": "*", "nomeCurto": "rede", "cor": null, "observacoes": 600, "veiculos": 30, "atrasoMedioS": 96.0, "pontualidadePct": 82.4 },
+  "linhas": [ { "linha": "GUI1", "nomeCurto": "003", "cor": "339933", "observacoes": 40, "veiculos": 2, "atrasoMedioS": 512.0, "pontualidadePct": 41.2 } ]
+}
+```
+
+Histórico: a cada 5 min é gravada uma linha por linha de autocarro (e `*` para a rede) na tabela `indicador_linha`.

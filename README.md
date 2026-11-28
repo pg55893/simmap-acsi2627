@@ -83,6 +83,7 @@ cd frontend && npm install && npm run dev                # http://localhost:5173
 | Lógica do pipeline (GTFS, motor, calculador, validador) | compilada e testada com os dados da Guimabus |
 | Rotas Camel, Redis, JDBC | compilam na CI; falta ver a correr com Kafka (issue #2) |
 | Cenários (motor) | feito: `scripts/cenario.sh` (#6) |
+| Indicadores de pontualidade (pipeline, API, app) | feito (#21) |
 | Importador, feed externo, testes de RNF | issues no board |
 
 Tarefas e responsáveis: [docs/TAREFAS.md](docs/TAREFAS.md) e o board do GitHub. Regras de trabalho: [CONTRIBUTING.md](CONTRIBUTING.md).

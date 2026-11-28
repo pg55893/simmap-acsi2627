@@ -34,10 +34,14 @@ public class GtfsRepositorio {
 
     public record PassagemParagem(String paragem, int sequencia, int chegadaSegundos) { }
 
+    /** Linha (routes.txt): nome curto (ex.: "003") e cor em hexadecimal sem '#'. */
+    public record Linha(String id, String nomeCurto, String nome, String cor) { }
+
     private final Map<String, Viagem> viagens = new LinkedHashMap<>();
     private final Map<String, List<double[]>> formas = new HashMap<>();
     private final Map<String, List<PassagemParagem>> horarios = new HashMap<>();
     private final Map<String, double[]> paragens = new HashMap<>();
+    private final Map<String, Linha> linhas = new HashMap<>();
 
     @Autowired
     public GtfsRepositorio(@Value("${simmap.gtfs-dir}") String gtfsDir,
@@ -63,6 +67,9 @@ public class GtfsRepositorio {
             lista.sort(Comparator.comparingDouble(p -> p[2]));
             formas.put(id, lista);
         });
+
+        ler(pasta.resolve("routes.txt"), c -> linhas.put(c.get("route_id"), new Linha(
+                c.get("route_id"), c.get("route_short_name"), c.get("route_long_name"), c.get("route_color"))));
 
         ler(pasta.resolve("stops.txt"), c -> paragens.put(c.get("stop_id"), new double[] {
                 Double.parseDouble(c.get("stop_lat")), Double.parseDouble(c.get("stop_lon"))}));
@@ -99,6 +106,11 @@ public class GtfsRepositorio {
 
     public List<PassagemParagem> horario(String viagem) {
         return horarios.getOrDefault(viagem, Collections.emptyList());
+    }
+
+    /** Linha pelo route_id; se não existir no GTFS devolve uma linha só com o id. */
+    public Linha linha(String id) {
+        return linhas.getOrDefault(id, new Linha(id, id, id, null));
     }
 
     public double[] paragem(String id) {

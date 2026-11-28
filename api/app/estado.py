@@ -30,3 +30,8 @@ def previsoes(r: Redis, rede: str, paragem: str, agora: int) -> list[dict[str, A
     dados = r.hgetall(f"previsoes:{rede}:{paragem}")
     lista = [json.loads(v) for v in dados.values()]
     return sorted((p for p in lista if p["chegadaPrevista"] >= agora), key=lambda p: p["chegadaPrevista"])
+
+
+def indicadores(r: Redis, rede: str) -> dict[str, Any] | None:
+    v = r.get(f"indicadores:{rede}")
+    return json.loads(v) if v is not None else None

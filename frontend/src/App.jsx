@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CircleMarker, MapContainer, Popup, TileLayer } from 'react-leaflet'
+import Indicadores from './Indicadores.jsx'
 
 // App de demonstração (P4): mostra no mapa o último estado publicado (API REST com chave).
 const REDE = import.meta.env.VITE_REDE ?? 'guimabus'
@@ -60,6 +61,7 @@ export default function App() {
           </CircleMarker>
         ))}
       </MapContainer>
+      <Indicadores rede={REDE} chave={CHAVE} />
     </div>
   )
 }

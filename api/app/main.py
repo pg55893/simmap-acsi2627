@@ -73,6 +73,15 @@ def listar_veiculos(rede: str, r: Redis = Depends(get_redis)):
     return {"rede": rede, "ultimoCiclo": estado.ultimo_ciclo(r, rede), "veiculos": estado.veiculos(r, rede)}
 
 
+@app.get("/api/redes/{rede}/indicadores", dependencies=[Depends(exigir_chave)])
+def indicadores_rede(rede: str, r: Redis = Depends(get_redis)):
+    """Pontualidade e atraso médio por linha nos últimos 5 min (calculador de indicadores)."""
+    dados = estado.indicadores(r, rede)
+    if dados is None:
+        raise HTTPException(status_code=404, detail="Ainda não há indicadores para esta rede")
+    return dados
+
+
 @app.get("/api/paragens/{paragem}/previsoes", dependencies=[Depends(exigir_chave)])
 def previsoes_paragem(paragem: str, rede: str = "guimabus", r: Redis = Depends(get_redis)):
     return {
