@@ -97,9 +97,17 @@ services:
     depends_on:
       redis:
         condition: service_healthy
+      postgres:
+        condition: service_healthy
     environment:
       REDIS_URL: redis://redis:6379/0
-      API_KEYS: ${API_KEYS:-dev-key-simmap}
+      # Chaves de API na tabela chave_api (M05, DC11). Gerir: ./scripts/chaves.sh
+      DB_HOST: postgres
+      DB_NAME: ${DB_NAME:-simmap}
+      DB_USER: ${DB_USER:-simmap}
+      DB_PASSWORD: ${DB_PASSWORD:-simmap}
+      CHAVES_CACHE_S: ${CHAVES_CACHE_S:-30}
+      API_KEYS_INICIAIS: ${API_KEYS_INICIAIS-dev-key-simmap}
     ports:
       - "8000:8000"
     restart: unless-stopped

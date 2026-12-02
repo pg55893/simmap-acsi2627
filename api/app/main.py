@@ -3,7 +3,9 @@
 - Feed GTFS-Realtime aberto: /gtfs-rt/{rede}/vehicle-positions e /gtfs-rt/{rede}/trip-updates
 - API REST/JSON com chave (cabeçalho X-API-Key, 401 se inválida): /api/...
 """
+import logging
 import time
+from contextlib import asynccontextmanager
 from functools import lru_cache
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Response
@@ -11,9 +13,24 @@ from fastapi.middleware.cors import CORSMiddleware
 from google.protobuf import text_format
 from redis import Redis
 
-from . import config, estado, gtfs_rt
+from . import chaves, config, estado, gtfs_rt
 
-app = FastAPI(title="SimMAP API", version="0.1.0")
+log = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def arranque(_app: FastAPI):
+    # Chaves de desenvolvimento (API_KEYS_INICIAIS). Sem PostgreSQL, a API arranca na mesma.
+    try:
+        novas = chaves.semear(get_validador().repositorio, config.API_KEYS_INICIAIS)
+        if novas:
+            log.info("%d chave(s) inicial(is) inserida(s) em chave_api", novas)
+    except chaves.ChavesIndisponiveis as e:
+        log.warning("Não foi possível semear as chaves iniciais: %s", e)
+    yield
+
+
+app = FastAPI(title="SimMAP API", version="0.1.0", lifespan=arranque)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=config.CORS_ORIGINS,
@@ -33,8 +50,23 @@ def get_redis() -> Redis:
     return _redis()
 
 
-def exigir_chave(x_api_key: str | None = Header(default=None)) -> str:
-    if not x_api_key or x_api_key not in config.API_KEYS:
+@lru_cache
+def get_validador() -> chaves.ValidadorChaves:
+    return chaves.ValidadorChaves(chaves.RepositorioPostgres.de_config(), config.CHAVES_CACHE_S)
+
+
+def exigir_chave(
+    x_api_key: str | None = Header(default=None),
+    validador: chaves.ValidadorChaves = Depends(get_validador),
+) -> str:
+    """M05: chave no cabeçalho X-API-Key, validada pelo hash na tabela chave_api."""
+    if not x_api_key:
+        raise HTTPException(status_code=401, detail="Chave de API inválida ou em falta")
+    try:
+        valida = validador.valida(x_api_key)
+    except chaves.ChavesIndisponiveis:
+        raise HTTPException(status_code=503, detail="Não foi possível validar a chave de API") from None
+    if not valida:
         raise HTTPException(status_code=401, detail="Chave de API inválida ou em falta")
     return x_api_key
 

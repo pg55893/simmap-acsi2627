@@ -3,3 +3,5 @@ uvicorn[standard]==0.54.0
 redis==8.2.0
 gtfs-realtime-bindings==3.0.0
 protobuf==7.36.1
+psycopg[binary]==3.3.9
+psycopg-pool==3.3.3
