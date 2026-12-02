@@ -53,7 +53,7 @@ Chave das mensagens: a rede (DC04, uma partição por rede). 3 partições, rete
 | `GET /api/redes/{rede}/indicadores` | `X-API-Key` | JSON de indicadores; 404 enquanto não houver dados |
 | `GET /health` | aberto | estado do Redis |
 
-Sem chave ou com chave inválida: `401`. O feed e `/veiculos` só incluem veículos com estado até 60 s antes do último ciclo (`ESTADO_IDADE_MAX_S`): quem sai de circulação desaparece sem ser preciso limpar o Redis.
+Sem chave, com chave inválida ou revogada: `401`. As chaves validam-se pelo hash SHA-256 na tabela `chave_api` (M05, DC11), com cache de `CHAVES_CACHE_S` (30 s): uma revogação vale ao fim desse tempo, no máximo. Se o PostgreSQL falhar, as chaves já vistas continuam aceites e as outras recebem `503`. Gerir chaves: `./scripts/chaves.sh`. O feed e `/veiculos` só incluem veículos com estado até 60 s antes do último ciclo (`ESTADO_IDADE_MAX_S`): quem sai de circulação desaparece sem ser preciso limpar o Redis.
 
 ## Cenários (tabela `cenario`, P2)
 
