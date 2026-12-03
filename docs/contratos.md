@@ -55,6 +55,14 @@ Chave das mensagens: a rede (DC04, uma partição por rede). 3 partições, rete
 
 Sem chave ou com chave inválida: `401`. O feed e `/veiculos` só incluem veículos com estado até 60 s antes do último ciclo (`ESTADO_IDADE_MAX_S`): quem sai de circulação desaparece sem ser preciso limpar o Redis.
 
+
+## Seleção e estado da fonte externa (#11)
+
+- `fonte:{rede}` seleciona a fonte `real` ou `simulado`. Sem valor, o motor usa a fonte simulada.
+- `fonte:circuito:{rede}` guarda o estado do circuito da fonte externa.
+- `fonte:alerta:{rede}` guarda o alerta de indisponibilidade, que é removido quando a leitura recupera ou quando a fonte externa é desativada.
+- `SIMMAP_FONTE_REAL_URL` configura o endereço do feed e `SIMMAP_FONTE_REAL_PERIODO_MS` define o intervalo entre leituras.
+
 ## Cenários (tabela `cenario`, P2)
 
 O motor de simulação lê em cada ciclo o cenário com `ativo = true` da sua rede. Sem nenhum ativo, usa os valores da configuração (`simmap.veiculos`). Os parâmetros são JSON e qualquer campo pode faltar:
