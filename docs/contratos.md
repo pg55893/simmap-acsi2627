@@ -83,3 +83,7 @@ Calculados sobre as observações de `estado.enriquecido` dos últimos 5 min (`s
 ```
 
 Histórico: a cada 5 min é gravada uma linha por linha de autocarro (e `*` para a rede) na tabela `indicador_linha`.
+
+## Progresso da forma (issue #5)
+
+`progressoForma` é um campo JSON opcional: índice fracionário, começando em zero, na lista ordenada de pontos da forma da viagem. Ex.: `3.5` é o meio do segmento entre os índices 3 e 4. O motor fornece-o; mensagens anteriores e fontes reais sem este campo continuam compatíveis. O calculador usa a projeção da posição na forma quando o progresso não existe; se houver projeções praticamente indistinguíveis em partes afastadas do percurso, não inventa previsões. O ETA é o instante atual + tempo de horário restante interpolado entre paragens + atraso atual, limitado ao futuro e à ordem das paragens. Esta é uma heurística do protótipo, não uma previsão calibrada.
