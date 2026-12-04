@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "rede": "guimabus",
+    "commit": "7041fa3fcaf674bf730e17325c179d329cdff6f2",
+    "amostras": 8,
+    "intervalo_s": 15,
+    "inicio": "2026-12-04 19:01",
+    "veiculos_min": 30,
+    "veiculos_max": 30
+  },
+  "veredicto": {
+    "erros": 0,
+    "erros_por_justificar": 0,
+    "avisos": 1,
+    "avisos_por_justificar": 0
+  },
+  "regras": [
+    {
+      "feed": "combinado",
+      "regra": "W003",
+      "gravidade": "WARNING",
+      "titulo": "ID in one feed missing from the other",
+      "amostras": 1,
+      "ocorrencias": 6,
+      "exemplos": [
+        "vehicle_id V014 is in VehiclePositions but not in TripUpdates feed",
+        "trip_id GUI1701-38 is in VehiclePositions but not in TripUpdates feed",
+        "vehicle_id V004 is in VehiclePositions but not in TripUpdates feed"
+      ],
+      "justificacao": "Um veículo no fim da viagem já não tem paragens à frente, por isso não tem TripUpdate (uma TripUpdate sem stop_time_update violaria a E041). O veículo continua no VehiclePositions."
+    }
+  ]
+}

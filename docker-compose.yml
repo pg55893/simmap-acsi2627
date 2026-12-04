@@ -133,5 +133,15 @@ services:
     volumes:
       - ./docs/evidencias:/saida
 
+  # Validação dos feeds GTFS-RT com o validador do MobilityData (issue #9): ./scripts/validar_gtfs_rt.sh
+  validador-gtfs-rt:
+    build: ./tests/gtfs-rt
+    profiles: ["testes"]
+    depends_on:
+      - api
+    volumes:
+      - ./data/gtfs:/gtfs:ro
+      - ./docs/evidencias:/saida
+
 volumes:
   pgdata:

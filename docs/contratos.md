@@ -55,6 +55,8 @@ Chave das mensagens: a rede (DC04, uma partição por rede). 3 partições, rete
 
 Sem chave ou com chave inválida: `401`. O feed e `/veiculos` só incluem veículos com estado até 60 s antes do último ciclo (`ESTADO_IDADE_MAX_S`): quem sai de circulação desaparece sem ser preciso limpar o Redis.
 
+O feed segue as regras do MobilityData GTFS-Realtime Validator (issue #9): o `header.timestamp` nunca é anterior ao de nenhuma entidade, as chegadas de paragens seguidas são estritamente crescentes (+1 s quando o horário repete a hora) e `schedule_relationship` vem sempre preenchido (`SCHEDULED`). Cada viagem tem no máximo um veículo. Validar: `./scripts/validar_gtfs_rt.sh`.
+
 ## Cenários (tabela `cenario`, P2)
 
 O motor de simulação lê em cada ciclo o cenário com `ativo = true` da sua rede. Sem nenhum ativo, usa os valores da configuração (`simmap.veiculos`). Os parâmetros são JSON e qualquer campo pode faltar:
