@@ -19,6 +19,11 @@ camel:
   component:
     kafka:
       brokers: ${KAFKA_BROKERS:localhost:29092}
+      # RNF10 (recuperação < 30 s, issue #12): quando o pipeline morre sem fechar os consumidores, o Kafka só
+      # entrega as partições ao pipeline relançado depois de dar os consumidores antigos por mortos. Com o valor
+      # por omissão (45 s) a recuperação medida foi de ~45 s; com 10 s fica limitada pelo arranque da JVM.
+      session-timeout-ms: ${KAFKA_SESSION_TIMEOUT_MS:10000}
+      heartbeat-interval-ms: ${KAFKA_HEARTBEAT_INTERVAL_MS:3000}
 
 management:
   endpoints:

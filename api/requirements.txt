@@ -1,4 +1,6 @@
 fastapi==0.165.0
+# fixada: a 1.46.0 (dependência do FastAPI) partia todos os pedidos com erro 500
+opentelemetry-api==1.46.1
 uvicorn[standard]==0.54.0
 redis==8.2.0
 gtfs-realtime-bindings==3.0.0
