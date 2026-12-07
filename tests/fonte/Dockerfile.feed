@@ -1,0 +1,6 @@
+# Feed GTFS-Realtime de laboratório (scripts/feed_externo_teste.py) para testar a fonte real (#11, #20).
+FROM python:3.12-slim
+RUN pip install --no-cache-dir gtfs-realtime-bindings==3.0.0 protobuf==7.36.1
+COPY scripts/feed_externo_teste.py /feed/feed_externo_teste.py
+EXPOSE 8765
+CMD ["python", "-u", "/feed/feed_externo_teste.py"]
