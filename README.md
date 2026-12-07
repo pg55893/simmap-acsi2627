@@ -91,6 +91,10 @@ Com o sistema a correr (`docker compose up -d`):
 
 Liga um feed GTFS-Realtime de laboratório (serviço `feed-teste`, com o veículo `LAB1`), troca a fonte para real e de volta pela API de gestão, desliga e religa o feed a meio (circuito aberto e alerta, e depois fechado) e confirma que o pipeline e a API não foram reiniciados. Resultados em `docs/evidencias/20-troca-fonte-<data>/`. Para usar o feed de um operador, definir `SIMMAP_FONTE_REAL_URL` no `.env`.
 
+## Demonstração
+
+`./scripts/preparar_demo.sh` arranca tudo (incluindo o Kafka UI e o feed de laboratório), repõe a fonte simulada e o cenário normal e mostra os separadores a abrir. Guião, plano B e perguntas prováveis em [docs/DEMO.md](docs/DEMO.md).
+
 ## Como os dados passam
 
 ```
