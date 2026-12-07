@@ -17,6 +17,7 @@ docker compose up --build
 | O quê | Onde |
 |---|---|
 | App de demonstração (mapa) | http://localhost:8080 |
+| Consola de gestão (cenário e fonte) | http://localhost:8080/consola (chave `dev-admin-simmap`) |
 | API (documentação interativa) | http://localhost:8000/docs |
 | Feed GTFS-RT, VehiclePositions | http://localhost:8000/gtfs-rt/guimabus/vehicle-positions (`?debug=true` para ler) |
 | Feed GTFS-RT, TripUpdates | http://localhost:8000/gtfs-rt/guimabus/trip-updates |
@@ -125,6 +126,7 @@ cd frontend && npm install && npm run dev                # http://localhost:5173
 | Indicadores de pontualidade (pipeline, API, app) | feito (#21) |
 | Paragens e próximas chegadas na app | feito (#10) |
 | Endpoints de gestão: cenário e fonte por rede | feito (#17) |
+| Consola de gestão | feito (#19) |
 | Teste de carga RNF13/RNF14 | ferramenta pronta, falta correr 30 min (#15) |
 | Validação GTFS-RT (validador oficial) | ferramenta e workflow prontos (#9) |
 | Importador, feed externo, outros testes de RNF | issues no board |
