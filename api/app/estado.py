@@ -27,9 +27,19 @@ def ultimo_ciclo(r: Redis, rede: str) -> int | None:
 
 
 def previsoes(r: Redis, rede: str, paragem: str, agora: int) -> list[dict[str, Any]]:
+    """Próximas chegadas à paragem, sem previsões antigas.
+
+    O hash previsoes:{rede}:{paragem} guarda a última previsão de cada veículo que passou por lá. Um veículo que
+    mudou de viagem ou saiu de circulação deixa lá a previsão antiga: só contam as escritas até
+    PREVISAO_IDADE_MAX_S antes do último ciclo.
+    """
     dados = r.hgetall(f"previsoes:{rede}:{paragem}")
     lista = [json.loads(v) for v in dados.values()]
-    return sorted((p for p in lista if p["chegadaPrevista"] >= agora), key=lambda p: p["chegadaPrevista"])
+    referencia = ultimo_ciclo(r, rede)
+    limite = (referencia - config.PREVISAO_IDADE_MAX_S) if referencia else None
+    validas = (p for p in lista
+               if p["chegadaPrevista"] >= agora and (limite is None or p.get("instante", referencia) >= limite))
+    return sorted(validas, key=lambda p: p["chegadaPrevista"])
 
 
 def indicadores(r: Redis, rede: str) -> dict[str, Any] | None:

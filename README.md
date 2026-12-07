@@ -113,6 +113,7 @@ cd frontend && npm install && npm run dev                # http://localhost:5173
 | Rotas Camel, Redis, JDBC | compilam na CI; falta ver a correr com Kafka (issue #2) |
 | Cenários (motor) | feito: `scripts/cenario.sh` (#6) |
 | Indicadores de pontualidade (pipeline, API, app) | feito (#21) |
+| Paragens e próximas chegadas na app | feito (#10) |
 | Teste de carga RNF13/RNF14 | ferramenta pronta, falta correr 30 min (#15) |
 | Validação GTFS-RT (validador oficial) | ferramenta e workflow prontos (#9) |
 | Importador, feed externo, outros testes de RNF | issues no board |

@@ -17,3 +17,25 @@ header span { font-size: 14px; opacity: 0.9; }
 .indicadores .barra { height: 8px; background: #eef1f4; border-radius: 4px; overflow: hidden; }
 .indicadores .barra span { display: block; height: 100%; }
 .indicadores .valor { text-align: right; font-variant-numeric: tabular-nums; }
+
+.interruptor { display: flex; align-items: center; gap: 4px; font-size: 14px; cursor: pointer; }
+
+.legenda-mapa { position: absolute; right: 12px; bottom: 24px; z-index: 1000; background: white; border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.25); padding: 8px 12px; font-size: 12px; line-height: 1.7; }
+.legenda-mapa .ponto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.legenda-mapa .ponto.paragem { background: white; border: 2px solid #1f4e79; width: 7px; height: 7px; }
+.legenda-mapa .dica { color: #5b6670; font-style: italic; }
+
+.chegadas { min-width: 280px; font-size: 13px; }
+.chegadas .paragem-id, .paragem-id { color: #5b6670; font-size: 11px; margin-bottom: 4px; }
+.chegadas .vazio { color: #5b6670; margin: 6px 0 0; }
+.chegadas ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.chegadas li { display: grid; grid-template-columns: 40px 1fr auto auto; gap: 6px; align-items: center; padding: 2px 0; }
+.chegadas .linha { color: white; border-radius: 4px; text-align: center; font-weight: 600; font-size: 12px; padding: 1px 0; }
+.chegadas .destino { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chegadas .quando { font-weight: 600; font-variant-numeric: tabular-nums; }
+.chegadas .atraso { color: #c0392b; font-size: 11px; }
+
+@media (max-width: 600px) {
+  .legenda-mapa { bottom: auto; top: 64px; }
+}

@@ -110,6 +110,10 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:-simmap}
       CHAVES_CACHE_S: ${CHAVES_CACHE_S:-30}
       API_KEYS_INICIAIS: ${API_KEYS_INICIAIS-dev-key-simmap}
+      # Paragens e linhas para a app de demonstração (até haver o importador GTFS → PostGIS, issue #7)
+      GTFS_DIR: /data/gtfs
+    volumes:
+      - ./data/gtfs:/data/gtfs:ro
     ports:
       - "8000:8000"
     restart: unless-stopped

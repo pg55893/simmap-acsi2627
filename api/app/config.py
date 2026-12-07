@@ -16,3 +16,7 @@ API_KEYS_INICIAIS = [k.strip() for k in os.getenv("API_KEYS_INICIAIS", "dev-key-
 CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:8080").split(",")]
 # Veículos sem estado novo há mais do que isto (em relação ao último ciclo) saem do feed e da API.
 ESTADO_IDADE_MAX_S = int(os.getenv("ESTADO_IDADE_MAX_S", "60"))
+# Pasta com as redes GTFS (uma subpasta por rede): paragens e linhas para a app de demonstração.
+GTFS_DIR = os.getenv("GTFS_DIR", str(__import__("pathlib").Path(__file__).resolve().parents[2] / "data" / "gtfs"))
+# Previsões gravadas há mais do que isto (em relação ao último ciclo) já não são mostradas.
+PREVISAO_IDADE_MAX_S = int(os.getenv("PREVISAO_IDADE_MAX_S", "60"))
