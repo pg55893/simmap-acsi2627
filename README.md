@@ -71,6 +71,17 @@ Com o sistema a correr (`docker compose up -d`):
 
 Ativa o cenário `carga-rnf13` (300 veículos), mede o tempo desde o início de cada ciclo em `posicoes.brutas` até o feed GTFS-RT ter o ciclo completo e repõe o cenário anterior. Resultados (`resumo.md`, `ciclos.csv`, `latencia.png`) em `docs/evidencias/<data>-carga-pipeline/`.
 
+## Teste de carga da API (RNF15)
+
+Com o sistema a correr, 50 consumidores simultâneos ([Locust](https://locust.io)) leem em ciclo o feed GTFS-RT e a API REST (veículos, previsões de uma paragem ao acaso, indicadores), com 0,5–1,5 s entre pedidos. Alvo: p95 < 1 s.
+
+```bash
+./scripts/teste_carga_api.sh 2     # ensaio de 2 min
+./scripts/teste_carga_api.sh       # medição de 10 min para o relatório
+```
+
+Ativa o cenário `carga-rnf13` (300 veículos, as respostas maiores) e no fim repõe o anterior. Resultados (`resumo.md`, `pedidos.csv`, `latencia.png`) em `docs/evidencias/<data>-carga-api/`.
+
 ## Validação do feed GTFS-RT (P5)
 
 Com o sistema a correr, valida VehiclePositions e TripUpdates com o [MobilityData GTFS-Realtime Validator](https://github.com/MobilityData/gtfs-realtime-validator) contra o GTFS da rede:
@@ -144,6 +155,7 @@ cd frontend && npm install && npm run dev                # http://localhost:5173
 | Indicação permanente da origem dos dados no mapa (RF24) | feito |
 | Teste de carga RNF13/RNF14 | ferramenta pronta, falta correr 30 min (#15) |
 | Validação GTFS-RT (validador oficial) | ferramenta e workflow prontos (#9) |
+| Teste de carga da API (RNF15) | ferramenta pronta (#16) |
 | Importador, feed externo, outros testes de RNF | issues no board |
 
 Tarefas e responsáveis: [docs/TAREFAS.md](docs/TAREFAS.md) e o board do GitHub. Regras de trabalho: [CONTRIBUTING.md](CONTRIBUTING.md).
