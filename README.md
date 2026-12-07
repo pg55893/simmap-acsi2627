@@ -60,6 +60,16 @@ Com o sistema a correr (`docker compose up -d`):
 
 Ativa o cenário `carga-rnf13` (300 veículos), mede o tempo desde o início de cada ciclo em `posicoes.brutas` até o feed GTFS-RT ter o ciclo completo e repõe o cenário anterior. Resultados (`resumo.md`, `ciclos.csv`, `latencia.png`) em `docs/evidencias/<data>-carga-pipeline/`.
 
+## Validação do feed GTFS-RT (P5)
+
+Com o sistema a correr, valida VehiclePositions e TripUpdates com o [MobilityData GTFS-Realtime Validator](https://github.com/MobilityData/gtfs-realtime-validator) contra o GTFS da rede:
+
+```bash
+./scripts/validar_gtfs_rt.sh        # 8 amostras de cada feed, 15 s entre elas (~2 min)
+```
+
+A primeira vez compila o validador (alguns minutos). Resultados (`resumo.md`, `resumo.json`, `validador.log`) em `docs/evidencias/<data>-validacao-gtfs-rt/`; as regras que não se corrigem têm a justificação em `tests/gtfs-rt/resumo.py`. Sem Docker na máquina: no GitHub, Actions → **Validação GTFS-RT** → *Run workflow*, e o resumo aparece na própria execução (também corre em cada PR que mexa na API, no pipeline ou no GTFS).
+
 ## Como os dados passam
 
 ```
@@ -104,6 +114,7 @@ cd frontend && npm install && npm run dev                # http://localhost:5173
 | Cenários (motor) | feito: `scripts/cenario.sh` (#6) |
 | Indicadores de pontualidade (pipeline, API, app) | feito (#21) |
 | Teste de carga RNF13/RNF14 | ferramenta pronta, falta correr 30 min (#15) |
+| Validação GTFS-RT (validador oficial) | ferramenta e workflow prontos (#9) |
 | Importador, feed externo, outros testes de RNF | issues no board |
 
 Tarefas e responsáveis: [docs/TAREFAS.md](docs/TAREFAS.md) e o board do GitHub. Regras de trabalho: [CONTRIBUTING.md](CONTRIBUTING.md).

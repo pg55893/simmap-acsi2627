@@ -93,6 +93,19 @@ class MotorCenariosTest {
     }
 
     @Test
+    void cadaViagemTemNoMaximoUmVeiculo() {
+        MotorSimulacao m = motor();
+        ParametrosCenario p = new ParametrosCenario();
+        p.setVeiculos(300);
+        p.setVelocidade(20.0);   // acaba viagens depressa para forçar muitas trocas de viagem
+        for (int i = 0; i < 30; i++) {
+            List<EstadoVeiculo> estados = m.ciclo(cenario(p));
+            long distintas = estados.stream().map(EstadoVeiculo::getViagem).distinct().count();
+            assertEquals(estados.size(), distintas, "ciclo " + i + ": viagem com mais de um veículo (E047)");
+        }
+    }
+
+    @Test
     void parametrosEmJsonComValoresPorOmissao() {
         CenarioRepositorio repo = new CenarioRepositorio(null);
         ParametrosCenario p = repo.ler("{\"veiculos\": 60, \"velocidade\": 0.7, \"linhasSuspensas\": [\"GUI1\"], \"novoCampo\": 1}");

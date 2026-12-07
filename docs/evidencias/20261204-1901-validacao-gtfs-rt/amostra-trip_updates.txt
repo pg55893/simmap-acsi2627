@@ -1,0 +1,1119 @@
+header {
+  gtfs_realtime_version: "2.0"
+  incrementality: FULL_DATASET
+  timestamp: 1796410896
+}
+entity {
+  id: "tu-V001"
+  trip_update {
+    trip {
+      trip_id: "GUI12-1"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI1"
+    }
+    stop_time_update {
+      stop_sequence: 5
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI1301"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 6
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI617"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 7
+      arrival {
+        time: 1796411076
+      }
+      stop_id: "GUI572"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V001"
+    }
+    timestamp: 1796410896
+    delay: 17
+  }
+}
+entity {
+  id: "tu-V002"
+  trip_update {
+    trip {
+      trip_id: "GUI157-3"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI3"
+    }
+    stop_time_update {
+      stop_sequence: 11
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI504"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 12
+      arrival {
+        time: 1796411076
+      }
+      stop_id: "GUI487"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 13
+      arrival {
+        time: 1796411136
+      }
+      stop_id: "GUI488"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V002"
+    }
+    timestamp: 1796410896
+    delay: 17
+  }
+}
+entity {
+  id: "tu-V003"
+  trip_update {
+    trip {
+      trip_id: "GUI4307-21"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI21"
+    }
+    stop_time_update {
+      stop_sequence: 39
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI866"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 40
+      arrival {
+        time: 1796411076
+      }
+      stop_id: "GUI868"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 41
+      arrival {
+        time: 1796411136
+      }
+      stop_id: "GUI1265"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V003"
+    }
+    timestamp: 1796410896
+    delay: -5
+  }
+}
+entity {
+  id: "tu-V004"
+  trip_update {
+    trip {
+      trip_id: "GUI2372-6"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI6"
+    }
+    stop_time_update {
+      stop_sequence: 19
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI319"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V004"
+    }
+    timestamp: 1796410896
+    delay: 9
+  }
+}
+entity {
+  id: "tu-V005"
+  trip_update {
+    trip {
+      trip_id: "GUI16-1"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI1"
+    }
+    stop_time_update {
+      stop_sequence: 14
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI588"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 15
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI590"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 16
+      arrival {
+        time: 1796411076
+      }
+      stop_id: "GUI633"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V005"
+    }
+    timestamp: 1796410896
+    delay: 2
+  }
+}
+entity {
+  id: "tu-V006"
+  trip_update {
+    trip {
+      trip_id: "GUI4325-22"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI22"
+    }
+    stop_time_update {
+      stop_sequence: 12
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI651"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 13
+      arrival {
+        time: 1796411076
+      }
+      stop_id: "GUI649"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 14
+      arrival {
+        time: 1796411136
+      }
+      stop_id: "GUI646"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V006"
+    }
+    timestamp: 1796410896
+    delay: 15
+  }
+}
+entity {
+  id: "tu-V007"
+  trip_update {
+    trip {
+      trip_id: "GUI2202-60"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI60"
+    }
+    stop_time_update {
+      stop_sequence: 2
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI626"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 3
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI627"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 4
+      arrival {
+        time: 1796411017
+      }
+      stop_id: "GUI543"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V007"
+    }
+    timestamp: 1796410896
+    delay: -2
+  }
+}
+entity {
+  id: "tu-V008"
+  trip_update {
+    trip {
+      trip_id: "GUI2487-12"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI12"
+    }
+    stop_time_update {
+      stop_sequence: 11
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI706"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 12
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI703"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 13
+      arrival {
+        time: 1796411076
+      }
+      stop_id: "GUI701"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V008"
+    }
+    timestamp: 1796410896
+    delay: 0
+  }
+}
+entity {
+  id: "tu-V009"
+  trip_update {
+    trip {
+      trip_id: "GUI416-5"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI5"
+    }
+    stop_time_update {
+      stop_sequence: 60
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI508"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 61
+      arrival {
+        time: 1796411017
+      }
+      stop_id: "GUI1468"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 62
+      arrival {
+        time: 1796411076
+      }
+      stop_id: "GUI771"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V009"
+    }
+    timestamp: 1796410896
+    delay: 14
+  }
+}
+entity {
+  id: "tu-V010"
+  trip_update {
+    trip {
+      trip_id: "GUI962-13"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI13"
+    }
+    stop_time_update {
+      stop_sequence: 8
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI678"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 9
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI730"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 10
+      arrival {
+        time: 1796411076
+      }
+      stop_id: "GUI731"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V010"
+    }
+    timestamp: 1796410896
+    delay: 15
+  }
+}
+entity {
+  id: "tu-V011"
+  trip_update {
+    trip {
+      trip_id: "GUI3465-3"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI3"
+    }
+    stop_time_update {
+      stop_sequence: 10
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI483"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 11
+      arrival {
+        time: 1796411076
+      }
+      stop_id: "GUI504"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 12
+      arrival {
+        time: 1796411136
+      }
+      stop_id: "GUI487"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V011"
+    }
+    timestamp: 1796410896
+    delay: 17
+  }
+}
+entity {
+  id: "tu-V012"
+  trip_update {
+    trip {
+      trip_id: "GUI3646-18"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI18"
+    }
+    stop_time_update {
+      stop_sequence: 37
+      arrival {
+        time: 1796410896
+      }
+      stop_id: "GUI774"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 38
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI794"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 39
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI795"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V012"
+    }
+    timestamp: 1796410896
+    delay: 16
+  }
+}
+entity {
+  id: "tu-V013"
+  trip_update {
+    trip {
+      trip_id: "GUI3630-18"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI18"
+    }
+    stop_time_update {
+      stop_sequence: 8
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI1532"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 9
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI1535"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 10
+      arrival {
+        time: 1796411017
+      }
+      stop_id: "GUI1536"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V013"
+    }
+    timestamp: 1796410896
+    delay: -4
+  }
+}
+entity {
+  id: "tu-V014"
+  trip_update {
+    trip {
+      trip_id: "GUI1701-38"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI38"
+    }
+    stop_time_update {
+      stop_sequence: 17
+      arrival {
+        time: 1796410896
+      }
+      stop_id: "GUI627"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 18
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI628"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 19
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI466_23"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V014"
+    }
+    timestamp: 1796410896
+    delay: 7
+  }
+}
+entity {
+  id: "tu-V015"
+  trip_update {
+    trip {
+      trip_id: "GUI1034-14"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI14"
+    }
+    stop_time_update {
+      stop_sequence: 7
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI555"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 8
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI556"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 9
+      arrival {
+        time: 1796411076
+      }
+      stop_id: "GUI557"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V015"
+    }
+    timestamp: 1796410896
+    delay: 12
+  }
+}
+entity {
+  id: "tu-V016"
+  trip_update {
+    trip {
+      trip_id: "GUI4263-39"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI39"
+    }
+    stop_time_update {
+      stop_sequence: 27
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI649"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 28
+      arrival {
+        time: 1796410957
+      }
+      stop_id: "GUI646"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 29
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI1273"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V016"
+    }
+    timestamp: 1796410896
+    delay: -4
+  }
+}
+entity {
+  id: "tu-V017"
+  trip_update {
+    trip {
+      trip_id: "GUI4078-3"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI3"
+    }
+    stop_time_update {
+      stop_sequence: 15
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI5"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 16
+      arrival {
+        time: 1796411076
+      }
+      stop_id: "GUI12"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 17
+      arrival {
+        time: 1796411136
+      }
+      stop_id: "GUI1114"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V017"
+    }
+    timestamp: 1796410896
+    delay: -4
+  }
+}
+entity {
+  id: "tu-V018"
+  trip_update {
+    trip {
+      trip_id: "GUI461-6"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI6"
+    }
+    stop_time_update {
+      stop_sequence: 18
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI1485"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 19
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI319"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V018"
+    }
+    timestamp: 1796410896
+    delay: -2
+  }
+}
+entity {
+  id: "tu-V019"
+  trip_update {
+    trip {
+      trip_id: "GUI3629-18"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI18"
+    }
+    stop_time_update {
+      stop_sequence: 34
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI779"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 35
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI777"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 36
+      arrival {
+        time: 1796411017
+      }
+      stop_id: "GUI776"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V019"
+    }
+    timestamp: 1796410896
+    delay: 12
+  }
+}
+entity {
+  id: "tu-V020"
+  trip_update {
+    trip {
+      trip_id: "GUI957-13"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI13"
+    }
+    stop_time_update {
+      stop_sequence: 31
+      arrival {
+        time: 1796410896
+      }
+      stop_id: "GUI1258"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 32
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI1261"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 33
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI558"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V020"
+    }
+    timestamp: 1796410896
+    delay: -1
+  }
+}
+entity {
+  id: "tu-V021"
+  trip_update {
+    trip {
+      trip_id: "GUI93-2"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI2"
+    }
+    stop_time_update {
+      stop_sequence: 2
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI543"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 3
+      arrival {
+        time: 1796411076
+      }
+      stop_id: "GUI544"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 4
+      arrival {
+        time: 1796411136
+      }
+      stop_id: "GUI545"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V021"
+    }
+    timestamp: 1796410896
+    delay: -1
+  }
+}
+entity {
+  id: "tu-V022"
+  trip_update {
+    trip {
+      trip_id: "GUI4504-42"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI42"
+    }
+    stop_time_update {
+      stop_sequence: 27
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI466_24"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V022"
+    }
+    timestamp: 1796410896
+    delay: -6
+  }
+}
+entity {
+  id: "tu-V023"
+  trip_update {
+    trip {
+      trip_id: "GUI1738-38"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI38"
+    }
+    stop_time_update {
+      stop_sequence: 7
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI729"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 8
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI678"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 9
+      arrival {
+        time: 1796411076
+      }
+      stop_id: "GUI730"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V023"
+    }
+    timestamp: 1796410896
+    delay: 10
+  }
+}
+entity {
+  id: "tu-V024"
+  trip_update {
+    trip {
+      trip_id: "GUI2172-55"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI55"
+    }
+    stop_time_update {
+      stop_sequence: 19
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI1203"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 20
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI51"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 21
+      arrival {
+        time: 1796411017
+      }
+      stop_id: "GUI52"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V024"
+    }
+    timestamp: 1796410896
+    delay: 9
+  }
+}
+entity {
+  id: "tu-V025"
+  trip_update {
+    trip {
+      trip_id: "GUI624-8"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI8"
+    }
+    stop_time_update {
+      stop_sequence: 18
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI582"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 19
+      arrival {
+        time: 1796410957
+      }
+      stop_id: "GUI632"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 20
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI578"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V025"
+    }
+    timestamp: 1796410896
+    delay: 14
+  }
+}
+entity {
+  id: "tu-V026"
+  trip_update {
+    trip {
+      trip_id: "GUI4297-21"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI21"
+    }
+    stop_time_update {
+      stop_sequence: 25
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI856"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 26
+      arrival {
+        time: 1796410957
+      }
+      stop_id: "GUI858"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 27
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI900"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V026"
+    }
+    timestamp: 1796410896
+    delay: -2
+  }
+}
+entity {
+  id: "tu-V027"
+  trip_update {
+    trip {
+      trip_id: "GUI1144-16"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI16"
+    }
+    stop_time_update {
+      stop_sequence: 67
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI543"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 68
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI544"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 69
+      arrival {
+        time: 1796411076
+      }
+      stop_id: "GUI624"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V027"
+    }
+    timestamp: 1796410896
+    delay: 3
+  }
+}
+entity {
+  id: "tu-V028"
+  trip_update {
+    trip {
+      trip_id: "GUI4455-17"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI17"
+    }
+    stop_time_update {
+      stop_sequence: 54
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI649"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 55
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI646"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 56
+      arrival {
+        time: 1796411017
+      }
+      stop_id: "GUI1273"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V028"
+    }
+    timestamp: 1796410896
+    delay: 0
+  }
+}
+entity {
+  id: "tu-V029"
+  trip_update {
+    trip {
+      trip_id: "GUI796-11"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI11"
+    }
+    stop_time_update {
+      stop_sequence: 46
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI591"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V029"
+    }
+    timestamp: 1796410896
+    delay: 15
+  }
+}
+entity {
+  id: "tu-V030"
+  trip_update {
+    trip {
+      trip_id: "GUI3929-45"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI45"
+    }
+    stop_time_update {
+      stop_sequence: 14
+      arrival {
+        time: 1796410956
+      }
+      stop_id: "GUI290"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 15
+      arrival {
+        time: 1796411016
+      }
+      stop_id: "GUI104"
+      schedule_relationship: SCHEDULED
+    }
+    stop_time_update {
+      stop_sequence: 16
+      arrival {
+        time: 1796411076
+      }
+      stop_id: "GUI1551"
+      schedule_relationship: SCHEDULED
+    }
+    vehicle {
+      id: "V030"
+    }
+    timestamp: 1796410896
+    delay: 15
+  }
+}

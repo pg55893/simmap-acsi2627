@@ -116,8 +116,22 @@ public class MotorSimulacao {
         }
     }
 
+    /**
+     * Escolhe uma viagem que nenhum outro veículo esteja a fazer: no GTFS-RT cada viagem tem um só veículo
+     * (regra E047 do validador). Só repete viagens se houver mais veículos do que viagens disponíveis.
+     */
     private void novaViagem(Veiculo v, List<GtfsRepositorio.Viagem> disponiveis) {
-        v.viagem = disponiveis.get(aleatorio.nextInt(disponiveis.size()));
+        Set<String> emUso = new HashSet<>();
+        for (Veiculo outro : frota) {
+            if (outro != v && outro.viagem != null) {
+                emUso.add(outro.viagem.id());
+            }
+        }
+        List<GtfsRepositorio.Viagem> livres = disponiveis.stream()
+                .filter(x -> !emUso.contains(x.id()))
+                .toList();
+        List<GtfsRepositorio.Viagem> escolha = livres.isEmpty() ? disponiveis : livres;
+        v.viagem = escolha.get(aleatorio.nextInt(escolha.size()));
         v.forma = gtfs.forma(v.viagem.forma());
         v.posicao = 0;
     }
