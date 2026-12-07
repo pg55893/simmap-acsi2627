@@ -1,0 +1,369 @@
+
+$ java -Xmx2g -jar /validador/validador.jar -gtfs /tmp/tmpmse8e01f/guimabus.zip -gtfsRealtimePath /tmp/tmpmse8e01f/vehicle_positions -sort name
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Starting batch processor...
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Reading GTFS data from /tmp/tmpmse8e01f/guimabus.zip...
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - guimabus.zip read in 0.373 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.validation.GtfsMetadata - Building GtfsMetadata for /tmp/tmpmse8e01f/guimabus.zip...
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.validation.GtfsMetadata - Processing trips and building trip shapes for /tmp/tmpmse8e01f/guimabus.zip...
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.validation.GtfsMetadata - Trips polylines processed for /tmp/tmpmse8e01f/guimabus.zip in 0.035 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.validation.GtfsMetadata - Repeated stop_ids for trips in stop_times.txt processed for /tmp/tmpmse8e01f/guimabus.zip in 0.008 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.validation.GtfsMetadata - Built GtfsMetadata for /tmp/tmpmse8e01f/guimabus.zip in 0.088 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Sorting GTFS-rt files by NAME...
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read VehiclePositions-2026-12-04T19-01-43Z.pb to byte array in 0.002 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded VehiclePositions-2026-12-04T19-01-43Z.pb protobuf in 0.008 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.21 seconds
+TimestampValidator - rule = 0.003 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed VehiclePositions-2026-12-04T19-01-43Z.pb in 0.229 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read VehiclePositions-2026-12-04T19-01-58Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded VehiclePositions-2026-12-04T19-01-58Z.pb protobuf in 0.001 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.008 seconds
+TimestampValidator - rule = 0.014 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed VehiclePositions-2026-12-04T19-01-58Z.pb in 0.025 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read VehiclePositions-2026-12-04T19-02-13Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded VehiclePositions-2026-12-04T19-02-13Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.007 seconds
+TimestampValidator - rule = 0.0 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed VehiclePositions-2026-12-04T19-02-13Z.pb in 0.009 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read VehiclePositions-2026-12-04T19-02-28Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded VehiclePositions-2026-12-04T19-02-28Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.002 seconds
+TimestampValidator - rule = 0.0 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed VehiclePositions-2026-12-04T19-02-28Z.pb in 0.003 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read VehiclePositions-2026-12-04T19-02-43Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded VehiclePositions-2026-12-04T19-02-43Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.009 seconds
+TimestampValidator - rule = 0.0 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed VehiclePositions-2026-12-04T19-02-43Z.pb in 0.01 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read VehiclePositions-2026-12-04T19-02-58Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded VehiclePositions-2026-12-04T19-02-58Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.002 seconds
+TimestampValidator - rule = 0.0 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed VehiclePositions-2026-12-04T19-02-58Z.pb in 0.002 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read VehiclePositions-2026-12-04T19-03-13Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded VehiclePositions-2026-12-04T19-03-13Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.008 seconds
+TimestampValidator - rule = 0.0 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed VehiclePositions-2026-12-04T19-03-13Z.pb in 0.009 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read VehiclePositions-2026-12-04T19-03-28Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded VehiclePositions-2026-12-04T19-03-28Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.004 seconds
+TimestampValidator - rule = 0.0 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed VehiclePositions-2026-12-04T19-03-28Z.pb in 0.004 seconds
+---------------------
+
+$ java -Xmx2g -jar /validador/validador.jar -gtfs /tmp/tmpmse8e01f/guimabus.zip -gtfsRealtimePath /tmp/tmpmse8e01f/trip_updates -sort name
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Starting batch processor...
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Reading GTFS data from /tmp/tmpmse8e01f/guimabus.zip...
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - guimabus.zip read in 0.327 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.validation.GtfsMetadata - Building GtfsMetadata for /tmp/tmpmse8e01f/guimabus.zip...
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.validation.GtfsMetadata - Processing trips and building trip shapes for /tmp/tmpmse8e01f/guimabus.zip...
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.validation.GtfsMetadata - Trips polylines processed for /tmp/tmpmse8e01f/guimabus.zip in 0.041 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.validation.GtfsMetadata - Repeated stop_ids for trips in stop_times.txt processed for /tmp/tmpmse8e01f/guimabus.zip in 0.008 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.validation.GtfsMetadata - Built GtfsMetadata for /tmp/tmpmse8e01f/guimabus.zip in 0.1 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Sorting GTFS-rt files by NAME...
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read TripUpdates-2026-12-04T19-01-43Z.pb to byte array in 0.001 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded TripUpdates-2026-12-04T19-01-43Z.pb protobuf in 0.008 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.0 seconds
+TimestampValidator - rule = 0.003 seconds
+StopTimeUpdateValidator - rule = 0.002 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed TripUpdates-2026-12-04T19-01-43Z.pb in 0.021 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read TripUpdates-2026-12-04T19-01-58Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded TripUpdates-2026-12-04T19-01-58Z.pb protobuf in 0.008 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.0 seconds
+TimestampValidator - rule = 0.012 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed TripUpdates-2026-12-04T19-01-58Z.pb in 0.021 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read TripUpdates-2026-12-04T19-02-13Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded TripUpdates-2026-12-04T19-02-13Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.0 seconds
+TimestampValidator - rule = 0.0 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed TripUpdates-2026-12-04T19-02-13Z.pb in 0.002 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read TripUpdates-2026-12-04T19-02-28Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded TripUpdates-2026-12-04T19-02-28Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.0 seconds
+TimestampValidator - rule = 0.0 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed TripUpdates-2026-12-04T19-02-28Z.pb in 0.001 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read TripUpdates-2026-12-04T19-02-43Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded TripUpdates-2026-12-04T19-02-43Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.0 seconds
+TimestampValidator - rule = 0.0 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed TripUpdates-2026-12-04T19-02-43Z.pb in 0.001 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read TripUpdates-2026-12-04T19-02-58Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded TripUpdates-2026-12-04T19-02-58Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.0 seconds
+TimestampValidator - rule = 0.0 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed TripUpdates-2026-12-04T19-02-58Z.pb in 0.001 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read TripUpdates-2026-12-04T19-03-13Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded TripUpdates-2026-12-04T19-03-13Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.0 seconds
+TimestampValidator - rule = 0.0 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed TripUpdates-2026-12-04T19-03-13Z.pb in 0.001 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read TripUpdates-2026-12-04T19-03-28Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded TripUpdates-2026-12-04T19-03-28Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.0 seconds
+TimestampValidator - rule = 0.0 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed TripUpdates-2026-12-04T19-03-28Z.pb in 0.001 seconds
+---------------------
+
+$ java -Xmx2g -jar /validador/validador.jar -gtfs /tmp/tmpmse8e01f/guimabus.zip -gtfsRealtimePath /tmp/tmpmse8e01f/combinado -sort name
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Starting batch processor...
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Reading GTFS data from /tmp/tmpmse8e01f/guimabus.zip...
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - guimabus.zip read in 0.302 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.validation.GtfsMetadata - Building GtfsMetadata for /tmp/tmpmse8e01f/guimabus.zip...
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.validation.GtfsMetadata - Processing trips and building trip shapes for /tmp/tmpmse8e01f/guimabus.zip...
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.validation.GtfsMetadata - Trips polylines processed for /tmp/tmpmse8e01f/guimabus.zip in 0.029 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.validation.GtfsMetadata - Repeated stop_ids for trips in stop_times.txt processed for /tmp/tmpmse8e01f/guimabus.zip in 0.011 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.validation.GtfsMetadata - Built GtfsMetadata for /tmp/tmpmse8e01f/guimabus.zip in 0.091 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Sorting GTFS-rt files by NAME...
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read Combinado-2026-12-04T19-01-43Z.pb to byte array in 0.001 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded Combinado-2026-12-04T19-01-43Z.pb protobuf in 0.008 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.185 seconds
+TimestampValidator - rule = 0.005 seconds
+StopTimeUpdateValidator - rule = 0.002 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed Combinado-2026-12-04T19-01-43Z.pb in 0.208 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read Combinado-2026-12-04T19-01-58Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded Combinado-2026-12-04T19-01-58Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.001 seconds
+VehicleValidator - rule = 0.004 seconds
+TimestampValidator - rule = 0.013 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed Combinado-2026-12-04T19-01-58Z.pb in 0.02 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read Combinado-2026-12-04T19-02-13Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded Combinado-2026-12-04T19-02-13Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.007 seconds
+TimestampValidator - rule = 0.0 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed Combinado-2026-12-04T19-02-13Z.pb in 0.01 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read Combinado-2026-12-04T19-02-28Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded Combinado-2026-12-04T19-02-28Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.002 seconds
+TimestampValidator - rule = 0.001 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed Combinado-2026-12-04T19-02-28Z.pb in 0.005 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read Combinado-2026-12-04T19-02-43Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded Combinado-2026-12-04T19-02-43Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.009 seconds
+TimestampValidator - rule = 0.0 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed Combinado-2026-12-04T19-02-43Z.pb in 0.011 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read Combinado-2026-12-04T19-02-58Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded Combinado-2026-12-04T19-02-58Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.002 seconds
+TimestampValidator - rule = 0.0 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed Combinado-2026-12-04T19-02-58Z.pb in 0.004 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read Combinado-2026-12-04T19-03-13Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded Combinado-2026-12-04T19-03-13Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.007 seconds
+TimestampValidator - rule = 0.0 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed Combinado-2026-12-04T19-03-13Z.pb in 0.01 seconds
+---------------------
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Read Combinado-2026-12-04T19-03-28Z.pb to byte array in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - Decoded Combinado-2026-12-04T19-03-28Z.pb protobuf in 0.0 seconds
+[main] INFO edu.usf.cutr.gtfsrtvalidator.lib.batch.BatchProcessor - 
+CrossFeedDescriptorValidator - rule = 0.0 seconds
+VehicleValidator - rule = 0.004 seconds
+TimestampValidator - rule = 0.0 seconds
+StopTimeUpdateValidator - rule = 0.0 seconds
+TripDescriptorValidator - rule = 0.0 seconds
+StopValidator - rule = 0.0 seconds
+FrequencyTypeZeroValidator - rule = 0.0 seconds
+FrequencyTypeOneValidator - rule = 0.0 seconds
+HeaderValidator - rule = 0.0 seconds
+Processed Combinado-2026-12-04T19-03-28Z.pb in 0.006 seconds
+---------------------

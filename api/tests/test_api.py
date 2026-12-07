@@ -100,3 +100,39 @@ def test_indicadores(cliente):
     assert res.json()["global"]["pontualidadePct"] == 75.0
     assert res.json()["linhas"][0]["nomeCurto"] == "003"
     assert cliente.get("/api/redes/outra/indicadores", headers=CHAVE).status_code == 404
+
+
+# Regras do GTFS-Realtime Validator (issue #9)
+from app import gtfs_rt  # noqa: E402
+
+
+def _estado(veiculo="V001", instante=1000, previsoes=None):
+    return {"rede": "guimabus", "veiculo": veiculo, "viagem": "GUI1-1", "linha": "GUI1",
+            "latitude": 41.44, "longitude": -8.29, "instante": instante, "atraso": 30,
+            "previsoes": previsoes or [{"paragem": "GUI543", "sequencia": 2, "chegadaPrevista": instante + 60}],
+            "origem": "simulado"}
+
+
+def test_cabecalho_nunca_anterior_as_entidades_e012():
+    estados = [_estado(instante=1000), _estado("V002", instante=1015)]
+    for feed in (gtfs_rt.vehicle_positions(estados, 1000), gtfs_rt.trip_updates(estados, 1000)):
+        assert feed.header.timestamp == 1015
+    assert gtfs_rt.vehicle_positions([], 990).header.timestamp == 990
+
+
+def test_chegadas_estritamente_crescentes_e022():
+    previsoes = [{"paragem": "C", "sequencia": 4, "chegadaPrevista": 1120},
+                 {"paragem": "A", "sequencia": 2, "chegadaPrevista": 1060},
+                 {"paragem": "B", "sequencia": 3, "chegadaPrevista": 1060}]
+    stus = gtfs_rt.trip_updates([_estado(previsoes=previsoes)], 1000).entity[0].trip_update.stop_time_update
+    assert [s.stop_sequence for s in stus] == [2, 3, 4]
+    assert [s.arrival.time for s in stus] == [1060, 1061, 1120]
+
+
+def test_schedule_relationship_preenchido_w009():
+    estados = [_estado()]
+    vp = gtfs_rt.vehicle_positions(estados, 1000).entity[0].vehicle
+    tu = gtfs_rt.trip_updates(estados, 1000).entity[0].trip_update
+    assert vp.trip.HasField("schedule_relationship") and tu.trip.HasField("schedule_relationship")
+    assert vp.trip.schedule_relationship == rt.TripDescriptor.SCHEDULED
+    assert all(s.HasField("schedule_relationship") for s in tu.stop_time_update)
