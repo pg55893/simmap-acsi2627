@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "rede": "guimabus",
+    "minutos": 10.0,
+    "consumidores": 50,
+    "espera_min_s": 0.5,
+    "espera_max_s": 1.5,
+    "cenario": "carga-rnf13",
+    "veiculos": 300,
+    "veiculos_fim": 300,
+    "inicio": "2026-12-07 18:34"
+  },
+  "resumo": {
+    "agregado": {
+      "pedido": "Aggregated",
+      "pedidos": 29615,
+      "falhas": 0,
+      "erros_pct": 0.0,
+      "rps": 49.37966708413623,
+      "p50_ms": 8.0,
+      "p95_ms": 25.0,
+      "p99_ms": 38.0,
+      "max_ms": 108.73533399990265
+    },
+    "pior_pedido": {
+      "pedido": "REST veiculos",
+      "pedidos": 4885,
+      "falhas": 0,
+      "erros_pct": 0.0,
+      "rps": 8.14518567300373,
+      "p50_ms": 14.0,
+      "p95_ms": 32.0,
+      "p99_ms": 46.0,
+      "max_ms": 108.73533399990265
+    },
+    "limite_ms": 1000,
+    "limite_erros_pct": 1.0,
+    "cumpre_p95": true,
+    "cumpre_erros": true,
+    "cumpre": true
+  },
+  "pedidos": [
+    {
+      "pedido": "GTFS-RT trip-updates",
+      "pedidos": 7434,
+      "falhas": 0,
+      "erros_pct": 0.0,
+      "rps": 12.395355228886332,
+      "p50_ms": 9.0,
+      "p95_ms": 26.0,
+      "p99_ms": 38.0,
+      "max_ms": 105.96958299993275
+    },
+    {
+      "pedido": "GTFS-RT vehicle-positions",
+      "pedidos": 7455,
+      "falhas": 0,
+      "erros_pct": 0.0,
+      "rps": 12.430370356651549,
+      "p50_ms": 8.0,
+      "p95_ms": 25.0,
+      "p99_ms": 38.0,
+      "max_ms": 94.02408300002207
+    },
+    {
+      "pedido": "REST indicadores",
+      "pedidos": 2467,
+      "falhas": 0,
+      "erros_pct": 0.0,
+      "rps": 4.113443818894617,
+      "p50_ms": 2.0,
+      "p95_ms": 14.0,
+      "p99_ms": 23.0,
+      "max_ms": 74.96616699995684
+    },
+    {
+      "pedido": "REST previsoes",
+      "pedidos": 7374,
+      "falhas": 0,
+      "erros_pct": 0.0,
+      "rps": 12.295312006700003,
+      "p50_ms": 1.0,
+      "p95_ms": 15.0,
+      "p99_ms": 27.0,
+      "max_ms": 92.03354100009165
+    },
+    {
+      "pedido": "REST veiculos",
+      "pedidos": 4885,
+      "falhas": 0,
+      "erros_pct": 0.0,
+      "rps": 8.14518567300373,
+      "p50_ms": 14.0,
+      "p95_ms": 32.0,
+      "p99_ms": 46.0,
+      "max_ms": 108.73533399990265
+    },
+    {
+      "pedido": "Aggregated",
+      "pedidos": 29615,
+      "falhas": 0,
+      "erros_pct": 0.0,
+      "rps": 49.37966708413623,
+      "p50_ms": 8.0,
+      "p95_ms": 25.0,
+      "p99_ms": 38.0,
+      "max_ms": 108.73533399990265
+    }
+  ]
+}
