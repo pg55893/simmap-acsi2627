@@ -76,6 +76,7 @@ export default function App() {
           <input type="checkbox" checked={mostrarParagens} onChange={(e) => setMostrarParagens(e.target.checked)} />
           Paragens
         </label>
+        <a className="ligacao-consola" href="/consola">Consola</a>
         {erro && <span className="erro">{erro}</span>}
       </header>
       <MapContainer center={GUIMARAES} zoom={13} style={{ height: '100%' }} preferCanvas>
