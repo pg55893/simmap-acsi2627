@@ -31,6 +31,15 @@ function Legenda({ zoom, paragensVisiveis }) {
   )
 }
 
+// RF24: indicação permanente da origem dos dados (DC02: campo origem de cada mensagem)
+function SeloOrigem({ veiculos }) {
+  const simulados = veiculos.some((v) => v.origem === 'simulado')
+  const reais = veiculos.some((v) => v.origem === 'real')
+  if (reais && simulados) return <span className="selo misto">dados simulados e reais</span>
+  if (reais) return <span className="selo real">dados reais · feed externo</span>
+  return <span className="selo">dados simulados</span>
+}
+
 function SeguirZoom({ aoMudar }) {
   useMapEvents({ zoomend: (e) => aoMudar(e.target.getZoom()) })
   return null
@@ -70,6 +79,7 @@ export default function App() {
     <div className="app">
       <header>
         <h1>SimMAP · {REDE}</h1>
+        <SeloOrigem veiculos={dados.veiculos} />
         <span>{dados.veiculos.length} veículos</span>
         <span>último ciclo: {ciclo}</span>
         <label className="interruptor">

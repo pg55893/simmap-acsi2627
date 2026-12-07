@@ -79,3 +79,9 @@ header a { color: white; font-size: 14px; }
 .estado-fonte dd { margin: 4px 0 0; }
 .rede { display: flex; gap: 24px; align-items: baseline; flex-wrap: wrap; font-size: 14px; }
 .rede .numero { font-size: 24px; font-weight: 700; color: #1f4e79; }
+
+/* RF24: origem dos dados sempre visível */
+.selo { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 8px;
+  border-radius: 4px; background: #f39c12; color: #1f2933; opacity: 1 !important; }
+.selo.real { background: #27ae60; color: white; }
+.selo.misto { background: #ffffff; color: #1f4e79; }
