@@ -81,6 +81,16 @@ Com o sistema a correr, valida VehiclePositions e TripUpdates com o [MobilityDat
 
 A primeira vez compila o validador (alguns minutos). Resultados (`resumo.md`, `resumo.json`, `validador.log`) em `docs/evidencias/<data>-validacao-gtfs-rt/`; as regras que não se corrigem têm a justificação em `tests/gtfs-rt/resumo.py`. Sem Docker na máquina: no GitHub, Actions → **Validação GTFS-RT** → *Run workflow*, e o resumo aparece na própria execução (também corre em cada PR que mexa na API, no pipeline ou no GTFS).
 
+## Teste da troca de fonte (RNF17, RF30)
+
+Com o sistema a correr (`docker compose up -d`):
+
+```bash
+./scripts/teste_troca_fonte.sh
+```
+
+Liga um feed GTFS-Realtime de laboratório (serviço `feed-teste`, com o veículo `LAB1`), troca a fonte para real e de volta pela API de gestão, desliga e religa o feed a meio (circuito aberto e alerta, e depois fechado) e confirma que o pipeline e a API não foram reiniciados. Resultados em `docs/evidencias/20-troca-fonte-<data>/`. Para usar o feed de um operador, definir `SIMMAP_FONTE_REAL_URL` no `.env`.
+
 ## Como os dados passam
 
 ```

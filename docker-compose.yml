@@ -86,7 +86,9 @@ services:
       SIMMAP_REDE: ${SIMMAP_REDE:-guimabus}
       SIMMAP_VEICULOS: ${SIMMAP_VEICULOS:-30}
       SIMMAP_CICLO_MS: ${SIMMAP_CICLO_MS:-15000}
-      SIMMAP_FONTE_REAL_URL: ${SIMMAP_FONTE_REAL_URL:-}
+      # Feed externo da fonte real (#11). Por omissão, o feed de laboratório (serviço feed-teste, perfil testes);
+      # para um operador real, definir SIMMAP_FONTE_REAL_URL no .env. Só é lido com a fonte real ativa.
+      SIMMAP_FONTE_REAL_URL: ${SIMMAP_FONTE_REAL_URL:-http://feed-teste:8765/vehicle-positions}
       SIMMAP_FONTE_REAL_PERIODO_MS: ${SIMMAP_FONTE_REAL_PERIODO_MS:-15000}
     volumes:
       - ./data/gtfs:/data/gtfs:ro
@@ -158,6 +160,15 @@ services:
     volumes:
       - ./data/gtfs:/gtfs:ro
       - ./docs/evidencias:/saida
+
+  # Feed GTFS-Realtime de laboratório com um veículo (LAB1), para testar a fonte real (#11, #20)
+  feed-teste:
+    build:
+      context: .
+      dockerfile: tests/fonte/Dockerfile.feed
+    profiles: ["testes"]
+    ports:
+      - "8765:8765"
 
 volumes:
   pgdata:
