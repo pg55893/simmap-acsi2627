@@ -153,6 +153,7 @@ public class MotorSimulacao {
         e.setInstante(agora);
         e.setAtraso(v.atraso);
         e.setOrigem("simulado");
+        e.setProgressoForma(v.posicao);
         return e;
     }
 }
