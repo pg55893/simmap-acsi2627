@@ -40,6 +40,9 @@ simmap:
   atraso-max-s: ${SIMMAP_ATRASO_MAX_S:300}
   pontos-por-ciclo: ${SIMMAP_PONTOS_POR_CICLO:6}
   previsoes-por-veiculo: 3
+  fonte-real:
+    url: ${SIMMAP_FONTE_REAL_URL:}
+    periodo-ms: ${SIMMAP_FONTE_REAL_PERIODO_MS:15000}
   indicadores:
     # Janela dos indicadores e critério de pontualidade (atraso entre -1 min e +5 min)
     janela-s: 300

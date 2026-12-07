@@ -86,6 +86,8 @@ services:
       SIMMAP_REDE: ${SIMMAP_REDE:-guimabus}
       SIMMAP_VEICULOS: ${SIMMAP_VEICULOS:-30}
       SIMMAP_CICLO_MS: ${SIMMAP_CICLO_MS:-15000}
+      SIMMAP_FONTE_REAL_URL: ${SIMMAP_FONTE_REAL_URL:-}
+      SIMMAP_FONTE_REAL_PERIODO_MS: ${SIMMAP_FONTE_REAL_PERIODO_MS:-15000}
     volumes:
       - ./data/gtfs:/data/gtfs:ro
     ports:
