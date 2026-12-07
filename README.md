@@ -137,6 +137,7 @@ cd frontend && npm install && npm run dev                # http://localhost:5173
 | Paragens e próximas chegadas na app | feito (#10) |
 | Endpoints de gestão: cenário e fonte por rede | feito (#17) |
 | Consola de gestão | feito (#19) |
+| Indicação permanente da origem dos dados no mapa (RF24) | feito |
 | Teste de carga RNF13/RNF14 | ferramenta pronta, falta correr 30 min (#15) |
 | Validação GTFS-RT (validador oficial) | ferramenta e workflow prontos (#9) |
 | Importador, feed externo, outros testes de RNF | issues no board |
