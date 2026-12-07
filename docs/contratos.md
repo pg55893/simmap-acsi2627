@@ -52,10 +52,14 @@ Chave das mensagens: a rede (DC04, uma partição por rede). 3 partições, rete
 | `GET /api/paragens/{id}/previsoes?rede=` | `X-API-Key` | JSON com as próximas chegadas: `{veiculo, linha, viagem, chegadaPrevista, atraso, instante, nomeCurto, cor, destino}`; sem previsões escritas há mais de 60 s antes do último ciclo (`PREVISAO_IDADE_MAX_S`) |
 | `GET /api/redes/{rede}/paragens` | `X-API-Key` | `{paragens: [{id, nome, latitude, longitude}]}`: só as servidas por alguma viagem (GTFS); 404 se a rede não existir |
 | `GET /api/redes/{rede}/linhas` | `X-API-Key` | `{linhas: [{id, nomeCurto, nome, cor}]}` (routes.txt) |
+| `GET /admin/redes/{rede}/cenario` | chave **admin** | `{rede, ativo, cenarios: [{nome, descricao, parametros, ativo}]}` |
+| `PUT /admin/redes/{rede}/cenario` | chave **admin** | corpo `{"nome": "hora-de-ponta"}` → `{rede, ativo}`; 404 se o cenário não existir |
+| `GET /admin/redes/{rede}/fonte` | chave **admin** | `{rede, fonte: "simulado"\|"real", circuito, alerta}` |
+| `PUT /admin/redes/{rede}/fonte` | chave **admin** | corpo `{"fonte": "real"}` → estado da fonte; 422 se não for `simulado` ou `real` |
 | `GET /api/redes/{rede}/indicadores` | `X-API-Key` | JSON de indicadores; 404 enquanto não houver dados |
 | `GET /health` | aberto | estado do Redis |
 
-Sem chave, com chave inválida ou revogada: `401`. As chaves validam-se pelo hash SHA-256 na tabela `chave_api` (M05, DC11), com cache de `CHAVES_CACHE_S` (30 s): uma revogação vale ao fim desse tempo, no máximo. Se o PostgreSQL falhar, as chaves já vistas continuam aceites e as outras recebem `503`. Gerir chaves: `./scripts/chaves.sh`. O feed e `/veiculos` só incluem veículos com estado até 60 s antes do último ciclo (`ESTADO_IDADE_MAX_S`): quem sai de circulação desaparece sem ser preciso limpar o Redis.
+Sem chave, com chave inválida ou revogada: `401`. As chaves validam-se pelo hash SHA-256 na tabela `chave_api` (M05, DC11), com cache de `CHAVES_CACHE_S` (30 s): uma revogação vale ao fim desse tempo, no máximo. Se o PostgreSQL falhar, as chaves já vistas continuam aceites e as outras recebem `503`. Gerir chaves: `./scripts/chaves.sh`. Nos endpoints `/admin` (#17, DC05), uma chave válida que não seja de administrador (coluna `admin` da tabela `chave_api`) recebe `403`; se o PostgreSQL dos cenários falhar, `503`. O feed e `/veiculos` só incluem veículos com estado até 60 s antes do último ciclo (`ESTADO_IDADE_MAX_S`): quem sai de circulação desaparece sem ser preciso limpar o Redis.
 
 O feed segue as regras do MobilityData GTFS-Realtime Validator (issue #9): o `header.timestamp` nunca é anterior ao de nenhuma entidade, as chegadas de paragens seguidas são estritamente crescentes (+1 s quando o horário repete a hora) e `schedule_relationship` vem sempre preenchido (`SCHEDULED`). Cada viagem tem no máximo um veículo. Validar: `./scripts/validar_gtfs_rt.sh`.
 

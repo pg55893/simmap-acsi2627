@@ -8,9 +8,11 @@ A API valida cada pedido contra a tabela, com uma cache curta em memória (`CHAV
 - se o PostgreSQL falhar, as chaves já vistas continuam a ser aceites com o último resultado conhecido,
   e as chaves nunca vistas recebem 503 (a API não fica presa à base de dados, DC06).
 
+Uma chave pode ser de administrador (coluna `admin`): só essas acedem aos endpoints de gestão /admin (#17).
+
 Administração (dentro do contentor da API, ou com ./scripts/chaves.sh):
 
-    python -m app.chaves criar <consumidor>   # mostra a chave nova uma única vez
+    python -m app.chaves criar <consumidor> [--admin]   # mostra a chave nova uma única vez
     python -m app.chaves listar
     python -m app.chaves revogar <início do hash>
 """
@@ -50,9 +52,14 @@ def gerar_chave() -> str:
     return "smp_" + secrets.token_urlsafe(32)
 
 
+# Papéis de uma chave ativa
+CONSUMIDOR = "consumidor"
+ADMIN = "admin"
+
+
 class Repositorio(Protocol):
-    def ativa(self, hash_: str) -> bool: ...
-    def inserir(self, hash_: str, consumidor: str) -> bool: ...
+    def papel(self, hash_: str) -> str | None: ...
+    def inserir(self, hash_: str, consumidor: str, admin: bool = False) -> bool: ...
     def revogar(self, prefixo: str) -> dict[str, Any]: ...
     def listar(self) -> list[dict[str, Any]]: ...
 
@@ -100,13 +107,24 @@ class RepositorioPostgres:
         except psycopg.Error as e:
             raise ChavesIndisponiveis(str(e)) from e
 
-    def ativa(self, hash_: str) -> bool:
-        return bool(self._executar("SELECT 1 FROM chave_api WHERE hash = %s AND ativa", (hash_,)))
+    def garantir_esquema(self) -> None:
+        """Bases de dados criadas antes do #17 não têm a coluna `admin` (o init.sql só corre num volume novo)."""
+        self._executar("ALTER TABLE chave_api ADD COLUMN IF NOT EXISTS admin BOOLEAN NOT NULL DEFAULT FALSE")
 
-    def inserir(self, hash_: str, consumidor: str) -> bool:
+    def papel(self, hash_: str) -> str | None:
+        linhas = self._executar("SELECT admin FROM chave_api WHERE hash = %s AND ativa", (hash_,))
+        if not linhas:
+            return None
+        return ADMIN if linhas[0][0] else CONSUMIDOR
+
+    def ativa(self, hash_: str) -> bool:
+        return self.papel(hash_) is not None
+
+    def inserir(self, hash_: str, consumidor: str, admin: bool = False) -> bool:
         return bool(self._executar(
-            "INSERT INTO chave_api (hash, consumidor) VALUES (%s, %s) ON CONFLICT (hash) DO NOTHING RETURNING hash",
-            (hash_, consumidor),
+            "INSERT INTO chave_api (hash, consumidor, admin) VALUES (%s, %s, %s) "
+            "ON CONFLICT (hash) DO NOTHING RETURNING hash",
+            (hash_, consumidor, admin),
         ))
 
     def revogar(self, prefixo: str) -> dict[str, Any]:
@@ -133,8 +151,10 @@ class RepositorioPostgres:
         return {"hash": h, "consumidor": consumidor}
 
     def listar(self) -> list[dict[str, Any]]:
-        linhas = self._executar("SELECT hash, consumidor, ativa, criada_em FROM chave_api ORDER BY criada_em, hash")
-        return [{"hash": h, "consumidor": c, "ativa": a, "criadaEm": t} for h, c, a, t in linhas]
+        linhas = self._executar(
+            "SELECT hash, consumidor, ativa, criada_em, admin FROM chave_api ORDER BY criada_em, hash")
+        return [{"hash": h, "consumidor": c, "ativa": a, "criadaEm": t, "admin": adm}
+                for h, c, a, t, adm in linhas]
 
     def fechar(self) -> None:
         if self._aberto:
@@ -143,17 +163,21 @@ class RepositorioPostgres:
 
 
 class ValidadorChaves:
-    """Valida chaves contra o repositório, com cache curta (positivos e negativos)."""
+    """Valida chaves contra o repositório, com cache curta (positivos e negativos). Guarda o papel da chave."""
 
     def __init__(self, repositorio: Repositorio, ttl_s: float, relogio: Callable[[], float] = time.monotonic):
         self.repositorio = repositorio
         self._ttl = ttl_s
         self._relogio = relogio
-        self._cache: dict[str, tuple[bool, float]] = {}
+        self._cache: dict[str, tuple[str | None, float]] = {}
         self._lock = threading.Lock()
 
     def valida(self, chave: str) -> bool:
         """True se a chave existe e está ativa. Levanta ChavesIndisponiveis se não houver como decidir."""
+        return self.papel(chave) is not None
+
+    def papel(self, chave: str) -> str | None:
+        """'admin' ou 'consumidor' se a chave estiver ativa, None se não. Levanta ChavesIndisponiveis."""
         h = hash_chave(chave)
         agora = self._relogio()
         with self._lock:
@@ -161,7 +185,7 @@ class ValidadorChaves:
         if em_cache is not None and em_cache[1] > agora:
             return em_cache[0]
         try:
-            resultado = self.repositorio.ativa(h)
+            resultado = self.repositorio.papel(h)
         except ChavesIndisponiveis:
             if em_cache is not None:
                 log.warning("Repositório de chaves indisponível: uso o último resultado conhecido")
@@ -180,9 +204,10 @@ class ValidadorChaves:
             self._cache.clear()
 
 
-def semear(repositorio: Repositorio, chaves: Iterable[str], consumidor: str = "desenvolvimento") -> int:
+def semear(repositorio: Repositorio, chaves: Iterable[str], consumidor: str = "desenvolvimento",
+           admin: bool = False) -> int:
     """Insere chaves conhecidas (ex.: a de desenvolvimento). Não reativa chaves já revogadas."""
-    return sum(repositorio.inserir(hash_chave(c), consumidor) for c in chaves)
+    return sum(repositorio.inserir(hash_chave(c), consumidor, admin) for c in chaves)
 
 
 def main(argv: list[str] | None = None, repositorio: Repositorio | None = None, saida=sys.stdout) -> int:
@@ -190,6 +215,7 @@ def main(argv: list[str] | None = None, repositorio: Repositorio | None = None, 
     sub = parser.add_subparsers(dest="comando", required=True)
     criar = sub.add_parser("criar", help="cria uma chave e mostra-a uma única vez")
     criar.add_argument("consumidor", help="quem vai usar a chave (ex.: app-demo, operador-x)")
+    criar.add_argument("--admin", action="store_true", help="chave de administrador (endpoints /admin)")
     sub.add_parser("listar", help="lista as chaves (só o início do hash)")
     revogar = sub.add_parser("revogar", help="revoga uma chave pelo início do hash")
     revogar.add_argument("prefixo", help=f"pelo menos {PREFIXO_MIN} caracteres do hash, como aparece em 'listar'")
@@ -199,14 +225,17 @@ def main(argv: list[str] | None = None, repositorio: Repositorio | None = None, 
     try:
         if args.comando == "criar":
             chave = gerar_chave()
-            repo.inserir(hash_chave(chave), args.consumidor)
-            print(f"Chave criada para '{args.consumidor}'. Guarda-a agora: não volta a ser mostrada.", file=saida)
+            repo.inserir(hash_chave(chave), args.consumidor, args.admin)
+            tipo = "de administrador " if args.admin else ""
+            print(f"Chave {tipo}criada para '{args.consumidor}'. Guarda-a agora: não volta a ser mostrada.",
+                  file=saida)
             print(chave, file=saida)
             print(f"hash: {hash_chave(chave)[:12]}…", file=saida)
         elif args.comando == "listar":
             for c in repo.listar():
                 estado = "ativa" if c["ativa"] else "revogada"
-                print(f"{c['hash'][:12]}  {estado:<8}  {c['criadaEm']}  {c['consumidor']}", file=saida)
+                papel = "admin" if c.get("admin") else ""
+                print(f"{c['hash'][:12]}  {estado:<8}  {papel:<5}  {c['criadaEm']}  {c['consumidor']}", file=saida)
         else:
             r = repo.revogar(args.prefixo)
             print(f"Chave {r['hash'][:12]}… de '{r['consumidor']}' revogada. "

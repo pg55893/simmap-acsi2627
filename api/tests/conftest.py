@@ -6,6 +6,7 @@ from app import chaves
 from app.main import app, get_validador
 
 CHAVE_DEV = "dev-key-simmap"
+CHAVE_ADMIN = "dev-admin-simmap"
 
 
 class RepositorioMemoria:
@@ -20,17 +21,22 @@ class RepositorioMemoria:
         if self.em_baixo:
             raise chaves.ChavesIndisponiveis("PostgreSQL em baixo (simulado)")
 
-    def ativa(self, hash_):
+    def papel(self, hash_):
         self._verificar()
         self.consultas += 1
         linha = self.linhas.get(hash_)
-        return bool(linha and linha["ativa"])
+        if not (linha and linha["ativa"]):
+            return None
+        return chaves.ADMIN if linha["admin"] else chaves.CONSUMIDOR
 
-    def inserir(self, hash_, consumidor):
+    def ativa(self, hash_):
+        return self.papel(hash_) is not None
+
+    def inserir(self, hash_, consumidor, admin=False):
         self._verificar()
         if hash_ in self.linhas:
             return False
-        self.linhas[hash_] = {"hash": hash_, "consumidor": consumidor, "ativa": True,
+        self.linhas[hash_] = {"hash": hash_, "consumidor": consumidor, "ativa": True, "admin": admin,
                               "criadaEm": datetime.now(timezone.utc)}
         return True
 
@@ -60,6 +66,7 @@ class Relogio:
 def repo_chaves():
     repo = RepositorioMemoria()
     chaves.semear(repo, [CHAVE_DEV])
+    chaves.semear(repo, [CHAVE_ADMIN], "administração", admin=True)
     return repo
 
 

@@ -74,7 +74,9 @@ CREATE TABLE IF NOT EXISTS chave_api (
     hash        TEXT PRIMARY KEY,
     consumidor  TEXT NOT NULL,
     ativa       BOOLEAN NOT NULL DEFAULT TRUE,
-    criada_em   TIMESTAMPTZ NOT NULL DEFAULT now()
+    criada_em   TIMESTAMPTZ NOT NULL DEFAULT now(),
+    -- Chave de administrador: acesso aos endpoints de gestão /admin (#17)
+    admin       BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 INSERT INTO rede (id, nome) VALUES ('guimabus', 'Guimabus (Guimarães)') ON CONFLICT DO NOTHING;
