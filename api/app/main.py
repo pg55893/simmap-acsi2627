@@ -13,7 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from google.protobuf import text_format
 from redis import Redis
 
-from . import chaves, config, estado, gtfs_rt
+from . import chaves, config, estado, gtfs_estatico, gtfs_rt
 
 log = logging.getLogger(__name__)
 
@@ -114,10 +114,41 @@ def indicadores_rede(rede: str, r: Redis = Depends(get_redis)):
     return dados
 
 
+def _rede_estatica(rede: str) -> gtfs_estatico.Rede:
+    try:
+        return gtfs_estatico.rede(rede)
+    except gtfs_estatico.RedeDesconhecida:
+        raise HTTPException(status_code=404, detail="Rede desconhecida") from None
+
+
+def _linha_json(linha: gtfs_estatico.Linha) -> dict:
+    return {"id": linha.id, "nomeCurto": linha.nome_curto, "nome": linha.nome, "cor": linha.cor}
+
+
+@app.get("/api/redes/{rede}/paragens", dependencies=[Depends(exigir_chave)])
+def paragens_rede(rede: str):
+    """Paragens servidas por alguma viagem da rede (GTFS), para o mapa da app de demonstração."""
+    return {"rede": rede, "paragens": _rede_estatica(rede).paragens}
+
+
+@app.get("/api/redes/{rede}/linhas", dependencies=[Depends(exigir_chave)])
+def linhas_rede(rede: str):
+    """Linhas da rede (route_id → nome curto, nome e cor), para mostrar "003" em vez de "GUI1"."""
+    return {"rede": rede, "linhas": [_linha_json(l) for l in _rede_estatica(rede).linhas.values()]}
+
+
 @app.get("/api/paragens/{paragem}/previsoes", dependencies=[Depends(exigir_chave)])
 def previsoes_paragem(paragem: str, rede: str = "guimabus", r: Redis = Depends(get_redis)):
-    return {
-        "rede": rede,
-        "paragem": paragem,
-        "previsoes": estado.previsoes(r, rede, paragem, int(time.time())),
-    }
+    """Próximas chegadas à paragem, com o nome curto, a cor da linha e o destino da viagem."""
+    lista = estado.previsoes(r, rede, paragem, int(time.time()))
+    try:
+        base = gtfs_estatico.rede(rede)
+    except gtfs_estatico.RedeDesconhecida:
+        base = None
+    if base is not None:
+        for p in lista:
+            linha = base.linhas.get(p.get("linha"))
+            p["nomeCurto"] = linha.nome_curto if linha else p.get("linha")
+            p["cor"] = linha.cor if linha else None
+            p["destino"] = base.destinos.get(p.get("viagem"), "")
+    return {"rede": rede, "paragem": paragem, "previsoes": lista}
