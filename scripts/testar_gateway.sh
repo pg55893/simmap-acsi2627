@@ -15,13 +15,19 @@ CHAVE_ADMIN="${CHAVE_ADMIN:-dev-admin-simmap}"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 CA="$TMP/simmap-ca.crt"
 
-echo "À espera do gateway..."
-for _ in $(seq 1 30); do
-  docker compose cp gateway:/data/caddy/pki/authorities/local/root.crt "$CA" >/dev/null 2>&1 \
-    && curl -s -o /dev/null --cacert "$CA" "$BASE/health" && break
+# Espera que o gateway tenha certificado e que a API responda 200 através dele (num arranque a frio a API demora
+# alguns segundos e, até lá, o gateway devolve 502).
+echo "À espera do gateway e da API..."
+pronto=""
+for _ in $(seq 1 60); do
+  if docker compose cp gateway:/data/caddy/pki/authorities/local/root.crt "$CA" >/dev/null 2>&1 \
+      && curl -sf -o /dev/null --cacert "$CA" "$BASE/health"; then
+    pronto=1; break
+  fi
   sleep 2
 done
 [ -s "$CA" ] || { echo "Sem certificado do gateway: está a correr? (docker compose up -d gateway)"; exit 1; }
+[ -n "$pronto" ] || echo "Aviso: a API não respondeu 200 em /health em 2 min; as verificações seguintes vão mostrar porquê."
 
 falhas=0
 linhas=()
