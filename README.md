@@ -23,7 +23,15 @@ docker compose up --build
 | Saúde do pipeline | http://localhost:8081/actuator/health |
 | Kafka UI (opcional) | `docker compose --profile ferramentas up` → http://localhost:8090 |
 
-A API REST pede o cabeçalho `X-API-Key` (em desenvolvimento: `dev-key-simmap`). Sem chave, ou com uma chave errada, responde 401.
+A API REST pede o cabeçalho `X-API-Key` (em desenvolvimento: `dev-key-simmap`). Sem chave, ou com uma chave errada ou revogada, responde 401. As chaves ficam na tabela `chave_api`, só com o hash (M05, DC11):
+
+```bash
+./scripts/chaves.sh criar app-demo      # mostra a chave nova uma única vez
+./scripts/chaves.sh listar              # início do hash, estado e consumidor
+./scripts/chaves.sh revogar 3f9a1c2b    # pelo início do hash; deixa de valer em até 30 s
+```
+
+A chave de desenvolvimento é inserida no arranque da API (`API_KEYS_INICIAIS` no `.env`; vazio em produção).
 
 Num Mac com Apple Silicon, a imagem `postgis/postgis` corre em emulação (mais lenta, mas funciona).
 
@@ -89,7 +97,7 @@ cd frontend && npm install && npm run dev                # http://localhost:5173
 
 | Parte | Estado |
 |---|---|
-| API (feed GTFS-RT, REST, chaves) | testes a passar (`pytest`: 6) |
+| API (feed GTFS-RT, REST, chaves) | testes a passar (`pytest`); chaves em PostgreSQL com hash (#8) |
 | Frontend | compila (`npm run build`) |
 | Lógica do pipeline (GTFS, motor, calculador, validador) | compilada e testada com os dados da Guimabus |
 | Rotas Camel, Redis, JDBC | compilam na CI; falta ver a correr com Kafka (issue #2) |
