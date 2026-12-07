@@ -57,6 +57,14 @@ Sem chave, com chave inválida ou revogada: `401`. As chaves validam-se pelo has
 
 O feed segue as regras do MobilityData GTFS-Realtime Validator (issue #9): o `header.timestamp` nunca é anterior ao de nenhuma entidade, as chegadas de paragens seguidas são estritamente crescentes (+1 s quando o horário repete a hora) e `schedule_relationship` vem sempre preenchido (`SCHEDULED`). Cada viagem tem no máximo um veículo. Validar: `./scripts/validar_gtfs_rt.sh`.
 
+
+## Seleção e estado da fonte externa (#11)
+
+- `fonte:{rede}` seleciona a fonte `real` ou `simulado`. Sem valor, o motor usa a fonte simulada.
+- `fonte:circuito:{rede}` guarda o estado do circuito da fonte externa.
+- `fonte:alerta:{rede}` guarda o alerta de indisponibilidade, que é removido quando a leitura recupera ou quando a fonte externa é desativada.
+- `SIMMAP_FONTE_REAL_URL` configura o endereço do feed e `SIMMAP_FONTE_REAL_PERIODO_MS` define o intervalo entre leituras.
+
 ## Cenários (tabela `cenario`, P2)
 
 O motor de simulação lê em cada ciclo o cenário com `ativo = true` da sua rede. Sem nenhum ativo, usa os valores da configuração (`simmap.veiculos`). Os parâmetros são JSON e qualquer campo pode faltar:
