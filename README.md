@@ -33,6 +33,16 @@ A API REST pede o cabeçalho `X-API-Key` (em desenvolvimento: `dev-key-simmap`).
 
 A chave de desenvolvimento é inserida no arranque da API (`API_KEYS_INICIAIS` no `.env`; vazio em produção).
 
+**Gestão (#17).** O cenário ativo e a fonte de dados de cada rede mudam-se pela API, com uma chave de administrador (em desenvolvimento: `dev-admin-simmap`; criar outra com `./scripts/chaves.sh criar consola --admin`). O pipeline aplica a mudança no ciclo seguinte.
+
+```bash
+./scripts/fonte.sh                      # fonte ativa, estado do circuito e alerta
+./scripts/fonte.sh real                 # passa a usar o feed externo (SIMMAP_FONTE_REAL_URL)
+./scripts/fonte.sh simulado
+curl -X PUT -H "X-API-Key: dev-admin-simmap" -H "Content-Type: application/json" \
+     -d '{"nome": "hora-de-ponta"}' http://localhost:8000/admin/redes/guimabus/cenario
+```
+
 Num Mac com Apple Silicon, a imagem `postgis/postgis` corre em emulação (mais lenta, mas funciona).
 
 ## Cenários
@@ -114,6 +124,7 @@ cd frontend && npm install && npm run dev                # http://localhost:5173
 | Cenários (motor) | feito: `scripts/cenario.sh` (#6) |
 | Indicadores de pontualidade (pipeline, API, app) | feito (#21) |
 | Paragens e próximas chegadas na app | feito (#10) |
+| Endpoints de gestão: cenário e fonte por rede | feito (#17) |
 | Teste de carga RNF13/RNF14 | ferramenta pronta, falta correr 30 min (#15) |
 | Validação GTFS-RT (validador oficial) | ferramenta e workflow prontos (#9) |
 | Importador, feed externo, outros testes de RNF | issues no board |

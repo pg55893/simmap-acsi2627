@@ -13,6 +13,9 @@ CHAVES_CACHE_S = int(os.getenv("CHAVES_CACHE_S", "30"))
 # Chaves inseridas na tabela no arranque, se ainda lá não estiverem (desenvolvimento). Vazio em produção.
 # Uma chave revogada não volta a ficar ativa por estar aqui.
 API_KEYS_INICIAIS = [k.strip() for k in os.getenv("API_KEYS_INICIAIS", "dev-key-simmap").split(",") if k.strip()]
+# Chaves de administrador (endpoints /admin, #17) inseridas no arranque. Vazio em produção.
+ADMIN_KEYS_INICIAIS = [k.strip() for k in os.getenv("ADMIN_KEYS_INICIAIS", "dev-admin-simmap").split(",")
+                       if k.strip()]
 CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:8080").split(",")]
 # Veículos sem estado novo há mais do que isto (em relação ao último ciclo) saem do feed e da API.
 ESTADO_IDADE_MAX_S = int(os.getenv("ESTADO_IDADE_MAX_S", "60"))

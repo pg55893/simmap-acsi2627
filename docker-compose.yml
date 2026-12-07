@@ -110,6 +110,8 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:-simmap}
       CHAVES_CACHE_S: ${CHAVES_CACHE_S:-30}
       API_KEYS_INICIAIS: ${API_KEYS_INICIAIS-dev-key-simmap}
+      # Chave de administrador para os endpoints de gestão /admin (#17)
+      ADMIN_KEYS_INICIAIS: ${ADMIN_KEYS_INICIAIS-dev-admin-simmap}
       # Paragens e linhas para a app de demonstração (até haver o importador GTFS → PostGIS, issue #7)
       GTFS_DIR: /data/gtfs
     volumes:

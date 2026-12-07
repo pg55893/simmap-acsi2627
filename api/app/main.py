@@ -6,23 +6,26 @@
 import logging
 import time
 from contextlib import asynccontextmanager
-from functools import lru_cache
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Response
+from fastapi import Depends, FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from google.protobuf import text_format
 from redis import Redis
 
-from . import chaves, config, estado, gtfs_estatico, gtfs_rt
+from . import chaves, config, estado, gestao, gtfs_estatico, gtfs_rt
+from .dependencias import exigir_admin, exigir_chave, get_redis, get_validador  # noqa: F401 (usados nos testes)
 
 log = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def arranque(_app: FastAPI):
-    # Chaves de desenvolvimento (API_KEYS_INICIAIS). Sem PostgreSQL, a API arranca na mesma.
+    # Chaves de desenvolvimento (API_KEYS_INICIAIS e ADMIN_KEYS_INICIAIS). Sem PostgreSQL, a API arranca na mesma.
     try:
-        novas = chaves.semear(get_validador().repositorio, config.API_KEYS_INICIAIS)
+        repo = get_validador().repositorio
+        repo.garantir_esquema()
+        novas = chaves.semear(repo, config.API_KEYS_INICIAIS)
+        novas += chaves.semear(repo, config.ADMIN_KEYS_INICIAIS, "administração (desenvolvimento)", admin=True)
         if novas:
             log.info("%d chave(s) inicial(is) inserida(s) em chave_api", novas)
     except chaves.ChavesIndisponiveis as e:
@@ -34,41 +37,12 @@ app = FastAPI(title="SimMAP API", version="0.1.0", lifespan=arranque)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=config.CORS_ORIGINS,
-    allow_methods=["GET"],
-    allow_headers=["X-API-Key"],
+    allow_methods=["GET", "PUT"],
+    allow_headers=["X-API-Key", "Content-Type"],
 )
+app.include_router(gestao.router)
 
 PROTOBUF = "application/x-protobuf"
-
-
-@lru_cache
-def _redis() -> Redis:
-    return Redis.from_url(config.REDIS_URL, decode_responses=True)
-
-
-def get_redis() -> Redis:
-    return _redis()
-
-
-@lru_cache
-def get_validador() -> chaves.ValidadorChaves:
-    return chaves.ValidadorChaves(chaves.RepositorioPostgres.de_config(), config.CHAVES_CACHE_S)
-
-
-def exigir_chave(
-    x_api_key: str | None = Header(default=None),
-    validador: chaves.ValidadorChaves = Depends(get_validador),
-) -> str:
-    """M05: chave no cabeçalho X-API-Key, validada pelo hash na tabela chave_api."""
-    if not x_api_key:
-        raise HTTPException(status_code=401, detail="Chave de API inválida ou em falta")
-    try:
-        valida = validador.valida(x_api_key)
-    except chaves.ChavesIndisponiveis:
-        raise HTTPException(status_code=503, detail="Não foi possível validar a chave de API") from None
-    if not valida:
-        raise HTTPException(status_code=401, detail="Chave de API inválida ou em falta")
-    return x_api_key
 
 
 @app.get("/health")
