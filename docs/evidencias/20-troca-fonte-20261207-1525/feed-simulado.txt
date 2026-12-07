@@ -1,0 +1,1085 @@
+header {
+  gtfs_realtime_version: "2.0"
+  incrementality: FULL_DATASET
+  timestamp: 1796657105
+}
+entity {
+  id: "V001"
+  vehicle {
+    trip {
+      trip_id: "GUI12-1"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI1"
+    }
+    position {
+      latitude: 41.44383
+      longitude: -8.297044
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V001"
+    }
+  }
+}
+entity {
+  id: "V002"
+  vehicle {
+    trip {
+      trip_id: "GUI157-3"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI3"
+    }
+    position {
+      latitude: 41.423504
+      longitude: -8.295123
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V002"
+    }
+  }
+}
+entity {
+  id: "V003"
+  vehicle {
+    trip {
+      trip_id: "GUI4307-21"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI21"
+    }
+    position {
+      latitude: 41.424698
+      longitude: -8.340257
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V003"
+    }
+  }
+}
+entity {
+  id: "V004"
+  vehicle {
+    trip {
+      trip_id: "GUI2372-6"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI6"
+    }
+    position {
+      latitude: 41.440754
+      longitude: -8.247845
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V004"
+    }
+  }
+}
+entity {
+  id: "V005"
+  vehicle {
+    trip {
+      trip_id: "GUI16-1"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI1"
+    }
+    position {
+      latitude: 41.457684
+      longitude: -8.286842
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V005"
+    }
+  }
+}
+entity {
+  id: "V006"
+  vehicle {
+    trip {
+      trip_id: "GUI4325-22"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI22"
+    }
+    position {
+      latitude: 41.44155
+      longitude: -8.332325
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V006"
+    }
+  }
+}
+entity {
+  id: "V007"
+  vehicle {
+    trip {
+      trip_id: "GUI4378-20"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI20"
+    }
+    position {
+      latitude: 41.42233
+      longitude: -8.37388
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V007"
+    }
+  }
+}
+entity {
+  id: "V008"
+  vehicle {
+    trip {
+      trip_id: "GUI2487-12"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI12"
+    }
+    position {
+      latitude: 41.43882
+      longitude: -8.281124
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V008"
+    }
+  }
+}
+entity {
+  id: "V009"
+  vehicle {
+    trip {
+      trip_id: "GUI416-5"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI5"
+    }
+    position {
+      latitude: 41.441082
+      longitude: -8.292739
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V009"
+    }
+  }
+}
+entity {
+  id: "V010"
+  vehicle {
+    trip {
+      trip_id: "GUI962-13"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI13"
+    }
+    position {
+      latitude: 41.45095
+      longitude: -8.309224
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V010"
+    }
+  }
+}
+entity {
+  id: "V011"
+  vehicle {
+    trip {
+      trip_id: "GUI3465-3"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI3"
+    }
+    position {
+      latitude: 41.423573
+      longitude: -8.298854
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V011"
+    }
+  }
+}
+entity {
+  id: "V012"
+  vehicle {
+    trip {
+      trip_id: "GUI3646-18"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI18"
+    }
+    position {
+      latitude: 41.435333
+      longitude: -8.302102
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V012"
+    }
+  }
+}
+entity {
+  id: "V013"
+  vehicle {
+    trip {
+      trip_id: "GUI3630-18"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI18"
+    }
+    position {
+      latitude: 41.43721
+      longitude: -8.312088
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V013"
+    }
+  }
+}
+entity {
+  id: "V014"
+  vehicle {
+    trip {
+      trip_id: "GUI1701-38"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI38"
+    }
+    position {
+      latitude: 41.444817
+      longitude: -8.302557
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V014"
+    }
+  }
+}
+entity {
+  id: "V015"
+  vehicle {
+    trip {
+      trip_id: "GUI1034-14"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI14"
+    }
+    position {
+      latitude: 41.449306
+      longitude: -8.284239
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V015"
+    }
+  }
+}
+entity {
+  id: "V016"
+  vehicle {
+    trip {
+      trip_id: "GUI4263-39"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI39"
+    }
+    position {
+      latitude: 41.43965
+      longitude: -8.328291
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V016"
+    }
+  }
+}
+entity {
+  id: "V017"
+  vehicle {
+    trip {
+      trip_id: "GUI4078-3"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI3"
+    }
+    position {
+      latitude: 41.39106
+      longitude: -8.334271
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V017"
+    }
+  }
+}
+entity {
+  id: "V018"
+  vehicle {
+    trip {
+      trip_id: "GUI461-6"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI6"
+    }
+    position {
+      latitude: 41.442
+      longitude: -8.250878
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V018"
+    }
+  }
+}
+entity {
+  id: "V019"
+  vehicle {
+    trip {
+      trip_id: "GUI3629-18"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI18"
+    }
+    position {
+      latitude: 41.431137
+      longitude: -8.307241
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V019"
+    }
+  }
+}
+entity {
+  id: "V020"
+  vehicle {
+    trip {
+      trip_id: "GUI957-13"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI13"
+    }
+    position {
+      latitude: 41.460518
+      longitude: -8.266326
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V020"
+    }
+  }
+}
+entity {
+  id: "V021"
+  vehicle {
+    trip {
+      trip_id: "GUI93-2"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI2"
+    }
+    position {
+      latitude: 41.44166
+      longitude: -8.303335
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V021"
+    }
+  }
+}
+entity {
+  id: "V022"
+  vehicle {
+    trip {
+      trip_id: "GUI4504-42"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI42"
+    }
+    position {
+      latitude: 41.439995
+      longitude: -8.305593
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V022"
+    }
+  }
+}
+entity {
+  id: "V023"
+  vehicle {
+    trip {
+      trip_id: "GUI1738-38"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI38"
+    }
+    position {
+      latitude: 41.449844
+      longitude: -8.304762
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V023"
+    }
+  }
+}
+entity {
+  id: "V024"
+  vehicle {
+    trip {
+      trip_id: "GUI2172-55"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI55"
+    }
+    position {
+      latitude: 41.4458
+      longitude: -8.338696
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V024"
+    }
+  }
+}
+entity {
+  id: "V025"
+  vehicle {
+    trip {
+      trip_id: "GUI624-8"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI8"
+    }
+    position {
+      latitude: 41.46008
+      longitude: -8.285607
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V025"
+    }
+  }
+}
+entity {
+  id: "V026"
+  vehicle {
+    trip {
+      trip_id: "GUI4297-21"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI21"
+    }
+    position {
+      latitude: 41.425888
+      longitude: -8.349942
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V026"
+    }
+  }
+}
+entity {
+  id: "V027"
+  vehicle {
+    trip {
+      trip_id: "GUI1144-16"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI16"
+    }
+    position {
+      latitude: 41.44151
+      longitude: -8.301747
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V027"
+    }
+  }
+}
+entity {
+  id: "V028"
+  vehicle {
+    trip {
+      trip_id: "GUI4455-17"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI17"
+    }
+    position {
+      latitude: 41.440517
+      longitude: -8.332233
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V028"
+    }
+  }
+}
+entity {
+  id: "V029"
+  vehicle {
+    trip {
+      trip_id: "GUI796-11"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI11"
+    }
+    position {
+      latitude: 41.44461
+      longitude: -8.294624
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V029"
+    }
+  }
+}
+entity {
+  id: "V030"
+  vehicle {
+    trip {
+      trip_id: "GUI3929-45"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI45"
+    }
+    position {
+      latitude: 41.467335
+      longitude: -8.273872
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V030"
+    }
+  }
+}
+entity {
+  id: "V031"
+  vehicle {
+    trip {
+      trip_id: "GUI525-6"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI6"
+    }
+    position {
+      latitude: 41.453438
+      longitude: -8.27599
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V031"
+    }
+  }
+}
+entity {
+  id: "V032"
+  vehicle {
+    trip {
+      trip_id: "GUI3140-24"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI24"
+    }
+    position {
+      latitude: 41.379433
+      longitude: -8.381386
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V032"
+    }
+  }
+}
+entity {
+  id: "V033"
+  vehicle {
+    trip {
+      trip_id: "GUI972-13"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI13"
+    }
+    position {
+      latitude: 41.470284
+      longitude: -8.284216
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V033"
+    }
+  }
+}
+entity {
+  id: "V034"
+  vehicle {
+    trip {
+      trip_id: "GUI2716-38"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI38"
+    }
+    position {
+      latitude: 41.459652
+      longitude: -8.312228
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V034"
+    }
+  }
+}
+entity {
+  id: "V035"
+  vehicle {
+    trip {
+      trip_id: "GUI2341-5"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI5"
+    }
+    position {
+      latitude: 41.428852
+      longitude: -8.289606
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V035"
+    }
+  }
+}
+entity {
+  id: "V036"
+  vehicle {
+    trip {
+      trip_id: "GUI3706-19"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI19"
+    }
+    position {
+      latitude: 41.421486
+      longitude: -8.316279
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V036"
+    }
+  }
+}
+entity {
+  id: "V037"
+  vehicle {
+    trip {
+      trip_id: "GUI3759-3"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI3"
+    }
+    position {
+      latitude: 41.423027
+      longitude: -8.300455
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V037"
+    }
+  }
+}
+entity {
+  id: "V038"
+  vehicle {
+    trip {
+      trip_id: "GUI695-9"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI9"
+    }
+    position {
+      latitude: 41.44609
+      longitude: -8.283314
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V038"
+    }
+  }
+}
+entity {
+  id: "V039"
+  vehicle {
+    trip {
+      trip_id: "GUI1038-14"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI14"
+    }
+    position {
+      latitude: 41.45912
+      longitude: -8.266601
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V039"
+    }
+  }
+}
+entity {
+  id: "V040"
+  vehicle {
+    trip {
+      trip_id: "GUI2497-12"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI12"
+    }
+    position {
+      latitude: 41.43764
+      longitude: -8.282042
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V040"
+    }
+  }
+}
+entity {
+  id: "V041"
+  vehicle {
+    trip {
+      trip_id: "GUI631-8"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI8"
+    }
+    position {
+      latitude: 41.450512
+      longitude: -8.278957
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V041"
+    }
+  }
+}
+entity {
+  id: "V042"
+  vehicle {
+    trip {
+      trip_id: "GUI3800-44"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI44"
+    }
+    position {
+      latitude: 41.446682
+      longitude: -8.295222
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V042"
+    }
+  }
+}
+entity {
+  id: "V043"
+  vehicle {
+    trip {
+      trip_id: "GUI815-11"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI11"
+    }
+    position {
+      latitude: 41.457783
+      longitude: -8.31174
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V043"
+    }
+  }
+}
+entity {
+  id: "V044"
+  vehicle {
+    trip {
+      trip_id: "GUI4163-20"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI20"
+    }
+    position {
+      latitude: 41.43923
+      longitude: -8.334779
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V044"
+    }
+  }
+}
+entity {
+  id: "V045"
+  vehicle {
+    trip {
+      trip_id: "GUI530-6"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI6"
+    }
+    position {
+      latitude: 41.44283
+      longitude: -8.2463
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V045"
+    }
+  }
+}
+entity {
+  id: "V046"
+  vehicle {
+    trip {
+      trip_id: "GUI1983-44"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI44"
+    }
+    position {
+      latitude: 41.466778
+      longitude: -8.276194
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V046"
+    }
+  }
+}
+entity {
+  id: "V047"
+  vehicle {
+    trip {
+      trip_id: "GUI4339-22"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI22"
+    }
+    position {
+      latitude: 41.441814
+      longitude: -8.30247
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V047"
+    }
+  }
+}
+entity {
+  id: "V048"
+  vehicle {
+    trip {
+      trip_id: "GUI3932-28"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI28"
+    }
+    position {
+      latitude: 41.457523
+      longitude: -8.42513
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V048"
+    }
+  }
+}
+entity {
+  id: "V049"
+  vehicle {
+    trip {
+      trip_id: "GUI687-9"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI9"
+    }
+    position {
+      latitude: 41.459812
+      longitude: -8.292816
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V049"
+    }
+  }
+}
+entity {
+  id: "V050"
+  vehicle {
+    trip {
+      trip_id: "GUI484-6"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI6"
+    }
+    position {
+      latitude: 41.44484
+      longitude: -8.257293
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V050"
+    }
+  }
+}
+entity {
+  id: "V051"
+  vehicle {
+    trip {
+      trip_id: "GUI2347-5"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI5"
+    }
+    position {
+      latitude: 41.399055
+      longitude: -8.282968
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V051"
+    }
+  }
+}
+entity {
+  id: "V052"
+  vehicle {
+    trip {
+      trip_id: "GUI574-6"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI6"
+    }
+    position {
+      latitude: 41.451595
+      longitude: -8.261856
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V052"
+    }
+  }
+}
+entity {
+  id: "V053"
+  vehicle {
+    trip {
+      trip_id: "GUI50-1"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI1"
+    }
+    position {
+      latitude: 41.44061
+      longitude: -8.304144
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V053"
+    }
+  }
+}
+entity {
+  id: "V054"
+  vehicle {
+    trip {
+      trip_id: "GUI4358-22"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI22"
+    }
+    position {
+      latitude: 41.439552
+      longitude: -8.30827
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V054"
+    }
+  }
+}
+entity {
+  id: "V055"
+  vehicle {
+    trip {
+      trip_id: "GUI1754-39"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI39"
+    }
+    position {
+      latitude: 41.456417
+      longitude: -8.363047
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V055"
+    }
+  }
+}
+entity {
+  id: "V056"
+  vehicle {
+    trip {
+      trip_id: "GUI4041-42"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI42"
+    }
+    position {
+      latitude: 41.447586
+      longitude: -8.299769
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V056"
+    }
+  }
+}
+entity {
+  id: "V057"
+  vehicle {
+    trip {
+      trip_id: "GUI2164-54"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI54"
+    }
+    position {
+      latitude: 41.453217
+      longitude: -8.295935
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V057"
+    }
+  }
+}
+entity {
+  id: "V058"
+  vehicle {
+    trip {
+      trip_id: "GUI2414-8"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI8"
+    }
+    position {
+      latitude: 41.44424
+      longitude: -8.297595
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V058"
+    }
+  }
+}
+entity {
+  id: "V059"
+  vehicle {
+    trip {
+      trip_id: "GUI535-6"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI6"
+    }
+    position {
+      latitude: 41.445274
+      longitude: -8.291204
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V059"
+    }
+  }
+}
+entity {
+  id: "V060"
+  vehicle {
+    trip {
+      trip_id: "GUI3952-34"
+      schedule_relationship: SCHEDULED
+      route_id: "GUI34"
+    }
+    position {
+      latitude: 41.507965
+      longitude: -8.347726
+    }
+    timestamp: 1796657105
+    vehicle {
+      id: "V060"
+    }
+  }
+}

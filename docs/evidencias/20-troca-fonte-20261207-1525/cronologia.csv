@@ -1,0 +1,60 @@
+t_s,hora,etapa,fonte,circuito,alerta,veiculos_simulados,veiculos_reais,lab1_no_feed,feed_valido,entidades_feed
+3.4,15:25:09,1 simulada,simulado,CLOSED,,60,0,False,True,60
+3.4,15:25:09,2 real,real,CLOSED,,60,0,False,True,60
+6.4,15:25:12,2 real,real,CLOSED,,60,0,False,True,60
+9.5,15:25:15,2 real,real,CLOSED,,60,0,False,True,60
+12.5,15:25:18,2 real,real,CLOSED,,60,0,False,True,60
+15.5,15:25:21,2 real,real,CLOSED,,60,1,True,True,61
+15.5,15:25:21,2 real,real,CLOSED,,60,1,True,True,61
+18.5,15:25:24,2 real,real,CLOSED,,60,1,True,True,61
+21.6,15:25:27,2 real,real,CLOSED,,60,1,True,True,61
+24.6,15:25:30,2 real,real,CLOSED,,60,1,True,True,61
+27.6,15:25:34,2 real,real,CLOSED,,60,1,True,True,61
+30.7,15:25:37,2 real,real,CLOSED,,60,1,True,True,61
+33.7,15:25:40,2 real,real,CLOSED,,60,1,True,True,61
+36.7,15:25:43,2 real,real,CLOSED,,60,1,True,True,61
+39.8,15:25:46,2 real,real,CLOSED,,60,1,True,True,61
+42.8,15:25:49,2 real,real,CLOSED,,60,1,True,True,61
+45.8,15:25:52,2 real,real,CLOSED,,60,1,True,True,61
+48.9,15:25:55,2 real,real,CLOSED,,60,1,True,True,61
+51.9,15:25:58,2 real,real,CLOSED,,60,1,True,True,61
+54.9,15:26:01,2 real,real,CLOSED,,60,1,True,True,61
+57.9,15:26:04,2 real,real,CLOSED,,60,1,True,True,61
+61.0,15:26:07,2 real,real,CLOSED,,60,1,True,True,61
+64.0,15:26:10,2 real,real,CLOSED,,60,1,True,True,61
+67.0,15:26:13,2 real,real,CLOSED,,60,1,True,True,61
+70.1,15:26:16,2 real,real,CLOSED,,60,1,True,True,61
+73.1,15:26:19,2 real,real,CLOSED,,60,1,True,True,61
+76.1,15:26:22,2 real,real,CLOSED,,0,1,True,True,1
+77.5,15:26:23,3 feed em baixo,real,CLOSED,,0,1,True,True,1
+80.5,15:26:26,3 feed em baixo,real,CLOSED,,0,1,True,True,1
+83.5,15:26:29,3 feed em baixo,real,CLOSED,,0,1,True,True,1
+86.5,15:26:32,3 feed em baixo,real,CLOSED,,0,1,True,True,1
+89.6,15:26:35,3 feed em baixo,real,CLOSED,Fonte real indisponível: ConnectException,0,1,True,True,1
+92.6,15:26:38,3 feed em baixo,real,CLOSED,Fonte real indisponível: ConnectException,0,1,True,True,1
+95.6,15:26:41,3 feed em baixo,real,CLOSED,Fonte real indisponível: ConnectException,0,1,True,True,1
+98.6,15:26:45,3 feed em baixo,real,CLOSED,Fonte real indisponível: ConnectException,0,1,True,True,1
+101.7,15:26:48,3 feed em baixo,real,CLOSED,Fonte real indisponível: ConnectException,0,1,True,True,1
+104.7,15:26:51,3 feed em baixo,real,OPEN,Fonte real indisponível: ConnectException,0,1,True,True,1
+105.0,15:26:51,4 feed de volta,real,OPEN,Fonte real indisponível: ConnectException,0,1,True,True,1
+108.0,15:26:54,4 feed de volta,real,OPEN,Fonte real indisponível: ConnectException,0,1,True,True,1
+111.0,15:26:57,4 feed de volta,real,OPEN,Fonte real indisponível: ConnectException,0,1,True,True,1
+114.1,15:27:00,4 feed de volta,real,OPEN,Fonte real indisponível: ConnectException,0,1,True,True,1
+117.1,15:27:03,4 feed de volta,real,OPEN,Fonte real indisponível: ConnectException,0,1,True,True,1
+120.1,15:27:06,4 feed de volta,real,OPEN,Fonte real indisponível: CallNotPermittedException,0,1,True,True,1
+123.1,15:27:09,4 feed de volta,real,OPEN,Fonte real indisponível: CallNotPermittedException,0,1,True,True,1
+126.1,15:27:12,4 feed de volta,real,OPEN,Fonte real indisponível: CallNotPermittedException,0,1,True,True,1
+129.2,15:27:15,4 feed de volta,real,OPEN,Fonte real indisponível: CallNotPermittedException,0,1,True,True,1
+132.2,15:27:18,4 feed de volta,real,OPEN,Fonte real indisponível: CallNotPermittedException,0,1,True,True,1
+135.2,15:27:21,4 feed de volta,real,OPEN,Fonte real indisponível: CallNotPermittedException,0,1,True,True,1
+138.3,15:27:24,4 feed de volta,real,OPEN,Fonte real indisponível: CallNotPermittedException,0,1,True,True,1
+141.3,15:27:27,4 feed de volta,real,OPEN,Fonte real indisponível: CallNotPermittedException,0,1,True,True,1
+144.3,15:27:30,4 feed de volta,real,OPEN,Fonte real indisponível: CallNotPermittedException,0,1,True,True,1
+147.3,15:27:33,4 feed de volta,real,OPEN,Fonte real indisponível: CallNotPermittedException,0,1,True,True,1
+150.4,15:27:36,4 feed de volta,real,CLOSED,,0,1,True,True,1
+150.4,15:27:36,5 simulada,simulado,CLOSED,,0,1,True,True,1
+153.4,15:27:39,5 simulada,simulado,CLOSED,,0,1,True,True,1
+156.4,15:27:42,5 simulada,simulado,CLOSED,,0,1,True,True,1
+159.5,15:27:45,5 simulada,simulado,CLOSED,,0,1,True,True,1
+162.5,15:27:48,5 simulada,simulado,CLOSED,,0,1,True,True,1
+165.5,15:27:51,5 simulada,simulado,CLOSED,,60,1,True,True,61
