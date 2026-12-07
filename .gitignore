@@ -14,3 +14,6 @@ frontend/dist/
 .idea/
 .vscode/
 *.iml
+
+# Certificado da autoridade local do gateway (README, "HTTPS")
+simmap-ca.crt

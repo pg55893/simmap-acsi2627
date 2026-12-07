@@ -42,7 +42,7 @@ Chave das mensagens: a rede (DC04, uma partição por rede). 3 partições, rete
 | `previsoes:{rede}:{paragem}` | hash | campo = veículo, valor = `{veiculo, linha, viagem, chegadaPrevista, atraso, instante}` |
 | `indicadores:{rede}` | string | JSON de indicadores (abaixo), atualizado a cada 15 s |
 
-## API (porta 8000)
+## API (porta 8000; pelo gateway: https://localhost)
 
 | Método e caminho | Acesso | Resposta |
 |---|---|---|

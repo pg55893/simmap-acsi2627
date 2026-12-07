@@ -129,6 +129,21 @@ services:
     ports:
       - "8080:80"
 
+  # Ponto de entrada único com TLS (DC08, M06): https://localhost. As portas 8080 e 8000 ficam para desenvolvimento;
+  # em produção só o gateway seria publicado.
+  gateway:
+    image: caddy:2.8.4-alpine
+    depends_on:
+      - api
+      - frontend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infra/gateway/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-dados:/data
+    restart: unless-stopped
+
   # Opcional, para ver os tópicos e as mensagens: docker compose --profile ferramentas up
   kafka-ui:
     image: provectuslabs/kafka-ui:v0.7.2
@@ -172,3 +187,4 @@ services:
 
 volumes:
   pgdata:
+  caddy-dados:   # autoridade de certificação local do gateway (mantém-se entre arranques)
