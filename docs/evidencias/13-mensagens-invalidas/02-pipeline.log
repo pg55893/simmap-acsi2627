@@ -1,0 +1,29 @@
+pipeline-1  | 2026-12-10T23:37:04.033Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:37:19.027Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:37:34.035Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:37:49.036Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:38:04.046Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:38:19.048Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:38:34.054Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:38:49.045Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:39:02.006Z  INFO 1 --- [simmap-pipeline] [icadores-gravar] indicadores-gravar                       : indicadores gravados em indicador_linha
+pipeline-1  | 2026-12-10T23:39:04.046Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:39:19.062Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:39:34.051Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:39:49.041Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:40:04.060Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:40:19.077Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:40:20.173Z  WARN 1 --- [simmap-pipeline] [osicoes.brutas]] gestor-fontes                            : mensagem rejeitada: Unexpected character ('j' (code 106)): was expecting double-quote to start field name
+pipeline-1  |  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 2]
+pipeline-1  | 2026-12-10T23:40:21.195Z  WARN 1 --- [simmap-pipeline] [osicoes.brutas]] gestor-fontes                            : mensagem rejeitada: posição fora da área da rede
+pipeline-1  | 2026-12-10T23:40:22.117Z  WARN 1 --- [simmap-pipeline] [osicoes.brutas]] gestor-fontes                            : mensagem rejeitada: instante fora da janela aceite
+pipeline-1  | 2026-12-10T23:40:34.069Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:40:49.074Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:41:04.074Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:41:19.078Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:41:34.077Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
+pipeline-1  | 2026-12-10T23:41:35.134Z  WARN 1 --- [simmap-pipeline] [osicoes.brutas]] gestor-fontes                            : mensagem rejeitada: Unexpected character ('j' (code 106)): was expecting double-quote to start field name
+pipeline-1  |  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 2]
+pipeline-1  | 2026-12-10T23:41:36.112Z  WARN 1 --- [simmap-pipeline] [osicoes.brutas]] gestor-fontes                            : mensagem rejeitada: posição fora da área da rede
+pipeline-1  | 2026-12-10T23:41:37.145Z  WARN 1 --- [simmap-pipeline] [osicoes.brutas]] gestor-fontes                            : mensagem rejeitada: instante fora da janela aceite
+pipeline-1  | 2026-12-10T23:41:49.078Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas
