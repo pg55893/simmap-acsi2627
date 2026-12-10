@@ -119,7 +119,6 @@
       <groupId>org.apache.camel</groupId>
       <artifactId>camel-mock</artifactId>
       <version>${camel.version}</version>
-      <scope>test</scope>
     </dependency>
 
     <dependency>
