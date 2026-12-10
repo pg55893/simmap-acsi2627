@@ -125,7 +125,6 @@
       <groupId>org.apache.camel</groupId>
       <artifactId>camel-direct</artifactId>
       <version>${camel.version}</version>
-      <scope>test</scope>
     </dependency>
 
   </dependencies>
