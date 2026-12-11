@@ -14,7 +14,7 @@ REDE="${REDE:-guimabus}"
 
 echo "1/4 A arrancar o sistema, o Kafka UI e o feed de laboratório..."
 docker compose --profile ferramentas --profile testes up -d --build \
-  kafka kafka-init postgres redis pipeline api frontend kafka-ui feed-teste >/dev/null
+  kafka kafka-init postgres redis pipeline api frontend gateway kafka-ui feed-teste >/dev/null
 
 echo "2/4 À espera da API..."
 for _ in $(seq 1 60); do curl -fsS "$API/health" >/dev/null 2>&1 && break; sleep 2; done
@@ -36,10 +36,10 @@ echo "   $n veículos no feed."
 cat <<TXT
 
 Pronto. Abrir estes separadores, por esta ordem:
-  1. Mapa ............ http://localhost:8080
-  2. Consola ......... http://localhost:8080/consola   (chave: dev-admin-simmap)
-  3. Feed GTFS-RT .... http://localhost:8000/gtfs-rt/$REDE/vehicle-positions?debug=true
-  4. API (Swagger) ... http://localhost:8000/docs
+  1. Mapa ............ https://localhost             (ou http://localhost:8080)
+  2. Consola ......... https://localhost/consola     (chave: dev-admin-simmap)
+  3. Feed GTFS-RT .... https://localhost/gtfs-rt/$REDE/vehicle-positions?debug=true
+  4. API (Swagger) ... https://localhost/docs
   5. Kafka UI ........ http://localhost:8090
 Guião: docs/DEMO.md
 TXT

@@ -3,26 +3,88 @@
 Simulador de dados de mobilidade em tempo real para o Minho Access Point (cliente: Pentágono Urbano).
 ACSI 2026/27, MEGSI, Universidade do Minho · grupo TP2-6: Carolina, Guilherme, João Reis, João Soares, Marcelo.
 
-O protótipo segue a arquitetura do relatório: **Pipes and Filters**, com **Apache Kafka** nos pipes e **Apache Camel** nos filtros (uma rota por filtro), o último estado em **Redis**, o histórico em **PostgreSQL + PostGIS** e a saída em **GTFS-Realtime** e numa API REST com chaves (DC01–DC12).
+O protótipo segue a arquitetura do relatório: **Pipes and Filters**, com **Apache Kafka** nos pipes e **Apache Camel** nos filtros (uma rota por filtro), o último estado em **Redis**, os dados de base e o histórico em **PostgreSQL + PostGIS** e a saída em **GTFS-Realtime** e numa API REST com chaves, atrás de um gateway **HTTPS** (DC01–DC12). A rede de exemplo é a Guimabus (Guimarães).
 
-## Arrancar (um comando, RNF19)
+## Como executar o SimMAP
 
-Precisa de Docker Desktop.
+### 1. O que é preciso
+
+| | |
+|---|---|
+| Docker Desktop | macOS, Windows ou Linux, com **6 GB de memória** atribuídos (Settings → Resources) e ~5 GB livres em disco |
+| Git | para obter o código (ou descarregar o zip da versão `v1.0` em *Releases*) |
+| Portas livres | 80, 443, 8000, 8080, 8081, 5432, 6379 e 29092 |
+| Internet | só na primeira execução (imagens Docker e dependências) e para o fundo do mapa (OpenStreetMap) |
+
+Não é preciso instalar Java, Python nem Node: tudo é compilado dentro dos contentores.
+
+### 2. Obter o código e arrancar
 
 ```bash
-cp .env.example .env          # opcional
-docker compose up --build
+git clone https://github.com/pg55893/simmap-acsi2627.git
+cd simmap-acsi2627
+docker compose up -d --build
 ```
 
-| O quê | Onde |
+A primeira vez demora **5 a 10 minutos** (descarrega as imagens e compila o pipeline Java, a API e a app). As seguintes demoram menos de um minuto. O `.env` é opcional: sem ele usam-se os valores de desenvolvimento de `.env.example` (rede `guimabus`, 30 veículos, ciclo de 15 s, chaves `dev-key-simmap` e `dev-admin-simmap`).
+
+### 3. Confirmar que está a funcionar
+
+```bash
+docker compose ps          # kafka, postgres, redis, pipeline, api, frontend e gateway "running" (kafka-init termina sozinho)
+```
+
+Ao fim de 1 a 2 minutos o mapa mostra os autocarros a mexer, atualizados a cada 15 s. Se não aparecerem, ver **Problemas comuns** abaixo.
+
+### 4. Abrir
+
+| O quê | Endereço | Acesso |
+|---|---|---|
+| App de demonstração (mapa, paragens, pontualidade) | https://localhost | aberto |
+| Consola de gestão (cenário e fonte de dados) | https://localhost/consola | chave de administrador `dev-admin-simmap` |
+| Documentação interativa da API | https://localhost/docs | |
+| Feed GTFS-Realtime, VehiclePositions | https://localhost/gtfs-rt/guimabus/vehicle-positions (`?debug=true` para ler em texto) | aberto |
+| Feed GTFS-Realtime, TripUpdates | https://localhost/gtfs-rt/guimabus/trip-updates | aberto |
+| API REST (veículos, paragens, previsões, indicadores) | https://localhost/api/redes/guimabus/veiculos | cabeçalho `X-API-Key: dev-key-simmap` |
+| Kafka UI (tópicos e grupos de consumidores) | `docker compose --profile ferramentas up -d kafka-ui` → http://localhost:8090 | |
+
+O browser avisa que o certificado não é de confiança: o gateway usa uma autoridade de certificação local (ver **HTTPS** abaixo para confiar nela uma vez). Em alternativa, em desenvolvimento, a app e a API respondem também sem TLS em http://localhost:8080 e http://localhost:8000.
+
+Experimentar a API no terminal:
+
+```bash
+curl -k https://localhost/api/redes/guimabus/veiculos                               # 401: sem chave
+curl -k -H "X-API-Key: dev-key-simmap" https://localhost/api/redes/guimabus/veiculos  # 200: último estado de cada veículo
+```
+
+### 5. Usar
+
+- **Mudar de cenário**: na consola, ou `./scripts/cenario.sh hora-de-ponta` (60 veículos), `perturbacao-linha`, `carga-rnf13` (300 veículos) e `normal`. Aplica-se no ciclo seguinte, sem reiniciar nada. Os veículos que saem de circulação desaparecem do mapa até 60 s depois (margem para um feed real que falhe uma atualização).
+- **Trocar a fonte de dados** para um feed GTFS-Realtime externo: na consola, ou `./scripts/fonte.sh real` e `./scripts/fonte.sh simulado`. Por omissão aponta para o feed de laboratório (`docker compose --profile testes up -d feed-teste`); para um operador real, definir `SIMMAP_FONTE_REAL_URL` no `.env`.
+- **Importar a rede GTFS para o PostGIS**: `./scripts/importar_rede.sh guimabus`.
+- **Gerir chaves de API**: `./scripts/chaves.sh criar <consumidor>`, `listar`, `revogar <início do hash>`.
+- **Preparar a demonstração**: `./scripts/preparar_demo.sh` (guião em [docs/DEMO.md](docs/DEMO.md)).
+
+### 6. Parar
+
+```bash
+docker compose stop        # para tudo e mantém os dados (volta com docker compose up -d)
+docker compose down        # remove os contentores; os dados ficam no volume
+docker compose down -v     # remove também a base de dados (recomeçar do zero)
+```
+
+### Problemas comuns
+
+| Sintoma | O que fazer |
 |---|---|
-| App de demonstração (mapa) | http://localhost:8080 |
-| Consola de gestão (cenário e fonte) | http://localhost:8080/consola (chave `dev-admin-simmap`) |
-| API (documentação interativa) | http://localhost:8000/docs |
-| Feed GTFS-RT, VehiclePositions | http://localhost:8000/gtfs-rt/guimabus/vehicle-positions (`?debug=true` para ler) |
-| Feed GTFS-RT, TripUpdates | http://localhost:8000/gtfs-rt/guimabus/trip-updates |
-| Saúde do pipeline | http://localhost:8081/actuator/health |
-| Kafka UI (opcional) | `docker compose --profile ferramentas up` → http://localhost:8090 |
+| `port is already allocated` | Outra aplicação usa a porta (p. ex. um PostgreSQL local na 5432). Pará-la, ou mudar a porta do lado esquerdo em `docker-compose.yml` |
+| O mapa abre mas não há veículos | Esperar 1–2 min; na consola confirmar a fonte **Simulada**; `docker compose logs pipeline --tail 30` |
+| O pipeline reinicia em ciclo | Falta memória ao Docker: subir para 6 GB e `docker compose up -d` |
+| Mac com Apple Silicon | A imagem `postgis/postgis` corre em emulação: o primeiro arranque é mais lento, mas funciona |
+| Erros na base de dados depois de atualizar o código | O volume é de uma versão anterior: `docker compose down -v && docker compose up -d --build` |
+| `git pull` recusa por ficheiros em `docs/evidencias` | São resultados de testes locais que já estão no repositório: movê-los para fora da pasta e repetir |
+
+## Gestão e chaves
 
 A API REST pede o cabeçalho `X-API-Key` (em desenvolvimento: `dev-key-simmap`). Sem chave, ou com uma chave errada ou revogada, responde 401. As chaves ficam na tabela `chave_api`, só com o hash (M05, DC11):
 
@@ -34,7 +96,7 @@ A API REST pede o cabeçalho `X-API-Key` (em desenvolvimento: `dev-key-simmap`).
 
 A chave de desenvolvimento é inserida no arranque da API (`API_KEYS_INICIAIS` no `.env`; vazio em produção).
 
-**Gestão (#17).** O cenário ativo e a fonte de dados de cada rede mudam-se pela API, com uma chave de administrador (em desenvolvimento: `dev-admin-simmap`; criar outra com `./scripts/chaves.sh criar consola --admin`). O pipeline aplica a mudança no ciclo seguinte.
+O cenário ativo e a fonte de dados de cada rede mudam-se pela API, com uma chave de administrador (em desenvolvimento: `dev-admin-simmap`; criar outra com `./scripts/chaves.sh criar consola --admin`); uma chave de consumidor recebe 403. O pipeline aplica a mudança no ciclo seguinte.
 
 ```bash
 ./scripts/fonte.sh                      # fonte ativa, estado do circuito e alerta
@@ -44,7 +106,11 @@ curl -X PUT -H "X-API-Key: dev-admin-simmap" -H "Content-Type: application/json"
      -d '{"nome": "hora-de-ponta"}' http://localhost:8000/admin/redes/guimabus/cenario
 ```
 
-Num Mac com Apple Silicon, a imagem `postgis/postgis` corre em emulação (mais lenta, mas funciona).
+| Serviço interno | Endereço |
+|---|---|
+| Saúde do pipeline | http://localhost:8081/actuator/health |
+| API sem gateway | http://localhost:8000 |
+| App sem gateway | http://localhost:8080 |
 
 ## HTTPS (ponto de entrada único, DC08)
 
@@ -81,13 +147,14 @@ O motor aplica o cenário ativo da rede no ciclo seguinte, sem reiniciar nada.
 
 Os cenários estão na tabela `cenario` (parâmetros em [docs/contratos.md](docs/contratos.md)). Os de exemplo são criados na primeira vez que a base de dados arranca; se já tinhas o volume de uma versão anterior, recria-o com `docker compose down -v`.
 
-## Teste de carga do pipeline (RNF13, RNF14)
+## Teste de carga do pipeline (RNF09, RNF13, RNF14)
 
 Com o sistema a correr (`docker compose up -d`):
 
 ```bash
 ./scripts/teste_carga_pipeline.sh 5     # ensaio de 5 min
 ./scripts/teste_carga_pipeline.sh       # medição de 30 min para o relatório
+./scripts/teste_carga_pipeline.sh 120   # 2 h seguidas (RNF09: no máximo 1 ciclo seguido em falta)
 ```
 
 Ativa o cenário `carga-rnf13` (300 veículos), mede o tempo desde o início de cada ciclo em `posicoes.brutas` até o feed GTFS-RT ter o ciclo completo e repõe o cenário anterior. Resultados (`resumo.md`, `ciclos.csv`, `latencia.png`) em `docs/evidencias/<data>-carga-pipeline/`.
@@ -124,6 +191,22 @@ O importador carrega a rede de `data/gtfs/<rede>/` (ou `data/gtfs/<rede>.zip`) p
 
 Pela API (chave de administrador): `POST /admin/redes/<rede>/importacoes` devolve `202 {"id": ...}`; `GET /admin/importacoes/<id>` devolve o estado (`em_curso`, `concluida`, `invalida`, `falhou`), o tempo de cada fase, os erros e avisos e as contagens. Resultados do teste em `docs/evidencias/<data>-importacao/`.
 
+## Teste de recuperação após falha (RNF10)
+
+```bash
+./scripts/teste_recuperacao.sh
+```
+
+Interrompe à força o contentor do pipeline (`docker compose kill`), volta a arrancá-lo 2 s depois, cinco vezes, e mede o tempo até o Redis receber o primeiro ciclo novo. Guarda os offsets de cada grupo de consumidores antes e depois. Alvo: menos de 30 s, sem intervenção.
+
+## Teste de mensagens inválidas (M12)
+
+```bash
+./scripts/teste_mensagens_invalidas.sh
+```
+
+Publica em `posicoes.brutas` um JSON malformado, uma posição fora da rede e uma posição com o instante antigo, e confirma que as três chegam a `posicoes.rejeitadas` com o motivo, sem parar o pipeline.
+
 ## Teste da troca de fonte (RNF17, RF30)
 
 Com o sistema a correr (`docker compose up -d`):
@@ -154,13 +237,15 @@ Os tópicos, o formato `EstadoVeiculo` e as chaves Redis estão em [docs/contrat
 
 | Pasta | Conteúdo | Tecnologia |
 |---|---|---|
-| `pipeline/` | Filtros: motor de simulação, gestor de fontes, calculador, publicador, gravador | Java 21, Spring Boot 3.3, Apache Camel 4.8 |
-| `api/` | Feed GTFS-RT e API REST com chaves | Python 3.12, FastAPI |
-| `frontend/` | App de demonstração com mapa | React 18, Leaflet |
-| `infra/` | Esquema da base de dados | PostgreSQL 16 + PostGIS |
+| `pipeline/` | Filtros: motor de simulação, conector do feed externo, gestor de fontes, calculador, publicador, gravador, indicadores | Java 21, Spring Boot 3.3, Apache Camel 4.8 |
+| `api/` | Feed GTFS-RT, API REST com chaves, gestão e importador GTFS → PostGIS | Python 3.12, FastAPI |
+| `frontend/` | App de demonstração com mapa e consola de gestão | React 18, Leaflet |
+| `infra/postgres/` | Esquema da base de dados | PostgreSQL 16 + PostGIS |
 | `data/gtfs/guimabus/` | Rede de exemplo (Guimabus, Guimarães) | GTFS |
 | `docs/` | Contratos, tarefas, evidências dos testes | |
-| `scripts/` | Criação do repositório/board no GitHub e scripts de teste | bash |
+| `infra/gateway/` | Ponto de entrada HTTPS | Caddy 2.8 |
+| `tests/` | Ferramentas dos testes de carga, recuperação, troca de fonte, importação e validação | Python, Locust |
+| `scripts/` | Operação (cenário, fonte, chaves, importação, demo) e testes | bash |
 
 ## Desenvolver uma parte sem Docker
 
@@ -171,23 +256,28 @@ cd api && pip install -r requirements-dev.txt && uvicorn app.main:app --reload &
 cd frontend && npm install && npm run dev                # http://localhost:5173
 ```
 
-## Estado
+## Resultados dos testes
 
-| Parte | Estado |
-|---|---|
-| API (feed GTFS-RT, REST, chaves) | testes a passar (`pytest`); chaves em PostgreSQL com hash (#8) |
-| Frontend | compila (`npm run build`) |
-| Lógica do pipeline (GTFS, motor, calculador, validador) | compilada e testada com os dados da Guimabus |
-| Rotas Camel, Redis, JDBC | compilam na CI; falta ver a correr com Kafka (issue #2) |
-| Cenários (motor) | feito: `scripts/cenario.sh` (#6) |
-| Indicadores de pontualidade (pipeline, API, app) | feito (#21) |
-| Paragens e próximas chegadas na app | feito (#10) |
-| Endpoints de gestão: cenário e fonte por rede | feito (#17) |
-| Consola de gestão | feito (#19) |
-| Indicação permanente da origem dos dados no mapa (RF24) | feito |
-| Teste de carga RNF13/RNF14 | ferramenta pronta, falta correr 30 min (#15) |
-| Validação GTFS-RT (validador oficial) | ferramenta e workflow prontos (#9) |
-| Teste de carga da API (RNF15) | ferramenta pronta (#16) |
-| Importador GTFS → PostGIS (RF01, RF02, RNF16) | feito (#7); teste `scripts/teste_importacao.sh` (#14) |
+Todos os testes correm a partir do repositório; os resultados completos estão em `docs/evidencias/` e no capítulo *Testes e Resultados* do relatório.
 
-Tarefas e responsáveis: [docs/TAREFAS.md](docs/TAREFAS.md) e o board do GitHub. Regras de trabalho: [CONTRIBUTING.md](CONTRIBUTING.md).
+| Requisito | Teste | Resultado |
+|---|---|---|
+| RNF13, RNF14 | `teste_carga_pipeline.sh` (30 min e 2 h, 300 veículos) | 300 veículos a cada 15 s; feed atualizado em 0,23–0,26 s (p95), limite 2 s |
+| RNF09 | `teste_carga_pipeline.sh 120` | 477 ciclos em 2 h, nenhum em falta |
+| RNF10 | `teste_recuperacao.sh` (5 quedas do pipeline) | retoma em 25,6 s em média (máx. 26,9 s), limite 30 s |
+| RNF15 | `teste_carga_api.sh` (50 consumidores, 10 min) | p95 de 25 ms, 0 erros, limite 1 s |
+| RNF16 | `teste_importacao.sh` | Guimabus importada em 1,1 s; rede 10× maior em 10,9 s, limite 2 min |
+| RNF17, RF30, M10 | `teste_troca_fonte.sh` | troca de fonte sem reiniciar o pipeline nem a API; circuito abre e fecha |
+| M12 | `teste_mensagens_invalidas.sh` | 3/3 mensagens inválidas desviadas para `posicoes.rejeitadas` |
+| RNF01 | `testar_gateway.sh` | HTTPS com TLS 1.3, HTTP redirecionado, chaves e papéis através do gateway |
+| P5 | `validar_gtfs_rt.sh` | feed validado com o validador da MobilityData: 0 erros |
+
+A CI (GitHub Actions) compila e testa o pipeline, a API (com PostGIS), o frontend, o gateway e as ferramentas de análise em cada pull request.
+
+## Documentação
+
+- Relatório do Momento 3 (entregue no e-learning): arquitetura, decisões DC01–DC12, vistas, protótipo e testes.
+- [docs/contratos.md](docs/contratos.md): tópicos Kafka, `EstadoVeiculo`, chaves Redis, endpoints e tabelas.
+- [docs/arquitetura/](docs/arquitetura/): diagramas de instalação, de organização do código e da visão do processo (PlantUML).
+- [docs/DEMO.md](docs/DEMO.md): guião da demonstração.
+- Tarefas e responsáveis: [docs/TAREFAS.md](docs/TAREFAS.md) e o board do GitHub. Regras de trabalho: [CONTRIBUTING.md](CONTRIBUTING.md).
