@@ -1,0 +1,6 @@
+repeticao,ultimo_ciclo_antes,primeiro_ciclo_novo_redis,redis_desde_kill_s,redis_desde_start_s,intervalo_entre_ciclos_s,criterio_30s_redis_desde_kill,primeira_publicacao_kafka_utc,kafka_desde_start_s,criterio_30s_kafka_desde_start,nota
+1,1796991039,1796991068,26.251,23.406,29,PASS,2026-12-11T12:11:08.167961+00:00,22.873,PASS,Kafka: log de publicação do motor. Redis: primeiro estado observado. Perda de ciclos por confirmar.
+2,1796991083,1796991110,25.161,22.431,27,PASS,2026-12-11T12:11:50.422479+00:00,21.781,PASS,Kafka: log de publicação do motor. Redis: primeiro estado observado. Perda de ciclos por confirmar.
+3,1796991125,1796991154,26.907,24.058,29,PASS,2026-12-11T12:12:34.988996+00:00,24.034,PASS,Kafka: log de publicação do motor. Redis: primeiro estado observado. Perda de ciclos por confirmar.
+4,1796991169,1796991196,24.735,22.07,27,PASS,2026-12-11T12:13:16.340448+00:00,21.787,PASS,Kafka: log de publicação do motor. Redis: primeiro estado observado. Perda de ciclos por confirmar.
+5,1796991211,1796991238,24.951,22.243,27,PASS,2026-12-11T12:13:58.490392+00:00,21.846,PASS,Kafka: log de publicação do motor. Redis: primeiro estado observado. Perda de ciclos por confirmar.

@@ -1,0 +1,1129 @@
+pipeline-1  | 2026-12-11T12:13:02.799926653Z 
+pipeline-1  | 2026-12-11T12:13:02.799963603Z   .   ____          _            __ _ _
+pipeline-1  | 2026-12-11T12:13:02.799967250Z  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+pipeline-1  | 2026-12-11T12:13:02.799969935Z ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+pipeline-1  | 2026-12-11T12:13:02.799972510Z  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+pipeline-1  | 2026-12-11T12:13:02.799975064Z   '  |____| .__|_| |_|_| |_\__, | / / / /
+pipeline-1  | 2026-12-11T12:13:02.799977599Z  =========|_|==============|___/=/_/_/_/
+pipeline-1  | 2026-12-11T12:13:02.799980184Z 
+pipeline-1  | 2026-12-11T12:13:02.803736333Z  :: Spring Boot ::                (v3.3.5)
+pipeline-1  | 2026-12-11T12:13:02.803959596Z 
+pipeline-1  | 2026-12-11T12:13:02.912296763Z 2026-12-11T12:13:02.910Z  INFO 1 --- [simmap-pipeline] [           main] p.u.simmap.pipeline.PipelineApplication  : Starting PipelineApplication v0.1.0-SNAPSHOT using Java 21.0.13.1 with PID 1 (/app/app.jar started by root in /app)
+pipeline-1  | 2026-12-11T12:13:02.913502732Z 2026-12-11T12:13:02.913Z  INFO 1 --- [simmap-pipeline] [           main] p.u.simmap.pipeline.PipelineApplication  : No active profile set, falling back to 1 default profile: "default"
+pipeline-1  | 2026-12-11T12:13:04.253699839Z 2026-12-11T12:13:04.253Z  INFO 1 --- [simmap-pipeline] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+pipeline-1  | 2026-12-11T12:13:04.257335629Z 2026-12-11T12:13:04.256Z  INFO 1 --- [simmap-pipeline] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+pipeline-1  | 2026-12-11T12:13:04.295713171Z 2026-12-11T12:13:04.294Z  INFO 1 --- [simmap-pipeline] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 22 ms. Found 0 Redis repository interfaces.
+pipeline-1  | 2026-12-11T12:13:05.049014366Z 2026-12-11T12:13:05.048Z  INFO 1 --- [simmap-pipeline] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8081 (http)
+pipeline-1  | 2026-12-11T12:13:05.071329815Z 2026-12-11T12:13:05.070Z  INFO 1 --- [simmap-pipeline] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+pipeline-1  | 2026-12-11T12:13:05.071828512Z 2026-12-11T12:13:05.071Z  INFO 1 --- [simmap-pipeline] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+pipeline-1  | 2026-12-11T12:13:05.119452931Z 2026-12-11T12:13:05.118Z  INFO 1 --- [simmap-pipeline] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+pipeline-1  | 2026-12-11T12:13:05.121089658Z 2026-12-11T12:13:05.120Z  INFO 1 --- [simmap-pipeline] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2141 ms
+pipeline-1  | 2026-12-11T12:13:05.910004310Z 2026-12-11T12:13:05.908Z  INFO 1 --- [simmap-pipeline] [           main] p.u.s.p.simulacao.GtfsRepositorio        : GTFS carregado de /data/gtfs/guimabus: 2213 viagens, 235 formas, 1522 paragens
+pipeline-1  | 2026-12-11T12:13:07.933547300Z 2026-12-11T12:13:07.932Z  INFO 1 --- [simmap-pipeline] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+pipeline-1  | 2026-12-11T12:13:08.076696053Z 2026-12-11T12:13:08.076Z  INFO 1 --- [simmap-pipeline] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8081 (http) with context path '/'
+pipeline-1  | 2026-12-11T12:13:13.975159379Z 2026-12-11T12:13:13.974Z  INFO 1 --- [simmap-pipeline] [           main] o.a.c.impl.engine.AbstractCamelContext   : Apache Camel 4.8.1 (simmap-pipeline) is starting
+pipeline-1  | 2026-12-11T12:13:13.996981222Z 2026-12-11T12:13:13.996Z  INFO 1 --- [simmap-pipeline] [           main] o.a.k.clients.producer.ProducerConfig    : ProducerConfig values: 
+pipeline-1  | 2026-12-11T12:13:13.997010868Z 	acks = -1
+pipeline-1  | 2026-12-11T12:13:13.997061835Z 	auto.include.jmx.reporter = true
+pipeline-1  | 2026-12-11T12:13:13.997066594Z 	batch.size = 16384
+pipeline-1  | 2026-12-11T12:13:13.997069620Z 	bootstrap.servers = [kafka:9092]
+pipeline-1  | 2026-12-11T12:13:13.997071594Z 	buffer.memory = 33554432
+pipeline-1  | 2026-12-11T12:13:13.997074159Z 	client.dns.lookup = use_all_dns_ips
+pipeline-1  | 2026-12-11T12:13:13.997076032Z 	client.id = producer-1
+pipeline-1  | 2026-12-11T12:13:13.997078086Z 	compression.type = none
+pipeline-1  | 2026-12-11T12:13:13.997079940Z 	connections.max.idle.ms = 540000
+pipeline-1  | 2026-12-11T12:13:13.997081913Z 	delivery.timeout.ms = 120000
+pipeline-1  | 2026-12-11T12:13:13.997083847Z 	enable.idempotence = true
+pipeline-1  | 2026-12-11T12:13:13.997085731Z 	enable.metrics.push = true
+pipeline-1  | 2026-12-11T12:13:13.997087594Z 	interceptor.classes = []
+pipeline-1  | 2026-12-11T12:13:13.997089488Z 	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+pipeline-1  | 2026-12-11T12:13:13.997091992Z 	linger.ms = 0
+pipeline-1  | 2026-12-11T12:13:13.997094056Z 	max.block.ms = 60000
+pipeline-1  | 2026-12-11T12:13:13.997096561Z 	max.in.flight.requests.per.connection = 5
+pipeline-1  | 2026-12-11T12:13:13.997098465Z 	max.request.size = 1048576
+pipeline-1  | 2026-12-11T12:13:13.997100378Z 	metadata.max.age.ms = 300000
+pipeline-1  | 2026-12-11T12:13:13.997102212Z 	metadata.max.idle.ms = 300000
+pipeline-1  | 2026-12-11T12:13:13.997104045Z 	metric.reporters = []
+pipeline-1  | 2026-12-11T12:13:13.997105889Z 	metrics.num.samples = 2
+pipeline-1  | 2026-12-11T12:13:13.997107762Z 	metrics.recording.level = INFO
+pipeline-1  | 2026-12-11T12:13:13.997109616Z 	metrics.sample.window.ms = 30000
+pipeline-1  | 2026-12-11T12:13:13.997111970Z 	partitioner.adaptive.partitioning.enable = true
+pipeline-1  | 2026-12-11T12:13:13.997113844Z 	partitioner.availability.timeout.ms = 0
+pipeline-1  | 2026-12-11T12:13:13.997115727Z 	partitioner.class = null
+pipeline-1  | 2026-12-11T12:13:13.997117581Z 	partitioner.ignore.keys = false
+pipeline-1  | 2026-12-11T12:13:13.997119445Z 	receive.buffer.bytes = 65536
+pipeline-1  | 2026-12-11T12:13:13.997121278Z 	reconnect.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:13.997123142Z 	reconnect.backoff.ms = 50
+pipeline-1  | 2026-12-11T12:13:13.997124985Z 	request.timeout.ms = 30000
+pipeline-1  | 2026-12-11T12:13:13.997126819Z 	retries = 2147483647
+pipeline-1  | 2026-12-11T12:13:13.997128692Z 	retry.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:13.997130566Z 	retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:13.997132459Z 	sasl.client.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:13.997134343Z 	sasl.jaas.config = null
+pipeline-1  | 2026-12-11T12:13:13.997136196Z 	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+pipeline-1  | 2026-12-11T12:13:13.997138110Z 	sasl.kerberos.min.time.before.relogin = 60000
+pipeline-1  | 2026-12-11T12:13:13.997140024Z 	sasl.kerberos.service.name = null
+pipeline-1  | 2026-12-11T12:13:13.997142067Z 	sasl.kerberos.ticket.renew.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:13.997143901Z 	sasl.kerberos.ticket.renew.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:13.997146005Z 	sasl.login.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:13.997148570Z 	sasl.login.class = null
+pipeline-1  | 2026-12-11T12:13:13.997150423Z 	sasl.login.connect.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:13.997152257Z 	sasl.login.read.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:13.997154281Z 	sasl.login.refresh.buffer.seconds = 300
+pipeline-1  | 2026-12-11T12:13:13.997156114Z 	sasl.login.refresh.min.period.seconds = 60
+pipeline-1  | 2026-12-11T12:13:13.997157998Z 	sasl.login.refresh.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:13.997159861Z 	sasl.login.refresh.window.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:13.997161715Z 	sasl.login.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:13.997163578Z 	sasl.login.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:13.997179779Z 	sasl.mechanism = GSSAPI
+pipeline-1  | 2026-12-11T12:13:13.997181903Z 	sasl.oauthbearer.clock.skew.seconds = 30
+pipeline-1  | 2026-12-11T12:13:13.997183797Z 	sasl.oauthbearer.expected.audience = null
+pipeline-1  | 2026-12-11T12:13:13.997185650Z 	sasl.oauthbearer.expected.issuer = null
+pipeline-1  | 2026-12-11T12:13:13.997188956Z 	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+pipeline-1  | 2026-12-11T12:13:13.997191361Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:13.997193255Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:13.997195118Z 	sasl.oauthbearer.jwks.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:13.997197032Z 	sasl.oauthbearer.scope.claim.name = scope
+pipeline-1  | 2026-12-11T12:13:13.997198915Z 	sasl.oauthbearer.sub.claim.name = sub
+pipeline-1  | 2026-12-11T12:13:13.997200809Z 	sasl.oauthbearer.token.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:13.997202783Z 	security.protocol = PLAINTEXT
+pipeline-1  | 2026-12-11T12:13:13.997204696Z 	security.providers = null
+pipeline-1  | 2026-12-11T12:13:13.997206550Z 	send.buffer.bytes = 131072
+pipeline-1  | 2026-12-11T12:13:13.997208403Z 	socket.connection.setup.timeout.max.ms = 30000
+pipeline-1  | 2026-12-11T12:13:13.997210317Z 	socket.connection.setup.timeout.ms = 10000
+pipeline-1  | 2026-12-11T12:13:13.997212231Z 	ssl.cipher.suites = null
+pipeline-1  | 2026-12-11T12:13:13.997214064Z 	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+pipeline-1  | 2026-12-11T12:13:13.997215958Z 	ssl.endpoint.identification.algorithm = https
+pipeline-1  | 2026-12-11T12:13:13.997217881Z 	ssl.engine.factory.class = null
+pipeline-1  | 2026-12-11T12:13:13.997219795Z 	ssl.key.password = null
+pipeline-1  | 2026-12-11T12:13:13.997221648Z 	ssl.keymanager.algorithm = SunX509
+pipeline-1  | 2026-12-11T12:13:13.997223492Z 	ssl.keystore.certificate.chain = null
+pipeline-1  | 2026-12-11T12:13:13.997225386Z 	ssl.keystore.key = null
+pipeline-1  | 2026-12-11T12:13:13.997227219Z 	ssl.keystore.location = null
+pipeline-1  | 2026-12-11T12:13:13.997229103Z 	ssl.keystore.password = null
+pipeline-1  | 2026-12-11T12:13:13.997230926Z 	ssl.keystore.type = JKS
+pipeline-1  | 2026-12-11T12:13:13.997232780Z 	ssl.protocol = TLSv1.3
+pipeline-1  | 2026-12-11T12:13:13.997234633Z 	ssl.provider = null
+pipeline-1  | 2026-12-11T12:13:13.997236477Z 	ssl.secure.random.implementation = null
+pipeline-1  | 2026-12-11T12:13:13.997238390Z 	ssl.trustmanager.algorithm = PKIX
+pipeline-1  | 2026-12-11T12:13:13.997240244Z 	ssl.truststore.certificates = null
+pipeline-1  | 2026-12-11T12:13:13.997242117Z 	ssl.truststore.location = null
+pipeline-1  | 2026-12-11T12:13:13.997244011Z 	ssl.truststore.password = null
+pipeline-1  | 2026-12-11T12:13:13.997245824Z 	ssl.truststore.type = JKS
+pipeline-1  | 2026-12-11T12:13:13.997247638Z 	transaction.timeout.ms = 60000
+pipeline-1  | 2026-12-11T12:13:13.997249461Z 	transactional.id = null
+pipeline-1  | 2026-12-11T12:13:13.997251395Z 	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+pipeline-1  | 2026-12-11T12:13:13.997253389Z 
+pipeline-1  | 2026-12-11T12:13:14.024618386Z 2026-12-11T12:13:14.024Z  INFO 1 --- [simmap-pipeline] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+pipeline-1  | 2026-12-11T12:13:14.105955303Z 2026-12-11T12:13:14.105Z  INFO 1 --- [simmap-pipeline] [           main] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=producer-1] Instantiated an idempotent producer.
+pipeline-1  | 2026-12-11T12:13:14.154223464Z 2026-12-11T12:13:14.153Z  INFO 1 --- [simmap-pipeline] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.7.1
+pipeline-1  | 2026-12-11T12:13:14.154475943Z 2026-12-11T12:13:14.154Z  INFO 1 --- [simmap-pipeline] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: e2494e6ffb89f828
+pipeline-1  | 2026-12-11T12:13:14.154482706Z 2026-12-11T12:13:14.154Z  INFO 1 --- [simmap-pipeline] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1796991194152
+pipeline-1  | 2026-12-11T12:13:14.159116950Z 2026-12-11T12:13:14.158Z  INFO 1 --- [simmap-pipeline] [           main] o.a.k.clients.producer.ProducerConfig    : ProducerConfig values: 
+pipeline-1  | 2026-12-11T12:13:14.159139142Z 	acks = -1
+pipeline-1  | 2026-12-11T12:13:14.159143360Z 	auto.include.jmx.reporter = true
+pipeline-1  | 2026-12-11T12:13:14.159146296Z 	batch.size = 16384
+pipeline-1  | 2026-12-11T12:13:14.159148791Z 	bootstrap.servers = [kafka:9092]
+pipeline-1  | 2026-12-11T12:13:14.159150845Z 	buffer.memory = 33554432
+pipeline-1  | 2026-12-11T12:13:14.159153490Z 	client.dns.lookup = use_all_dns_ips
+pipeline-1  | 2026-12-11T12:13:14.159155373Z 	client.id = producer-2
+pipeline-1  | 2026-12-11T12:13:14.159157277Z 	compression.type = none
+pipeline-1  | 2026-12-11T12:13:14.159159140Z 	connections.max.idle.ms = 540000
+pipeline-1  | 2026-12-11T12:13:14.159161024Z 	delivery.timeout.ms = 120000
+pipeline-1  | 2026-12-11T12:13:14.159177716Z 	enable.idempotence = true
+pipeline-1  | 2026-12-11T12:13:14.159179860Z 	enable.metrics.push = true
+pipeline-1  | 2026-12-11T12:13:14.159181773Z 	interceptor.classes = []
+pipeline-1  | 2026-12-11T12:13:14.159183657Z 	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+pipeline-1  | 2026-12-11T12:13:14.159186212Z 	linger.ms = 0
+pipeline-1  | 2026-12-11T12:13:14.159188186Z 	max.block.ms = 60000
+pipeline-1  | 2026-12-11T12:13:14.159190129Z 	max.in.flight.requests.per.connection = 5
+pipeline-1  | 2026-12-11T12:13:14.159192003Z 	max.request.size = 1048576
+pipeline-1  | 2026-12-11T12:13:14.159193886Z 	metadata.max.age.ms = 300000
+pipeline-1  | 2026-12-11T12:13:14.159195800Z 	metadata.max.idle.ms = 300000
+pipeline-1  | 2026-12-11T12:13:14.159197764Z 	metric.reporters = []
+pipeline-1  | 2026-12-11T12:13:14.159199627Z 	metrics.num.samples = 2
+pipeline-1  | 2026-12-11T12:13:14.159205388Z 	metrics.recording.level = INFO
+pipeline-1  | 2026-12-11T12:13:14.159207392Z 	metrics.sample.window.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.159209366Z 	partitioner.adaptive.partitioning.enable = true
+pipeline-1  | 2026-12-11T12:13:14.159211289Z 	partitioner.availability.timeout.ms = 0
+pipeline-1  | 2026-12-11T12:13:14.159213193Z 	partitioner.class = null
+pipeline-1  | 2026-12-11T12:13:14.159215117Z 	partitioner.ignore.keys = false
+pipeline-1  | 2026-12-11T12:13:14.159216990Z 	receive.buffer.bytes = 65536
+pipeline-1  | 2026-12-11T12:13:14.159218864Z 	reconnect.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:14.159220787Z 	reconnect.backoff.ms = 50
+pipeline-1  | 2026-12-11T12:13:14.159222661Z 	request.timeout.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.159224494Z 	retries = 2147483647
+pipeline-1  | 2026-12-11T12:13:14.159226368Z 	retry.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:14.159228242Z 	retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.159230125Z 	sasl.client.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:14.159231969Z 	sasl.jaas.config = null
+pipeline-1  | 2026-12-11T12:13:14.159233832Z 	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+pipeline-1  | 2026-12-11T12:13:14.159235686Z 	sasl.kerberos.min.time.before.relogin = 60000
+pipeline-1  | 2026-12-11T12:13:14.159238741Z 	sasl.kerberos.service.name = null
+pipeline-1  | 2026-12-11T12:13:14.159240655Z 	sasl.kerberos.ticket.renew.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:14.159242489Z 	sasl.kerberos.ticket.renew.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:14.159244352Z 	sasl.login.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:14.159246226Z 	sasl.login.class = null
+pipeline-1  | 2026-12-11T12:13:14.159248109Z 	sasl.login.connect.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:14.159249983Z 	sasl.login.read.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:14.159251846Z 	sasl.login.refresh.buffer.seconds = 300
+pipeline-1  | 2026-12-11T12:13:14.159253730Z 	sasl.login.refresh.min.period.seconds = 60
+pipeline-1  | 2026-12-11T12:13:14.159255603Z 	sasl.login.refresh.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:14.159257477Z 	sasl.login.refresh.window.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:14.159259341Z 	sasl.login.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.159261214Z 	sasl.login.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.159263088Z 	sasl.mechanism = GSSAPI
+pipeline-1  | 2026-12-11T12:13:14.159264951Z 	sasl.oauthbearer.clock.skew.seconds = 30
+pipeline-1  | 2026-12-11T12:13:14.159266835Z 	sasl.oauthbearer.expected.audience = null
+pipeline-1  | 2026-12-11T12:13:14.159268819Z 	sasl.oauthbearer.expected.issuer = null
+pipeline-1  | 2026-12-11T12:13:14.159271413Z 	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+pipeline-1  | 2026-12-11T12:13:14.159274169Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.159276122Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.159277996Z 	sasl.oauthbearer.jwks.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:14.159279900Z 	sasl.oauthbearer.scope.claim.name = scope
+pipeline-1  | 2026-12-11T12:13:14.159281743Z 	sasl.oauthbearer.sub.claim.name = sub
+pipeline-1  | 2026-12-11T12:13:14.159283597Z 	sasl.oauthbearer.token.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:14.159285460Z 	security.protocol = PLAINTEXT
+pipeline-1  | 2026-12-11T12:13:14.159287344Z 	security.providers = null
+pipeline-1  | 2026-12-11T12:13:14.159289217Z 	send.buffer.bytes = 131072
+pipeline-1  | 2026-12-11T12:13:14.159291071Z 	socket.connection.setup.timeout.max.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.159292914Z 	socket.connection.setup.timeout.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.159294768Z 	ssl.cipher.suites = null
+pipeline-1  | 2026-12-11T12:13:14.159296611Z 	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+pipeline-1  | 2026-12-11T12:13:14.159298465Z 	ssl.endpoint.identification.algorithm = https
+pipeline-1  | 2026-12-11T12:13:14.159300358Z 	ssl.engine.factory.class = null
+pipeline-1  | 2026-12-11T12:13:14.159302222Z 	ssl.key.password = null
+pipeline-1  | 2026-12-11T12:13:14.159304075Z 	ssl.keymanager.algorithm = SunX509
+pipeline-1  | 2026-12-11T12:13:14.159305919Z 	ssl.keystore.certificate.chain = null
+pipeline-1  | 2026-12-11T12:13:14.159312121Z 	ssl.keystore.key = null
+pipeline-1  | 2026-12-11T12:13:14.159314145Z 	ssl.keystore.location = null
+pipeline-1  | 2026-12-11T12:13:14.159316068Z 	ssl.keystore.password = null
+pipeline-1  | 2026-12-11T12:13:14.159317912Z 	ssl.keystore.type = JKS
+pipeline-1  | 2026-12-11T12:13:14.159319785Z 	ssl.protocol = TLSv1.3
+pipeline-1  | 2026-12-11T12:13:14.159321639Z 	ssl.provider = null
+pipeline-1  | 2026-12-11T12:13:14.159323512Z 	ssl.secure.random.implementation = null
+pipeline-1  | 2026-12-11T12:13:14.159325386Z 	ssl.trustmanager.algorithm = PKIX
+pipeline-1  | 2026-12-11T12:13:14.159327280Z 	ssl.truststore.certificates = null
+pipeline-1  | 2026-12-11T12:13:14.159329163Z 	ssl.truststore.location = null
+pipeline-1  | 2026-12-11T12:13:14.159331057Z 	ssl.truststore.password = null
+pipeline-1  | 2026-12-11T12:13:14.159332900Z 	ssl.truststore.type = JKS
+pipeline-1  | 2026-12-11T12:13:14.159334974Z 	transaction.timeout.ms = 60000
+pipeline-1  | 2026-12-11T12:13:14.159337218Z 	transactional.id = null
+pipeline-1  | 2026-12-11T12:13:14.159339142Z 	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+pipeline-1  | 2026-12-11T12:13:14.159341106Z 
+pipeline-1  | 2026-12-11T12:13:14.159534573Z 2026-12-11T12:13:14.159Z  INFO 1 --- [simmap-pipeline] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+pipeline-1  | 2026-12-11T12:13:14.160741463Z 2026-12-11T12:13:14.160Z  INFO 1 --- [simmap-pipeline] [           main] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=producer-2] Instantiated an idempotent producer.
+pipeline-1  | 2026-12-11T12:13:14.168830515Z 2026-12-11T12:13:14.168Z  INFO 1 --- [simmap-pipeline] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.7.1
+pipeline-1  | 2026-12-11T12:13:14.168860081Z 2026-12-11T12:13:14.168Z  INFO 1 --- [simmap-pipeline] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: e2494e6ffb89f828
+pipeline-1  | 2026-12-11T12:13:14.168864459Z 2026-12-11T12:13:14.168Z  INFO 1 --- [simmap-pipeline] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1796991194168
+pipeline-1  | 2026-12-11T12:13:14.174063416Z 2026-12-11T12:13:14.173Z  INFO 1 --- [simmap-pipeline] [           main] o.a.k.clients.producer.ProducerConfig    : ProducerConfig values: 
+pipeline-1  | 2026-12-11T12:13:14.174082552Z 	acks = -1
+pipeline-1  | 2026-12-11T12:13:14.174086018Z 	auto.include.jmx.reporter = true
+pipeline-1  | 2026-12-11T12:13:14.174088323Z 	batch.size = 16384
+pipeline-1  | 2026-12-11T12:13:14.174090707Z 	bootstrap.servers = [kafka:9092]
+pipeline-1  | 2026-12-11T12:13:14.174092300Z 	buffer.memory = 33554432
+pipeline-1  | 2026-12-11T12:13:14.174094434Z 	client.dns.lookup = use_all_dns_ips
+pipeline-1  | 2026-12-11T12:13:14.174095977Z 	client.id = producer-3
+pipeline-1  | 2026-12-11T12:13:14.174097590Z 	compression.type = none
+pipeline-1  | 2026-12-11T12:13:14.174099063Z 	connections.max.idle.ms = 540000
+pipeline-1  | 2026-12-11T12:13:14.174100596Z 	delivery.timeout.ms = 120000
+pipeline-1  | 2026-12-11T12:13:14.174102169Z 	enable.idempotence = true
+pipeline-1  | 2026-12-11T12:13:14.174103712Z 	enable.metrics.push = true
+pipeline-1  | 2026-12-11T12:13:14.174105205Z 	interceptor.classes = []
+pipeline-1  | 2026-12-11T12:13:14.174106738Z 	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+pipeline-1  | 2026-12-11T12:13:14.174108922Z 	linger.ms = 0
+pipeline-1  | 2026-12-11T12:13:14.174110515Z 	max.block.ms = 60000
+pipeline-1  | 2026-12-11T12:13:14.174112068Z 	max.in.flight.requests.per.connection = 5
+pipeline-1  | 2026-12-11T12:13:14.174113601Z 	max.request.size = 1048576
+pipeline-1  | 2026-12-11T12:13:14.174115104Z 	metadata.max.age.ms = 300000
+pipeline-1  | 2026-12-11T12:13:14.174116586Z 	metadata.max.idle.ms = 300000
+pipeline-1  | 2026-12-11T12:13:14.174118079Z 	metric.reporters = []
+pipeline-1  | 2026-12-11T12:13:14.174119903Z 	metrics.num.samples = 2
+pipeline-1  | 2026-12-11T12:13:14.174121416Z 	metrics.recording.level = INFO
+pipeline-1  | 2026-12-11T12:13:14.174122938Z 	metrics.sample.window.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.174125954Z 	partitioner.adaptive.partitioning.enable = true
+pipeline-1  | 2026-12-11T12:13:14.174127507Z 	partitioner.availability.timeout.ms = 0
+pipeline-1  | 2026-12-11T12:13:14.174129060Z 	partitioner.class = null
+pipeline-1  | 2026-12-11T12:13:14.174130563Z 	partitioner.ignore.keys = false
+pipeline-1  | 2026-12-11T12:13:14.174132046Z 	receive.buffer.bytes = 65536
+pipeline-1  | 2026-12-11T12:13:14.174133679Z 	reconnect.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:14.174135162Z 	reconnect.backoff.ms = 50
+pipeline-1  | 2026-12-11T12:13:14.174136644Z 	request.timeout.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.174138107Z 	retries = 2147483647
+pipeline-1  | 2026-12-11T12:13:14.174139600Z 	retry.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:14.174141363Z 	retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.174142896Z 	sasl.client.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:14.174157554Z 	sasl.jaas.config = null
+pipeline-1  | 2026-12-11T12:13:14.174159257Z 	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+pipeline-1  | 2026-12-11T12:13:14.174160770Z 	sasl.kerberos.min.time.before.relogin = 60000
+pipeline-1  | 2026-12-11T12:13:14.174162814Z 	sasl.kerberos.service.name = null
+pipeline-1  | 2026-12-11T12:13:14.174164317Z 	sasl.kerberos.ticket.renew.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:14.174165850Z 	sasl.kerberos.ticket.renew.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:14.174167333Z 	sasl.login.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:14.174168816Z 	sasl.login.class = null
+pipeline-1  | 2026-12-11T12:13:14.174170298Z 	sasl.login.connect.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:14.174171811Z 	sasl.login.read.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:14.174173304Z 	sasl.login.refresh.buffer.seconds = 300
+pipeline-1  | 2026-12-11T12:13:14.174174797Z 	sasl.login.refresh.min.period.seconds = 60
+pipeline-1  | 2026-12-11T12:13:14.174176280Z 	sasl.login.refresh.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:14.174177783Z 	sasl.login.refresh.window.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:14.174179265Z 	sasl.login.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.174180738Z 	sasl.login.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.174182241Z 	sasl.mechanism = GSSAPI
+pipeline-1  | 2026-12-11T12:13:14.174183804Z 	sasl.oauthbearer.clock.skew.seconds = 30
+pipeline-1  | 2026-12-11T12:13:14.174185287Z 	sasl.oauthbearer.expected.audience = null
+pipeline-1  | 2026-12-11T12:13:14.174186760Z 	sasl.oauthbearer.expected.issuer = null
+pipeline-1  | 2026-12-11T12:13:14.174188773Z 	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+pipeline-1  | 2026-12-11T12:13:14.174190988Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.174192521Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.174194134Z 	sasl.oauthbearer.jwks.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:14.174195636Z 	sasl.oauthbearer.scope.claim.name = scope
+pipeline-1  | 2026-12-11T12:13:14.174197099Z 	sasl.oauthbearer.sub.claim.name = sub
+pipeline-1  | 2026-12-11T12:13:14.174198582Z 	sasl.oauthbearer.token.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:14.174200085Z 	security.protocol = PLAINTEXT
+pipeline-1  | 2026-12-11T12:13:14.174201598Z 	security.providers = null
+pipeline-1  | 2026-12-11T12:13:14.174203101Z 	send.buffer.bytes = 131072
+pipeline-1  | 2026-12-11T12:13:14.174204573Z 	socket.connection.setup.timeout.max.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.174206056Z 	socket.connection.setup.timeout.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.174207529Z 	ssl.cipher.suites = null
+pipeline-1  | 2026-12-11T12:13:14.174209012Z 	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+pipeline-1  | 2026-12-11T12:13:14.174210495Z 	ssl.endpoint.identification.algorithm = https
+pipeline-1  | 2026-12-11T12:13:14.174211977Z 	ssl.engine.factory.class = null
+pipeline-1  | 2026-12-11T12:13:14.174213450Z 	ssl.key.password = null
+pipeline-1  | 2026-12-11T12:13:14.174214943Z 	ssl.keymanager.algorithm = SunX509
+pipeline-1  | 2026-12-11T12:13:14.174216426Z 	ssl.keystore.certificate.chain = null
+pipeline-1  | 2026-12-11T12:13:14.174217909Z 	ssl.keystore.key = null
+pipeline-1  | 2026-12-11T12:13:14.174219392Z 	ssl.keystore.location = null
+pipeline-1  | 2026-12-11T12:13:14.174220894Z 	ssl.keystore.password = null
+pipeline-1  | 2026-12-11T12:13:14.174222377Z 	ssl.keystore.type = JKS
+pipeline-1  | 2026-12-11T12:13:14.174223900Z 	ssl.protocol = TLSv1.3
+pipeline-1  | 2026-12-11T12:13:14.174225383Z 	ssl.provider = null
+pipeline-1  | 2026-12-11T12:13:14.174226956Z 	ssl.secure.random.implementation = null
+pipeline-1  | 2026-12-11T12:13:14.174228459Z 	ssl.trustmanager.algorithm = PKIX
+pipeline-1  | 2026-12-11T12:13:14.174229962Z 	ssl.truststore.certificates = null
+pipeline-1  | 2026-12-11T12:13:14.174231444Z 	ssl.truststore.location = null
+pipeline-1  | 2026-12-11T12:13:14.174232937Z 	ssl.truststore.password = null
+pipeline-1  | 2026-12-11T12:13:14.174234430Z 	ssl.truststore.type = JKS
+pipeline-1  | 2026-12-11T12:13:14.174235893Z 	transaction.timeout.ms = 60000
+pipeline-1  | 2026-12-11T12:13:14.174237376Z 	transactional.id = null
+pipeline-1  | 2026-12-11T12:13:14.174238919Z 	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+pipeline-1  | 2026-12-11T12:13:14.174240502Z 
+pipeline-1  | 2026-12-11T12:13:14.174590285Z 2026-12-11T12:13:14.174Z  INFO 1 --- [simmap-pipeline] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+pipeline-1  | 2026-12-11T12:13:14.175347427Z 2026-12-11T12:13:14.175Z  INFO 1 --- [simmap-pipeline] [           main] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=producer-3] Instantiated an idempotent producer.
+pipeline-1  | 2026-12-11T12:13:14.180800681Z 2026-12-11T12:13:14.180Z  INFO 1 --- [simmap-pipeline] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.7.1
+pipeline-1  | 2026-12-11T12:13:14.180850556Z 2026-12-11T12:13:14.180Z  INFO 1 --- [simmap-pipeline] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: e2494e6ffb89f828
+pipeline-1  | 2026-12-11T12:13:14.181232791Z 2026-12-11T12:13:14.180Z  INFO 1 --- [simmap-pipeline] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1796991194180
+pipeline-1  | 2026-12-11T12:13:14.183334380Z 2026-12-11T12:13:14.182Z  INFO 1 --- [simmap-pipeline] [           main] o.a.k.clients.producer.ProducerConfig    : ProducerConfig values: 
+pipeline-1  | 2026-12-11T12:13:14.183345250Z 	acks = -1
+pipeline-1  | 2026-12-11T12:13:14.183348036Z 	auto.include.jmx.reporter = true
+pipeline-1  | 2026-12-11T12:13:14.183350570Z 	batch.size = 16384
+pipeline-1  | 2026-12-11T12:13:14.183352955Z 	bootstrap.servers = [kafka:9092]
+pipeline-1  | 2026-12-11T12:13:14.183354608Z 	buffer.memory = 33554432
+pipeline-1  | 2026-12-11T12:13:14.183356772Z 	client.dns.lookup = use_all_dns_ips
+pipeline-1  | 2026-12-11T12:13:14.183358325Z 	client.id = producer-4
+pipeline-1  | 2026-12-11T12:13:14.183359928Z 	compression.type = none
+pipeline-1  | 2026-12-11T12:13:14.183361651Z 	connections.max.idle.ms = 540000
+pipeline-1  | 2026-12-11T12:13:14.183363184Z 	delivery.timeout.ms = 120000
+pipeline-1  | 2026-12-11T12:13:14.183364747Z 	enable.idempotence = true
+pipeline-1  | 2026-12-11T12:13:14.183366260Z 	enable.metrics.push = true
+pipeline-1  | 2026-12-11T12:13:14.183367753Z 	interceptor.classes = []
+pipeline-1  | 2026-12-11T12:13:14.183369286Z 	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+pipeline-1  | 2026-12-11T12:13:14.183371530Z 	linger.ms = 0
+pipeline-1  | 2026-12-11T12:13:14.183373073Z 	max.block.ms = 60000
+pipeline-1  | 2026-12-11T12:13:14.183374646Z 	max.in.flight.requests.per.connection = 5
+pipeline-1  | 2026-12-11T12:13:14.183376169Z 	max.request.size = 1048576
+pipeline-1  | 2026-12-11T12:13:14.183377692Z 	metadata.max.age.ms = 300000
+pipeline-1  | 2026-12-11T12:13:14.183379215Z 	metadata.max.idle.ms = 300000
+pipeline-1  | 2026-12-11T12:13:14.183380738Z 	metric.reporters = []
+pipeline-1  | 2026-12-11T12:13:14.183382271Z 	metrics.num.samples = 2
+pipeline-1  | 2026-12-11T12:13:14.183383773Z 	metrics.recording.level = INFO
+pipeline-1  | 2026-12-11T12:13:14.183385286Z 	metrics.sample.window.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.183386849Z 	partitioner.adaptive.partitioning.enable = true
+pipeline-1  | 2026-12-11T12:13:14.183388673Z 	partitioner.availability.timeout.ms = 0
+pipeline-1  | 2026-12-11T12:13:14.183390256Z 	partitioner.class = null
+pipeline-1  | 2026-12-11T12:13:14.183391789Z 	partitioner.ignore.keys = false
+pipeline-1  | 2026-12-11T12:13:14.183393342Z 	receive.buffer.bytes = 65536
+pipeline-1  | 2026-12-11T12:13:14.183394844Z 	reconnect.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:14.183396327Z 	reconnect.backoff.ms = 50
+pipeline-1  | 2026-12-11T12:13:14.183397810Z 	request.timeout.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.183399283Z 	retries = 2147483647
+pipeline-1  | 2026-12-11T12:13:14.183400776Z 	retry.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:14.183402268Z 	retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.183403801Z 	sasl.client.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:14.183405364Z 	sasl.jaas.config = null
+pipeline-1  | 2026-12-11T12:13:14.183406877Z 	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+pipeline-1  | 2026-12-11T12:13:14.183408380Z 	sasl.kerberos.min.time.before.relogin = 60000
+pipeline-1  | 2026-12-11T12:13:14.183409883Z 	sasl.kerberos.service.name = null
+pipeline-1  | 2026-12-11T12:13:14.183411446Z 	sasl.kerberos.ticket.renew.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:14.183412939Z 	sasl.kerberos.ticket.renew.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:14.183414442Z 	sasl.login.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:14.183416405Z 	sasl.login.class = null
+pipeline-1  | 2026-12-11T12:13:14.183417898Z 	sasl.login.connect.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:14.183419411Z 	sasl.login.read.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:14.183420954Z 	sasl.login.refresh.buffer.seconds = 300
+pipeline-1  | 2026-12-11T12:13:14.183422467Z 	sasl.login.refresh.min.period.seconds = 60
+pipeline-1  | 2026-12-11T12:13:14.183423940Z 	sasl.login.refresh.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:14.183425442Z 	sasl.login.refresh.window.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:14.183426935Z 	sasl.login.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.183428438Z 	sasl.login.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.183429971Z 	sasl.mechanism = GSSAPI
+pipeline-1  | 2026-12-11T12:13:14.183431474Z 	sasl.oauthbearer.clock.skew.seconds = 30
+pipeline-1  | 2026-12-11T12:13:14.183432967Z 	sasl.oauthbearer.expected.audience = null
+pipeline-1  | 2026-12-11T12:13:14.183434460Z 	sasl.oauthbearer.expected.issuer = null
+pipeline-1  | 2026-12-11T12:13:14.183436393Z 	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+pipeline-1  | 2026-12-11T12:13:14.183438627Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.183440180Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.183457303Z 	sasl.oauthbearer.jwks.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:14.183459036Z 	sasl.oauthbearer.scope.claim.name = scope
+pipeline-1  | 2026-12-11T12:13:14.183460539Z 	sasl.oauthbearer.sub.claim.name = sub
+pipeline-1  | 2026-12-11T12:13:14.183462042Z 	sasl.oauthbearer.token.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:14.183463545Z 	security.protocol = PLAINTEXT
+pipeline-1  | 2026-12-11T12:13:14.183465098Z 	security.providers = null
+pipeline-1  | 2026-12-11T12:13:14.183466581Z 	send.buffer.bytes = 131072
+pipeline-1  | 2026-12-11T12:13:14.183468073Z 	socket.connection.setup.timeout.max.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.183469596Z 	socket.connection.setup.timeout.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.183471089Z 	ssl.cipher.suites = null
+pipeline-1  | 2026-12-11T12:13:14.183472592Z 	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+pipeline-1  | 2026-12-11T12:13:14.183474075Z 	ssl.endpoint.identification.algorithm = https
+pipeline-1  | 2026-12-11T12:13:14.183475558Z 	ssl.engine.factory.class = null
+pipeline-1  | 2026-12-11T12:13:14.183477060Z 	ssl.key.password = null
+pipeline-1  | 2026-12-11T12:13:14.183478573Z 	ssl.keymanager.algorithm = SunX509
+pipeline-1  | 2026-12-11T12:13:14.183480056Z 	ssl.keystore.certificate.chain = null
+pipeline-1  | 2026-12-11T12:13:14.183481559Z 	ssl.keystore.key = null
+pipeline-1  | 2026-12-11T12:13:14.183483052Z 	ssl.keystore.location = null
+pipeline-1  | 2026-12-11T12:13:14.183484585Z 	ssl.keystore.password = null
+pipeline-1  | 2026-12-11T12:13:14.183486078Z 	ssl.keystore.type = JKS
+pipeline-1  | 2026-12-11T12:13:14.183487580Z 	ssl.protocol = TLSv1.3
+pipeline-1  | 2026-12-11T12:13:14.183489073Z 	ssl.provider = null
+pipeline-1  | 2026-12-11T12:13:14.183490576Z 	ssl.secure.random.implementation = null
+pipeline-1  | 2026-12-11T12:13:14.183492079Z 	ssl.trustmanager.algorithm = PKIX
+pipeline-1  | 2026-12-11T12:13:14.183493582Z 	ssl.truststore.certificates = null
+pipeline-1  | 2026-12-11T12:13:14.183495065Z 	ssl.truststore.location = null
+pipeline-1  | 2026-12-11T12:13:14.183496567Z 	ssl.truststore.password = null
+pipeline-1  | 2026-12-11T12:13:14.183498040Z 	ssl.truststore.type = JKS
+pipeline-1  | 2026-12-11T12:13:14.183499533Z 	transaction.timeout.ms = 60000
+pipeline-1  | 2026-12-11T12:13:14.183501026Z 	transactional.id = null
+pipeline-1  | 2026-12-11T12:13:14.183502579Z 	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+pipeline-1  | 2026-12-11T12:13:14.183504212Z 
+pipeline-1  | 2026-12-11T12:13:14.183917036Z 2026-12-11T12:13:14.183Z  INFO 1 --- [simmap-pipeline] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+pipeline-1  | 2026-12-11T12:13:14.184772599Z 2026-12-11T12:13:14.184Z  INFO 1 --- [simmap-pipeline] [           main] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=producer-4] Instantiated an idempotent producer.
+pipeline-1  | 2026-12-11T12:13:14.191041686Z 2026-12-11T12:13:14.190Z  INFO 1 --- [simmap-pipeline] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.7.1
+pipeline-1  | 2026-12-11T12:13:14.191069539Z 2026-12-11T12:13:14.190Z  INFO 1 --- [simmap-pipeline] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: e2494e6ffb89f828
+pipeline-1  | 2026-12-11T12:13:14.191117841Z 2026-12-11T12:13:14.190Z  INFO 1 --- [simmap-pipeline] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1796991194190
+pipeline-1  | 2026-12-11T12:13:14.192753885Z 2026-12-11T12:13:14.192Z  INFO 1 --- [simmap-pipeline] [           main] o.a.k.clients.producer.ProducerConfig    : ProducerConfig values: 
+pipeline-1  | 2026-12-11T12:13:14.192766439Z 	acks = -1
+pipeline-1  | 2026-12-11T12:13:14.192769706Z 	auto.include.jmx.reporter = true
+pipeline-1  | 2026-12-11T12:13:14.192773152Z 	batch.size = 16384
+pipeline-1  | 2026-12-11T12:13:14.192776278Z 	bootstrap.servers = [kafka:9092]
+pipeline-1  | 2026-12-11T12:13:14.192778592Z 	buffer.memory = 33554432
+pipeline-1  | 2026-12-11T12:13:14.192781348Z 	client.dns.lookup = use_all_dns_ips
+pipeline-1  | 2026-12-11T12:13:14.192783522Z 	client.id = producer-5
+pipeline-1  | 2026-12-11T12:13:14.192785756Z 	compression.type = none
+pipeline-1  | 2026-12-11T12:13:14.192788010Z 	connections.max.idle.ms = 540000
+pipeline-1  | 2026-12-11T12:13:14.192790425Z 	delivery.timeout.ms = 120000
+pipeline-1  | 2026-12-11T12:13:14.192792789Z 	enable.idempotence = true
+pipeline-1  | 2026-12-11T12:13:14.192795224Z 	enable.metrics.push = true
+pipeline-1  | 2026-12-11T12:13:14.192797608Z 	interceptor.classes = []
+pipeline-1  | 2026-12-11T12:13:14.192799883Z 	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+pipeline-1  | 2026-12-11T12:13:14.192804371Z 	linger.ms = 0
+pipeline-1  | 2026-12-11T12:13:14.192806636Z 	max.block.ms = 60000
+pipeline-1  | 2026-12-11T12:13:14.192808820Z 	max.in.flight.requests.per.connection = 5
+pipeline-1  | 2026-12-11T12:13:14.192811004Z 	max.request.size = 1048576
+pipeline-1  | 2026-12-11T12:13:14.192832946Z 	metadata.max.age.ms = 300000
+pipeline-1  | 2026-12-11T12:13:14.192836963Z 	metadata.max.idle.ms = 300000
+pipeline-1  | 2026-12-11T12:13:14.192839007Z 	metric.reporters = []
+pipeline-1  | 2026-12-11T12:13:14.192840660Z 	metrics.num.samples = 2
+pipeline-1  | 2026-12-11T12:13:14.192842213Z 	metrics.recording.level = INFO
+pipeline-1  | 2026-12-11T12:13:14.192843796Z 	metrics.sample.window.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.192845389Z 	partitioner.adaptive.partitioning.enable = true
+pipeline-1  | 2026-12-11T12:13:14.192846962Z 	partitioner.availability.timeout.ms = 0
+pipeline-1  | 2026-12-11T12:13:14.192848445Z 	partitioner.class = null
+pipeline-1  | 2026-12-11T12:13:14.192850038Z 	partitioner.ignore.keys = false
+pipeline-1  | 2026-12-11T12:13:14.192851541Z 	receive.buffer.bytes = 65536
+pipeline-1  | 2026-12-11T12:13:14.192853034Z 	reconnect.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:14.192854536Z 	reconnect.backoff.ms = 50
+pipeline-1  | 2026-12-11T12:13:14.192856009Z 	request.timeout.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.192857462Z 	retries = 2147483647
+pipeline-1  | 2026-12-11T12:13:14.192858945Z 	retry.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:14.192860498Z 	retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.192862011Z 	sasl.client.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:14.192863483Z 	sasl.jaas.config = null
+pipeline-1  | 2026-12-11T12:13:14.192864966Z 	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+pipeline-1  | 2026-12-11T12:13:14.192866459Z 	sasl.kerberos.min.time.before.relogin = 60000
+pipeline-1  | 2026-12-11T12:13:14.192867932Z 	sasl.kerberos.service.name = null
+pipeline-1  | 2026-12-11T12:13:14.192873943Z 	sasl.kerberos.ticket.renew.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:14.192876729Z 	sasl.kerberos.ticket.renew.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:14.192879814Z 	sasl.login.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:14.192885385Z 	sasl.login.class = null
+pipeline-1  | 2026-12-11T12:13:14.192887850Z 	sasl.login.connect.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:14.192890114Z 	sasl.login.read.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:14.192892448Z 	sasl.login.refresh.buffer.seconds = 300
+pipeline-1  | 2026-12-11T12:13:14.192894723Z 	sasl.login.refresh.min.period.seconds = 60
+pipeline-1  | 2026-12-11T12:13:14.192896987Z 	sasl.login.refresh.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:14.192899251Z 	sasl.login.refresh.window.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:14.192902007Z 	sasl.login.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.192907347Z 	sasl.login.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.192910372Z 	sasl.mechanism = GSSAPI
+pipeline-1  | 2026-12-11T12:13:14.192913288Z 	sasl.oauthbearer.clock.skew.seconds = 30
+pipeline-1  | 2026-12-11T12:13:14.192916103Z 	sasl.oauthbearer.expected.audience = null
+pipeline-1  | 2026-12-11T12:13:14.192918598Z 	sasl.oauthbearer.expected.issuer = null
+pipeline-1  | 2026-12-11T12:13:14.192921624Z 	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+pipeline-1  | 2026-12-11T12:13:14.192923798Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.192925451Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.192926974Z 	sasl.oauthbearer.jwks.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:14.192928487Z 	sasl.oauthbearer.scope.claim.name = scope
+pipeline-1  | 2026-12-11T12:13:14.192929960Z 	sasl.oauthbearer.sub.claim.name = sub
+pipeline-1  | 2026-12-11T12:13:14.192931432Z 	sasl.oauthbearer.token.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:14.192932975Z 	security.protocol = PLAINTEXT
+pipeline-1  | 2026-12-11T12:13:14.192934618Z 	security.providers = null
+pipeline-1  | 2026-12-11T12:13:14.192936111Z 	send.buffer.bytes = 131072
+pipeline-1  | 2026-12-11T12:13:14.192937624Z 	socket.connection.setup.timeout.max.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.192939127Z 	socket.connection.setup.timeout.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.192940680Z 	ssl.cipher.suites = null
+pipeline-1  | 2026-12-11T12:13:14.192942153Z 	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+pipeline-1  | 2026-12-11T12:13:14.192943626Z 	ssl.endpoint.identification.algorithm = https
+pipeline-1  | 2026-12-11T12:13:14.192945138Z 	ssl.engine.factory.class = null
+pipeline-1  | 2026-12-11T12:13:14.192946621Z 	ssl.key.password = null
+pipeline-1  | 2026-12-11T12:13:14.192948134Z 	ssl.keymanager.algorithm = SunX509
+pipeline-1  | 2026-12-11T12:13:14.192949667Z 	ssl.keystore.certificate.chain = null
+pipeline-1  | 2026-12-11T12:13:14.192951150Z 	ssl.keystore.key = null
+pipeline-1  | 2026-12-11T12:13:14.192952613Z 	ssl.keystore.location = null
+pipeline-1  | 2026-12-11T12:13:14.192954115Z 	ssl.keystore.password = null
+pipeline-1  | 2026-12-11T12:13:14.192955578Z 	ssl.keystore.type = JKS
+pipeline-1  | 2026-12-11T12:13:14.192957863Z 	ssl.protocol = TLSv1.3
+pipeline-1  | 2026-12-11T12:13:14.192960678Z 	ssl.provider = null
+pipeline-1  | 2026-12-11T12:13:14.192963644Z 	ssl.secure.random.implementation = null
+pipeline-1  | 2026-12-11T12:13:14.192968533Z 	ssl.trustmanager.algorithm = PKIX
+pipeline-1  | 2026-12-11T12:13:14.192980375Z 	ssl.truststore.certificates = null
+pipeline-1  | 2026-12-11T12:13:14.192983171Z 	ssl.truststore.location = null
+pipeline-1  | 2026-12-11T12:13:14.192985906Z 	ssl.truststore.password = null
+pipeline-1  | 2026-12-11T12:13:14.192989773Z 	ssl.truststore.type = JKS
+pipeline-1  | 2026-12-11T12:13:14.192994262Z 	transaction.timeout.ms = 60000
+pipeline-1  | 2026-12-11T12:13:14.192997147Z 	transactional.id = null
+pipeline-1  | 2026-12-11T12:13:14.193000093Z 	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+pipeline-1  | 2026-12-11T12:13:14.193002808Z 
+pipeline-1  | 2026-12-11T12:13:14.193314099Z 2026-12-11T12:13:14.193Z  INFO 1 --- [simmap-pipeline] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+pipeline-1  | 2026-12-11T12:13:14.193953773Z 2026-12-11T12:13:14.193Z  INFO 1 --- [simmap-pipeline] [           main] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=producer-5] Instantiated an idempotent producer.
+pipeline-1  | 2026-12-11T12:13:14.198800040Z 2026-12-11T12:13:14.198Z  INFO 1 --- [simmap-pipeline] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.7.1
+pipeline-1  | 2026-12-11T12:13:14.198833163Z 2026-12-11T12:13:14.198Z  INFO 1 --- [simmap-pipeline] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: e2494e6ffb89f828
+pipeline-1  | 2026-12-11T12:13:14.198836990Z 2026-12-11T12:13:14.198Z  INFO 1 --- [simmap-pipeline] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1796991194198
+pipeline-1  | 2026-12-11T12:13:14.202531901Z 2026-12-11T12:13:14.202Z  INFO 1 --- [simmap-pipeline] [           main] o.a.camel.component.kafka.KafkaConsumer  : Starting Kafka consumer on topic: estado.enriquecido with breakOnFirstError: false
+pipeline-1  | 2026-12-11T12:13:14.209196499Z 2026-12-11T12:13:14.208Z  INFO 1 --- [simmap-pipeline] [           main] o.a.camel.component.kafka.KafkaConsumer  : Starting Kafka consumer on topic: estado.enriquecido with breakOnFirstError: false
+pipeline-1  | 2026-12-11T12:13:14.210406245Z 2026-12-11T12:13:14.209Z  INFO 1 --- [simmap-pipeline] [           main] o.a.camel.component.kafka.KafkaConsumer  : Starting Kafka consumer on topic: posicoes.normalizadas with breakOnFirstError: false
+pipeline-1  | 2026-12-11T12:13:14.211408377Z 2026-12-11T12:13:14.210Z  INFO 1 --- [simmap-pipeline] [           main] o.a.camel.component.kafka.KafkaConsumer  : Starting Kafka consumer on topic: estado.enriquecido with breakOnFirstError: false
+pipeline-1  | 2026-12-11T12:13:14.212326178Z 2026-12-11T12:13:14.212Z  INFO 1 --- [simmap-pipeline] [           main] o.a.camel.component.kafka.KafkaConsumer  : Starting Kafka consumer on topic: posicoes.brutas with breakOnFirstError: false
+pipeline-1  | 2026-12-11T12:13:14.212741597Z 2026-12-11T12:13:14.212Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.c.component.kafka.KafkaFetchRecords  : Connecting Kafka consumer thread ID posicoes.normalizadas-Thread 0 with poll timeout of 5000 ms
+pipeline-1  | 2026-12-11T12:13:14.212751436Z 2026-12-11T12:13:14.212Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.c.component.kafka.KafkaFetchRecords  : Connecting Kafka consumer thread ID estado.enriquecido-Thread 0 with poll timeout of 5000 ms
+pipeline-1  | 2026-12-11T12:13:14.212755153Z 2026-12-11T12:13:14.212Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.c.component.kafka.KafkaFetchRecords  : Connecting Kafka consumer thread ID estado.enriquecido-Thread 0 with poll timeout of 5000 ms
+pipeline-1  | 2026-12-11T12:13:14.212757557Z 2026-12-11T12:13:14.212Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.c.component.kafka.KafkaFetchRecords  : Connecting Kafka consumer thread ID estado.enriquecido-Thread 0 with poll timeout of 5000 ms
+pipeline-1  | 2026-12-11T12:13:14.213465431Z 2026-12-11T12:13:14.213Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.c.component.kafka.KafkaFetchRecords  : Connecting Kafka consumer thread ID posicoes.brutas-Thread 0 with poll timeout of 5000 ms
+pipeline-1  | 2026-12-11T12:13:14.218961616Z 2026-12-11T12:13:14.218Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.clients.consumer.ConsumerConfig    : ConsumerConfig values: 
+pipeline-1  | 2026-12-11T12:13:14.218993507Z 	allow.auto.create.topics = true
+pipeline-1  | 2026-12-11T12:13:14.218997855Z 	auto.commit.interval.ms = 5000
+pipeline-1  | 2026-12-11T12:13:14.219000019Z 	auto.include.jmx.reporter = true
+pipeline-1  | 2026-12-11T12:13:14.219018985Z 	auto.offset.reset = latest
+pipeline-1  | 2026-12-11T12:13:14.219021250Z 	bootstrap.servers = [kafka:9092]
+pipeline-1  | 2026-12-11T12:13:14.219023554Z 	check.crcs = true
+pipeline-1  | 2026-12-11T12:13:14.219026469Z 	client.dns.lookup = use_all_dns_ips
+pipeline-1  | 2026-12-11T12:13:14.219028533Z 	client.id = consumer-publicador-2
+pipeline-1  | 2026-12-11T12:13:14.219030567Z 	client.rack = 
+pipeline-1  | 2026-12-11T12:13:14.219033272Z 	connections.max.idle.ms = 540000
+pipeline-1  | 2026-12-11T12:13:14.219035336Z 	default.api.timeout.ms = 60000
+pipeline-1  | 2026-12-11T12:13:14.219037330Z 	enable.auto.commit = true
+pipeline-1  | 2026-12-11T12:13:14.219039294Z 	enable.metrics.push = true
+pipeline-1  | 2026-12-11T12:13:14.219044003Z 	exclude.internal.topics = true
+pipeline-1  | 2026-12-11T12:13:14.219045966Z 	fetch.max.bytes = 52428800
+pipeline-1  | 2026-12-11T12:13:14.219048441Z 	fetch.max.wait.ms = 500
+pipeline-1  | 2026-12-11T12:13:14.219050545Z 	fetch.min.bytes = 1
+pipeline-1  | 2026-12-11T12:13:14.219052569Z 	group.id = publicador
+pipeline-1  | 2026-12-11T12:13:14.219054583Z 	group.instance.id = null
+pipeline-1  | 2026-12-11T12:13:14.219056697Z 	group.protocol = classic
+pipeline-1  | 2026-12-11T12:13:14.219058771Z 	group.remote.assignor = null
+pipeline-1  | 2026-12-11T12:13:14.219060785Z 	heartbeat.interval.ms = 3000
+pipeline-1  | 2026-12-11T12:13:14.219062868Z 	interceptor.classes = []
+pipeline-1  | 2026-12-11T12:13:14.219064993Z 	internal.leave.group.on.close = true
+pipeline-1  | 2026-12-11T12:13:14.219067207Z 	internal.throw.on.fetch.stable.offset.unsupported = false
+pipeline-1  | 2026-12-11T12:13:14.219070132Z 	isolation.level = read_uncommitted
+pipeline-1  | 2026-12-11T12:13:14.219072266Z 	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+pipeline-1  | 2026-12-11T12:13:14.219074811Z 	max.partition.fetch.bytes = 1048576
+pipeline-1  | 2026-12-11T12:13:14.219077055Z 	max.poll.interval.ms = 300000
+pipeline-1  | 2026-12-11T12:13:14.219079300Z 	max.poll.records = 500
+pipeline-1  | 2026-12-11T12:13:14.219081434Z 	metadata.max.age.ms = 300000
+pipeline-1  | 2026-12-11T12:13:14.219083417Z 	metric.reporters = []
+pipeline-1  | 2026-12-11T12:13:14.219085461Z 	metrics.num.samples = 2
+pipeline-1  | 2026-12-11T12:13:14.219087535Z 	metrics.recording.level = INFO
+pipeline-1  | 2026-12-11T12:13:14.219089509Z 	metrics.sample.window.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.219091553Z 	partition.assignment.strategy = [org.apache.kafka.clients.consumer.RangeAssignor]
+pipeline-1  | 2026-12-11T12:13:14.219093697Z 	receive.buffer.bytes = 65536
+pipeline-1  | 2026-12-11T12:13:14.219096112Z 	reconnect.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:14.219098496Z 	reconnect.backoff.ms = 50
+pipeline-1  | 2026-12-11T12:13:14.219100821Z 	request.timeout.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.219102995Z 	retry.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:14.219105219Z 	retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.219107383Z 	sasl.client.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:14.219109497Z 	sasl.jaas.config = null
+pipeline-1  | 2026-12-11T12:13:14.219111861Z 	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+pipeline-1  | 2026-12-11T12:13:14.219114196Z 	sasl.kerberos.min.time.before.relogin = 60000
+pipeline-1  | 2026-12-11T12:13:14.219116490Z 	sasl.kerberos.service.name = null
+pipeline-1  | 2026-12-11T12:13:14.219118724Z 	sasl.kerberos.ticket.renew.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:14.219121099Z 	sasl.kerberos.ticket.renew.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:14.219123253Z 	sasl.login.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:14.219125477Z 	sasl.login.class = null
+pipeline-1  | 2026-12-11T12:13:14.219127742Z 	sasl.login.connect.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:14.219129946Z 	sasl.login.read.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:14.219132110Z 	sasl.login.refresh.buffer.seconds = 300
+pipeline-1  | 2026-12-11T12:13:14.219134474Z 	sasl.login.refresh.min.period.seconds = 60
+pipeline-1  | 2026-12-11T12:13:14.219138282Z 	sasl.login.refresh.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:14.219140676Z 	sasl.login.refresh.window.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:14.219143071Z 	sasl.login.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.219145165Z 	sasl.login.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.219147339Z 	sasl.mechanism = GSSAPI
+pipeline-1  | 2026-12-11T12:13:14.219149643Z 	sasl.oauthbearer.clock.skew.seconds = 30
+pipeline-1  | 2026-12-11T12:13:14.219151907Z 	sasl.oauthbearer.expected.audience = null
+pipeline-1  | 2026-12-11T12:13:14.219153881Z 	sasl.oauthbearer.expected.issuer = null
+pipeline-1  | 2026-12-11T12:13:14.219155805Z 	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+pipeline-1  | 2026-12-11T12:13:14.219157999Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.219160233Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.219162337Z 	sasl.oauthbearer.jwks.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:14.219164592Z 	sasl.oauthbearer.scope.claim.name = scope
+pipeline-1  | 2026-12-11T12:13:14.219166716Z 	sasl.oauthbearer.sub.claim.name = sub
+pipeline-1  | 2026-12-11T12:13:14.219175222Z 	sasl.oauthbearer.token.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:14.219177516Z 	security.protocol = PLAINTEXT
+pipeline-1  | 2026-12-11T12:13:14.219179540Z 	security.providers = null
+pipeline-1  | 2026-12-11T12:13:14.219181604Z 	send.buffer.bytes = 131072
+pipeline-1  | 2026-12-11T12:13:14.219183658Z 	session.timeout.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.219185752Z 	socket.connection.setup.timeout.max.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.219187765Z 	socket.connection.setup.timeout.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.219189769Z 	ssl.cipher.suites = null
+pipeline-1  | 2026-12-11T12:13:14.219191853Z 	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+pipeline-1  | 2026-12-11T12:13:14.219193867Z 	ssl.endpoint.identification.algorithm = https
+pipeline-1  | 2026-12-11T12:13:14.219196031Z 	ssl.engine.factory.class = null
+pipeline-1  | 2026-12-11T12:13:14.219198165Z 	ssl.key.password = null
+pipeline-1  | 2026-12-11T12:13:14.219200229Z 	ssl.keymanager.algorithm = SunX509
+pipeline-1  | 2026-12-11T12:13:14.219202353Z 	ssl.keystore.certificate.chain = null
+pipeline-1  | 2026-12-11T12:13:14.219204487Z 	ssl.keystore.key = null
+pipeline-1  | 2026-12-11T12:13:14.219206621Z 	ssl.keystore.location = null
+pipeline-1  | 2026-12-11T12:13:14.219208755Z 	ssl.keystore.password = null
+pipeline-1  | 2026-12-11T12:13:14.219210859Z 	ssl.keystore.type = JKS
+pipeline-1  | 2026-12-11T12:13:14.219213003Z 	ssl.protocol = TLSv1.3
+pipeline-1  | 2026-12-11T12:13:14.219215077Z 	ssl.provider = null
+pipeline-1  | 2026-12-11T12:13:14.219217171Z 	ssl.secure.random.implementation = null
+pipeline-1  | 2026-12-11T12:13:14.219219696Z 	ssl.trustmanager.algorithm = PKIX
+pipeline-1  | 2026-12-11T12:13:14.219221690Z 	ssl.truststore.certificates = null
+pipeline-1  | 2026-12-11T12:13:14.219224004Z 	ssl.truststore.location = null
+pipeline-1  | 2026-12-11T12:13:14.219226249Z 	ssl.truststore.password = null
+pipeline-1  | 2026-12-11T12:13:14.219228272Z 	ssl.truststore.type = JKS
+pipeline-1  | 2026-12-11T12:13:14.219230356Z 	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+pipeline-1  | 2026-12-11T12:13:14.219232851Z 
+pipeline-1  | 2026-12-11T12:13:14.219234915Z 2026-12-11T12:13:14.218Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.k.clients.consumer.ConsumerConfig    : ConsumerConfig values: 
+pipeline-1  | 2026-12-11T12:13:14.219237279Z 	allow.auto.create.topics = true
+pipeline-1  | 2026-12-11T12:13:14.219239464Z 	auto.commit.interval.ms = 5000
+pipeline-1  | 2026-12-11T12:13:14.219241598Z 	auto.include.jmx.reporter = true
+pipeline-1  | 2026-12-11T12:13:14.219243672Z 	auto.offset.reset = latest
+pipeline-1  | 2026-12-11T12:13:14.219245705Z 	bootstrap.servers = [kafka:9092]
+pipeline-1  | 2026-12-11T12:13:14.219247779Z 	check.crcs = true
+pipeline-1  | 2026-12-11T12:13:14.219249933Z 	client.dns.lookup = use_all_dns_ips
+pipeline-1  | 2026-12-11T12:13:14.219252088Z 	client.id = consumer-gestor-fontes-3
+pipeline-1  | 2026-12-11T12:13:14.219254272Z 	client.rack = 
+pipeline-1  | 2026-12-11T12:13:14.219256536Z 	connections.max.idle.ms = 540000
+pipeline-1  | 2026-12-11T12:13:14.219258590Z 	default.api.timeout.ms = 60000
+pipeline-1  | 2026-12-11T12:13:14.219260724Z 	enable.auto.commit = true
+pipeline-1  | 2026-12-11T12:13:14.219262808Z 	enable.metrics.push = true
+pipeline-1  | 2026-12-11T12:13:14.219265593Z 	exclude.internal.topics = true
+pipeline-1  | 2026-12-11T12:13:14.219267687Z 	fetch.max.bytes = 52428800
+pipeline-1  | 2026-12-11T12:13:14.219269711Z 	fetch.max.wait.ms = 500
+pipeline-1  | 2026-12-11T12:13:14.219271765Z 	fetch.min.bytes = 1
+pipeline-1  | 2026-12-11T12:13:14.219273819Z 	group.id = gestor-fontes
+pipeline-1  | 2026-12-11T12:13:14.219275933Z 	group.instance.id = null
+pipeline-1  | 2026-12-11T12:13:14.219277987Z 	group.protocol = classic
+pipeline-1  | 2026-12-11T12:13:14.219279970Z 	group.remote.assignor = null
+pipeline-1  | 2026-12-11T12:13:14.219282064Z 	heartbeat.interval.ms = 3000
+pipeline-1  | 2026-12-11T12:13:14.219284178Z 	interceptor.classes = []
+pipeline-1  | 2026-12-11T12:13:14.219286282Z 	internal.leave.group.on.close = true
+pipeline-1  | 2026-12-11T12:13:14.219288356Z 	internal.throw.on.fetch.stable.offset.unsupported = false
+pipeline-1  | 2026-12-11T12:13:14.219290571Z 	isolation.level = read_uncommitted
+pipeline-1  | 2026-12-11T12:13:14.219292685Z 	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+pipeline-1  | 2026-12-11T12:13:14.219294869Z 	max.partition.fetch.bytes = 1048576
+pipeline-1  | 2026-12-11T12:13:14.219296903Z 	max.poll.interval.ms = 300000
+pipeline-1  | 2026-12-11T12:13:14.219298906Z 	max.poll.records = 500
+pipeline-1  | 2026-12-11T12:13:14.219300990Z 	metadata.max.age.ms = 300000
+pipeline-1  | 2026-12-11T12:13:14.219303024Z 	metric.reporters = []
+pipeline-1  | 2026-12-11T12:13:14.219305168Z 	metrics.num.samples = 2
+pipeline-1  | 2026-12-11T12:13:14.219307272Z 	metrics.recording.level = INFO
+pipeline-1  | 2026-12-11T12:13:14.219309456Z 	metrics.sample.window.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.219311651Z 	partition.assignment.strategy = [org.apache.kafka.clients.consumer.RangeAssignor]
+pipeline-1  | 2026-12-11T12:13:14.219313875Z 	receive.buffer.bytes = 65536
+pipeline-1  | 2026-12-11T12:13:14.219320988Z 	reconnect.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:14.219323433Z 	reconnect.backoff.ms = 50
+pipeline-1  | 2026-12-11T12:13:14.219325617Z 	request.timeout.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.219327741Z 	retry.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:14.219329745Z 	retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.219331979Z 	sasl.client.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:14.219334083Z 	sasl.jaas.config = null
+pipeline-1  | 2026-12-11T12:13:14.219336147Z 	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+pipeline-1  | 2026-12-11T12:13:14.219338141Z 	sasl.kerberos.min.time.before.relogin = 60000
+pipeline-1  | 2026-12-11T12:13:14.219340295Z 	sasl.kerberos.service.name = null
+pipeline-1  | 2026-12-11T12:13:14.219342319Z 	sasl.kerberos.ticket.renew.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:14.219344393Z 	sasl.kerberos.ticket.renew.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:14.219346407Z 	sasl.login.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:14.219348521Z 	sasl.login.class = null
+pipeline-1  | 2026-12-11T12:13:14.219350474Z 	sasl.login.connect.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:14.219352448Z 	sasl.login.read.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:14.219354742Z 	sasl.login.refresh.buffer.seconds = 300
+pipeline-1  | 2026-12-11T12:13:14.219356886Z 	sasl.login.refresh.min.period.seconds = 60
+pipeline-1  | 2026-12-11T12:13:14.219358990Z 	sasl.login.refresh.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:14.219361195Z 	sasl.login.refresh.window.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:14.219363238Z 	sasl.login.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.219365322Z 	sasl.login.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.219367256Z 	sasl.mechanism = GSSAPI
+pipeline-1  | 2026-12-11T12:13:14.219369350Z 	sasl.oauthbearer.clock.skew.seconds = 30
+pipeline-1  | 2026-12-11T12:13:14.219371404Z 	sasl.oauthbearer.expected.audience = null
+pipeline-1  | 2026-12-11T12:13:14.219373478Z 	sasl.oauthbearer.expected.issuer = null
+pipeline-1  | 2026-12-11T12:13:14.219375652Z 	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+pipeline-1  | 2026-12-11T12:13:14.219377896Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.219379990Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.219384168Z 	sasl.oauthbearer.jwks.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:14.219386352Z 	sasl.oauthbearer.scope.claim.name = scope
+pipeline-1  | 2026-12-11T12:13:14.219389468Z 	sasl.oauthbearer.sub.claim.name = sub
+pipeline-1  | 2026-12-11T12:13:14.219391853Z 	sasl.oauthbearer.token.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:14.219394047Z 	security.protocol = PLAINTEXT
+pipeline-1  | 2026-12-11T12:13:14.219396261Z 	security.providers = null
+pipeline-1  | 2026-12-11T12:13:14.219399076Z 	send.buffer.bytes = 131072
+pipeline-1  | 2026-12-11T12:13:14.219401351Z 	session.timeout.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.219403535Z 	socket.connection.setup.timeout.max.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.219405759Z 	socket.connection.setup.timeout.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.219407883Z 	ssl.cipher.suites = null
+pipeline-1  | 2026-12-11T12:13:14.219410047Z 	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+pipeline-1  | 2026-12-11T12:13:14.219412221Z 	ssl.endpoint.identification.algorithm = https
+pipeline-1  | 2026-12-11T12:13:14.219414466Z 	ssl.engine.factory.class = null
+pipeline-1  | 2026-12-11T12:13:14.219416520Z 	ssl.key.password = null
+pipeline-1  | 2026-12-11T12:13:14.219418664Z 	ssl.keymanager.algorithm = SunX509
+pipeline-1  | 2026-12-11T12:13:14.219420497Z 	ssl.keystore.certificate.chain = null
+pipeline-1  | 2026-12-11T12:13:14.219422311Z 	ssl.keystore.key = null
+pipeline-1  | 2026-12-11T12:13:14.219424214Z 	ssl.keystore.location = null
+pipeline-1  | 2026-12-11T12:13:14.219426408Z 	ssl.keystore.password = null
+pipeline-1  | 2026-12-11T12:13:14.219428542Z 	ssl.keystore.type = JKS
+pipeline-1  | 2026-12-11T12:13:14.219430666Z 	ssl.protocol = TLSv1.3
+pipeline-1  | 2026-12-11T12:13:14.219432841Z 	ssl.provider = null
+pipeline-1  | 2026-12-11T12:13:14.219435175Z 	ssl.secure.random.implementation = null
+pipeline-1  | 2026-12-11T12:13:14.219437259Z 	ssl.trustmanager.algorithm = PKIX
+pipeline-1  | 2026-12-11T12:13:14.219439353Z 	ssl.truststore.certificates = null
+pipeline-1  | 2026-12-11T12:13:14.219441637Z 	ssl.truststore.location = null
+pipeline-1  | 2026-12-11T12:13:14.219443942Z 	ssl.truststore.password = null
+pipeline-1  | 2026-12-11T12:13:14.219446096Z 	ssl.truststore.type = JKS
+pipeline-1  | 2026-12-11T12:13:14.219448260Z 	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+pipeline-1  | 2026-12-11T12:13:14.219450735Z 
+pipeline-1  | 2026-12-11T12:13:14.219452798Z 2026-12-11T12:13:14.218Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.k.clients.consumer.ConsumerConfig    : ConsumerConfig values: 
+pipeline-1  | 2026-12-11T12:13:14.219455073Z 	allow.auto.create.topics = true
+pipeline-1  | 2026-12-11T12:13:14.219457237Z 	auto.commit.interval.ms = 5000
+pipeline-1  | 2026-12-11T12:13:14.219470562Z 	auto.include.jmx.reporter = true
+pipeline-1  | 2026-12-11T12:13:14.219472947Z 	auto.offset.reset = latest
+pipeline-1  | 2026-12-11T12:13:14.219475001Z 	bootstrap.servers = [kafka:9092]
+pipeline-1  | 2026-12-11T12:13:14.219476984Z 	check.crcs = true
+pipeline-1  | 2026-12-11T12:13:14.219479088Z 	client.dns.lookup = use_all_dns_ips
+pipeline-1  | 2026-12-11T12:13:14.219481212Z 	client.id = consumer-calculador-4
+pipeline-1  | 2026-12-11T12:13:14.219483417Z 	client.rack = 
+pipeline-1  | 2026-12-11T12:13:14.219485551Z 	connections.max.idle.ms = 540000
+pipeline-1  | 2026-12-11T12:13:14.219487594Z 	default.api.timeout.ms = 60000
+pipeline-1  | 2026-12-11T12:13:14.219489668Z 	enable.auto.commit = true
+pipeline-1  | 2026-12-11T12:13:14.219491642Z 	enable.metrics.push = true
+pipeline-1  | 2026-12-11T12:13:14.219493696Z 	exclude.internal.topics = true
+pipeline-1  | 2026-12-11T12:13:14.219495810Z 	fetch.max.bytes = 52428800
+pipeline-1  | 2026-12-11T12:13:14.219497914Z 	fetch.max.wait.ms = 500
+pipeline-1  | 2026-12-11T12:13:14.219499898Z 	fetch.min.bytes = 1
+pipeline-1  | 2026-12-11T12:13:14.219501862Z 	group.id = calculador
+pipeline-1  | 2026-12-11T12:13:14.219503875Z 	group.instance.id = null
+pipeline-1  | 2026-12-11T12:13:14.219505949Z 	group.protocol = classic
+pipeline-1  | 2026-12-11T12:13:14.219508003Z 	group.remote.assignor = null
+pipeline-1  | 2026-12-11T12:13:14.219510057Z 	heartbeat.interval.ms = 3000
+pipeline-1  | 2026-12-11T12:13:14.219512051Z 	interceptor.classes = []
+pipeline-1  | 2026-12-11T12:13:14.219514055Z 	internal.leave.group.on.close = true
+pipeline-1  | 2026-12-11T12:13:14.219516600Z 	internal.throw.on.fetch.stable.offset.unsupported = false
+pipeline-1  | 2026-12-11T12:13:14.219518764Z 	isolation.level = read_uncommitted
+pipeline-1  | 2026-12-11T12:13:14.219520878Z 	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+pipeline-1  | 2026-12-11T12:13:14.219523122Z 	max.partition.fetch.bytes = 1048576
+pipeline-1  | 2026-12-11T12:13:14.219525727Z 	max.poll.interval.ms = 300000
+pipeline-1  | 2026-12-11T12:13:14.219527761Z 	max.poll.records = 500
+pipeline-1  | 2026-12-11T12:13:14.219529845Z 	metadata.max.age.ms = 300000
+pipeline-1  | 2026-12-11T12:13:14.219531929Z 	metric.reporters = []
+pipeline-1  | 2026-12-11T12:13:14.219534033Z 	metrics.num.samples = 2
+pipeline-1  | 2026-12-11T12:13:14.219536096Z 	metrics.recording.level = INFO
+pipeline-1  | 2026-12-11T12:13:14.219538120Z 	metrics.sample.window.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.219540084Z 	partition.assignment.strategy = [org.apache.kafka.clients.consumer.RangeAssignor]
+pipeline-1  | 2026-12-11T12:13:14.219542088Z 	receive.buffer.bytes = 65536
+pipeline-1  | 2026-12-11T12:13:14.219544092Z 	reconnect.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:14.219546025Z 	reconnect.backoff.ms = 50
+pipeline-1  | 2026-12-11T12:13:14.219548179Z 	request.timeout.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.219550253Z 	retry.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:14.219552257Z 	retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.219554281Z 	sasl.client.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:14.219556395Z 	sasl.jaas.config = null
+pipeline-1  | 2026-12-11T12:13:14.219558439Z 	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+pipeline-1  | 2026-12-11T12:13:14.219562637Z 	sasl.kerberos.min.time.before.relogin = 60000
+pipeline-1  | 2026-12-11T12:13:14.219564761Z 	sasl.kerberos.service.name = null
+pipeline-1  | 2026-12-11T12:13:14.219566685Z 	sasl.kerberos.ticket.renew.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:14.219568718Z 	sasl.kerberos.ticket.renew.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:14.219570702Z 	sasl.login.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:14.219572726Z 	sasl.login.class = null
+pipeline-1  | 2026-12-11T12:13:14.219574760Z 	sasl.login.connect.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:14.219576814Z 	sasl.login.read.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:14.219578918Z 	sasl.login.refresh.buffer.seconds = 300
+pipeline-1  | 2026-12-11T12:13:14.219581072Z 	sasl.login.refresh.min.period.seconds = 60
+pipeline-1  | 2026-12-11T12:13:14.219583146Z 	sasl.login.refresh.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:14.219585170Z 	sasl.login.refresh.window.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:14.219587224Z 	sasl.login.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.219589267Z 	sasl.login.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.219591341Z 	sasl.mechanism = GSSAPI
+pipeline-1  | 2026-12-11T12:13:14.219593295Z 	sasl.oauthbearer.clock.skew.seconds = 30
+pipeline-1  | 2026-12-11T12:13:14.219595339Z 	sasl.oauthbearer.expected.audience = null
+pipeline-1  | 2026-12-11T12:13:14.219597393Z 	sasl.oauthbearer.expected.issuer = null
+pipeline-1  | 2026-12-11T12:13:14.219599407Z 	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+pipeline-1  | 2026-12-11T12:13:14.219601390Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.219603484Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.219605488Z 	sasl.oauthbearer.jwks.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:14.219613053Z 	sasl.oauthbearer.scope.claim.name = scope
+pipeline-1  | 2026-12-11T12:13:14.219615317Z 	sasl.oauthbearer.sub.claim.name = sub
+pipeline-1  | 2026-12-11T12:13:14.219617471Z 	sasl.oauthbearer.token.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:14.219619495Z 	security.protocol = PLAINTEXT
+pipeline-1  | 2026-12-11T12:13:14.219621549Z 	security.providers = null
+pipeline-1  | 2026-12-11T12:13:14.219623572Z 	send.buffer.bytes = 131072
+pipeline-1  | 2026-12-11T12:13:14.219625626Z 	session.timeout.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.219627630Z 	socket.connection.setup.timeout.max.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.219629654Z 	socket.connection.setup.timeout.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.219631728Z 	ssl.cipher.suites = null
+pipeline-1  | 2026-12-11T12:13:14.219633862Z 	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+pipeline-1  | 2026-12-11T12:13:14.219635886Z 	ssl.endpoint.identification.algorithm = https
+pipeline-1  | 2026-12-11T12:13:14.219637930Z 	ssl.engine.factory.class = null
+pipeline-1  | 2026-12-11T12:13:14.219639914Z 	ssl.key.password = null
+pipeline-1  | 2026-12-11T12:13:14.219641977Z 	ssl.keymanager.algorithm = SunX509
+pipeline-1  | 2026-12-11T12:13:14.219644071Z 	ssl.keystore.certificate.chain = null
+pipeline-1  | 2026-12-11T12:13:14.219646456Z 	ssl.keystore.key = null
+pipeline-1  | 2026-12-11T12:13:14.219648530Z 	ssl.keystore.location = null
+pipeline-1  | 2026-12-11T12:13:14.219650534Z 	ssl.keystore.password = null
+pipeline-1  | 2026-12-11T12:13:14.219654341Z 	ssl.keystore.type = JKS
+pipeline-1  | 2026-12-11T12:13:14.219656355Z 	ssl.protocol = TLSv1.3
+pipeline-1  | 2026-12-11T12:13:14.219658469Z 	ssl.provider = null
+pipeline-1  | 2026-12-11T12:13:14.219660543Z 	ssl.secure.random.implementation = null
+pipeline-1  | 2026-12-11T12:13:14.219662617Z 	ssl.trustmanager.algorithm = PKIX
+pipeline-1  | 2026-12-11T12:13:14.219664681Z 	ssl.truststore.certificates = null
+pipeline-1  | 2026-12-11T12:13:14.219666835Z 	ssl.truststore.location = null
+pipeline-1  | 2026-12-11T12:13:14.219668989Z 	ssl.truststore.password = null
+pipeline-1  | 2026-12-11T12:13:14.219671053Z 	ssl.truststore.type = JKS
+pipeline-1  | 2026-12-11T12:13:14.219673217Z 	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+pipeline-1  | 2026-12-11T12:13:14.219675411Z 
+pipeline-1  | 2026-12-11T12:13:14.219677505Z 2026-12-11T12:13:14.218Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.clients.consumer.ConsumerConfig    : ConsumerConfig values: 
+pipeline-1  | 2026-12-11T12:13:14.219679639Z 	allow.auto.create.topics = true
+pipeline-1  | 2026-12-11T12:13:14.219681783Z 	auto.commit.interval.ms = 5000
+pipeline-1  | 2026-12-11T12:13:14.219683947Z 	auto.include.jmx.reporter = true
+pipeline-1  | 2026-12-11T12:13:14.219685981Z 	auto.offset.reset = latest
+pipeline-1  | 2026-12-11T12:13:14.219688456Z 	bootstrap.servers = [kafka:9092]
+pipeline-1  | 2026-12-11T12:13:14.219690690Z 	check.crcs = true
+pipeline-1  | 2026-12-11T12:13:14.219692934Z 	client.dns.lookup = use_all_dns_ips
+pipeline-1  | 2026-12-11T12:13:14.219694938Z 	client.id = consumer-gravador-5
+pipeline-1  | 2026-12-11T12:13:14.219696882Z 	client.rack = 
+pipeline-1  | 2026-12-11T12:13:14.219699096Z 	connections.max.idle.ms = 540000
+pipeline-1  | 2026-12-11T12:13:14.219701080Z 	default.api.timeout.ms = 60000
+pipeline-1  | 2026-12-11T12:13:14.219703214Z 	enable.auto.commit = true
+pipeline-1  | 2026-12-11T12:13:14.219705328Z 	enable.metrics.push = true
+pipeline-1  | 2026-12-11T12:13:14.219707361Z 	exclude.internal.topics = true
+pipeline-1  | 2026-12-11T12:13:14.219709666Z 	fetch.max.bytes = 52428800
+pipeline-1  | 2026-12-11T12:13:14.219712331Z 	fetch.max.wait.ms = 500
+pipeline-1  | 2026-12-11T12:13:14.219714565Z 	fetch.min.bytes = 1
+pipeline-1  | 2026-12-11T12:13:14.219716599Z 	group.id = gravador
+pipeline-1  | 2026-12-11T12:13:14.219719214Z 	group.instance.id = null
+pipeline-1  | 2026-12-11T12:13:14.219721348Z 	group.protocol = classic
+pipeline-1  | 2026-12-11T12:13:14.219723452Z 	group.remote.assignor = null
+pipeline-1  | 2026-12-11T12:13:14.219725526Z 	heartbeat.interval.ms = 3000
+pipeline-1  | 2026-12-11T12:13:14.219727690Z 	interceptor.classes = []
+pipeline-1  | 2026-12-11T12:13:14.219732469Z 	internal.leave.group.on.close = true
+pipeline-1  | 2026-12-11T12:13:14.219736497Z 	internal.throw.on.fetch.stable.offset.unsupported = false
+pipeline-1  | 2026-12-11T12:13:14.219739472Z 	isolation.level = read_uncommitted
+pipeline-1  | 2026-12-11T12:13:14.219741847Z 	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+pipeline-1  | 2026-12-11T12:13:14.219744662Z 	max.partition.fetch.bytes = 1048576
+pipeline-1  | 2026-12-11T12:13:14.219747027Z 	max.poll.interval.ms = 300000
+pipeline-1  | 2026-12-11T12:13:14.219749261Z 	max.poll.records = 500
+pipeline-1  | 2026-12-11T12:13:14.219751696Z 	metadata.max.age.ms = 300000
+pipeline-1  | 2026-12-11T12:13:14.219754100Z 	metric.reporters = []
+pipeline-1  | 2026-12-11T12:13:14.219756405Z 	metrics.num.samples = 2
+pipeline-1  | 2026-12-11T12:13:14.219758689Z 	metrics.recording.level = INFO
+pipeline-1  | 2026-12-11T12:13:14.219760883Z 	metrics.sample.window.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.219762967Z 	partition.assignment.strategy = [org.apache.kafka.clients.consumer.RangeAssignor]
+pipeline-1  | 2026-12-11T12:13:14.219773417Z 	receive.buffer.bytes = 65536
+pipeline-1  | 2026-12-11T12:13:14.219775892Z 	reconnect.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:14.219778226Z 	reconnect.backoff.ms = 50
+pipeline-1  | 2026-12-11T12:13:14.219780540Z 	request.timeout.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.219782654Z 	retry.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:14.219784989Z 	retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.219787293Z 	sasl.client.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:14.219789487Z 	sasl.jaas.config = null
+pipeline-1  | 2026-12-11T12:13:14.219793385Z 	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+pipeline-1  | 2026-12-11T12:13:14.219796751Z 	sasl.kerberos.min.time.before.relogin = 60000
+pipeline-1  | 2026-12-11T12:13:14.219799066Z 	sasl.kerberos.service.name = null
+pipeline-1  | 2026-12-11T12:13:14.219801450Z 	sasl.kerberos.ticket.renew.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:14.219803774Z 	sasl.kerberos.ticket.renew.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:14.219805909Z 	sasl.login.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:14.219808193Z 	sasl.login.class = null
+pipeline-1  | 2026-12-11T12:13:14.219810567Z 	sasl.login.connect.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:14.219812842Z 	sasl.login.read.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:14.219815106Z 	sasl.login.refresh.buffer.seconds = 300
+pipeline-1  | 2026-12-11T12:13:14.219817460Z 	sasl.login.refresh.min.period.seconds = 60
+pipeline-1  | 2026-12-11T12:13:14.219819715Z 	sasl.login.refresh.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:14.219821949Z 	sasl.login.refresh.window.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:14.219824083Z 	sasl.login.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.219826498Z 	sasl.login.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.219828602Z 	sasl.mechanism = GSSAPI
+pipeline-1  | 2026-12-11T12:13:14.219830676Z 	sasl.oauthbearer.clock.skew.seconds = 30
+pipeline-1  | 2026-12-11T12:13:14.219832709Z 	sasl.oauthbearer.expected.audience = null
+pipeline-1  | 2026-12-11T12:13:14.219834763Z 	sasl.oauthbearer.expected.issuer = null
+pipeline-1  | 2026-12-11T12:13:14.219836707Z 	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+pipeline-1  | 2026-12-11T12:13:14.219838741Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.219842899Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.219844872Z 	sasl.oauthbearer.jwks.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:14.219847006Z 	sasl.oauthbearer.scope.claim.name = scope
+pipeline-1  | 2026-12-11T12:13:14.219849161Z 	sasl.oauthbearer.sub.claim.name = sub
+pipeline-1  | 2026-12-11T12:13:14.219851275Z 	sasl.oauthbearer.token.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:14.219853339Z 	security.protocol = PLAINTEXT
+pipeline-1  | 2026-12-11T12:13:14.219855643Z 	security.providers = null
+pipeline-1  | 2026-12-11T12:13:14.219857917Z 	send.buffer.bytes = 131072
+pipeline-1  | 2026-12-11T12:13:14.219860031Z 	session.timeout.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.219862185Z 	socket.connection.setup.timeout.max.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.219864420Z 	socket.connection.setup.timeout.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.219866724Z 	ssl.cipher.suites = null
+pipeline-1  | 2026-12-11T12:13:14.219869028Z 	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+pipeline-1  | 2026-12-11T12:13:14.219871232Z 	ssl.endpoint.identification.algorithm = https
+pipeline-1  | 2026-12-11T12:13:14.219873577Z 	ssl.engine.factory.class = null
+pipeline-1  | 2026-12-11T12:13:14.219875661Z 	ssl.key.password = null
+pipeline-1  | 2026-12-11T12:13:14.219877855Z 	ssl.keymanager.algorithm = SunX509
+pipeline-1  | 2026-12-11T12:13:14.219880009Z 	ssl.keystore.certificate.chain = null
+pipeline-1  | 2026-12-11T12:13:14.219882163Z 	ssl.keystore.key = null
+pipeline-1  | 2026-12-11T12:13:14.219884327Z 	ssl.keystore.location = null
+pipeline-1  | 2026-12-11T12:13:14.219886531Z 	ssl.keystore.password = null
+pipeline-1  | 2026-12-11T12:13:14.219888716Z 	ssl.keystore.type = JKS
+pipeline-1  | 2026-12-11T12:13:14.219890940Z 	ssl.protocol = TLSv1.3
+pipeline-1  | 2026-12-11T12:13:14.219893224Z 	ssl.provider = null
+pipeline-1  | 2026-12-11T12:13:14.219895478Z 	ssl.secure.random.implementation = null
+pipeline-1  | 2026-12-11T12:13:14.219897763Z 	ssl.trustmanager.algorithm = PKIX
+pipeline-1  | 2026-12-11T12:13:14.219899977Z 	ssl.truststore.certificates = null
+pipeline-1  | 2026-12-11T12:13:14.219902191Z 	ssl.truststore.location = null
+pipeline-1  | 2026-12-11T12:13:14.219904345Z 	ssl.truststore.password = null
+pipeline-1  | 2026-12-11T12:13:14.219906790Z 	ssl.truststore.type = JKS
+pipeline-1  | 2026-12-11T12:13:14.219909084Z 	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+pipeline-1  | 2026-12-11T12:13:14.219911429Z 
+pipeline-1  | 2026-12-11T12:13:14.219914695Z 2026-12-11T12:13:14.218Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.clients.consumer.ConsumerConfig    : ConsumerConfig values: 
+pipeline-1  | 2026-12-11T12:13:14.219922460Z 	allow.auto.create.topics = true
+pipeline-1  | 2026-12-11T12:13:14.219924994Z 	auto.commit.interval.ms = 5000
+pipeline-1  | 2026-12-11T12:13:14.219927259Z 	auto.include.jmx.reporter = true
+pipeline-1  | 2026-12-11T12:13:14.219929363Z 	auto.offset.reset = latest
+pipeline-1  | 2026-12-11T12:13:14.219931427Z 	bootstrap.servers = [kafka:9092]
+pipeline-1  | 2026-12-11T12:13:14.219933591Z 	check.crcs = true
+pipeline-1  | 2026-12-11T12:13:14.219935755Z 	client.dns.lookup = use_all_dns_ips
+pipeline-1  | 2026-12-11T12:13:14.219937979Z 	client.id = consumer-indicadores-1
+pipeline-1  | 2026-12-11T12:13:14.219940263Z 	client.rack = 
+pipeline-1  | 2026-12-11T12:13:14.219942858Z 	connections.max.idle.ms = 540000
+pipeline-1  | 2026-12-11T12:13:14.219944972Z 	default.api.timeout.ms = 60000
+pipeline-1  | 2026-12-11T12:13:14.219947447Z 	enable.auto.commit = true
+pipeline-1  | 2026-12-11T12:13:14.219949872Z 	enable.metrics.push = true
+pipeline-1  | 2026-12-11T12:13:14.219952046Z 	exclude.internal.topics = true
+pipeline-1  | 2026-12-11T12:13:14.219954551Z 	fetch.max.bytes = 52428800
+pipeline-1  | 2026-12-11T12:13:14.219956875Z 	fetch.max.wait.ms = 500
+pipeline-1  | 2026-12-11T12:13:14.219959129Z 	fetch.min.bytes = 1
+pipeline-1  | 2026-12-11T12:13:14.219961384Z 	group.id = indicadores
+pipeline-1  | 2026-12-11T12:13:14.219963538Z 	group.instance.id = null
+pipeline-1  | 2026-12-11T12:13:14.219965792Z 	group.protocol = classic
+pipeline-1  | 2026-12-11T12:13:14.219967996Z 	group.remote.assignor = null
+pipeline-1  | 2026-12-11T12:13:14.219970501Z 	heartbeat.interval.ms = 3000
+pipeline-1  | 2026-12-11T12:13:14.219972885Z 	interceptor.classes = []
+pipeline-1  | 2026-12-11T12:13:14.219975240Z 	internal.leave.group.on.close = true
+pipeline-1  | 2026-12-11T12:13:14.219977324Z 	internal.throw.on.fetch.stable.offset.unsupported = false
+pipeline-1  | 2026-12-11T12:13:14.219979688Z 	isolation.level = read_uncommitted
+pipeline-1  | 2026-12-11T12:13:14.219982033Z 	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+pipeline-1  | 2026-12-11T12:13:14.219984267Z 	max.partition.fetch.bytes = 1048576
+pipeline-1  | 2026-12-11T12:13:14.219986501Z 	max.poll.interval.ms = 300000
+pipeline-1  | 2026-12-11T12:13:14.219988755Z 	max.poll.records = 500
+pipeline-1  | 2026-12-11T12:13:14.219990980Z 	metadata.max.age.ms = 300000
+pipeline-1  | 2026-12-11T12:13:14.219993194Z 	metric.reporters = []
+pipeline-1  | 2026-12-11T12:13:14.219995378Z 	metrics.num.samples = 2
+pipeline-1  | 2026-12-11T12:13:14.219997773Z 	metrics.recording.level = INFO
+pipeline-1  | 2026-12-11T12:13:14.219999897Z 	metrics.sample.window.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.220002281Z 	partition.assignment.strategy = [org.apache.kafka.clients.consumer.RangeAssignor]
+pipeline-1  | 2026-12-11T12:13:14.220004736Z 	receive.buffer.bytes = 65536
+pipeline-1  | 2026-12-11T12:13:14.220007160Z 	reconnect.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:14.220009345Z 	reconnect.backoff.ms = 50
+pipeline-1  | 2026-12-11T12:13:14.220011679Z 	request.timeout.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.220013843Z 	retry.backoff.max.ms = 1000
+pipeline-1  | 2026-12-11T12:13:14.220016188Z 	retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.220018362Z 	sasl.client.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:14.220020656Z 	sasl.jaas.config = null
+pipeline-1  | 2026-12-11T12:13:14.220023101Z 	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+pipeline-1  | 2026-12-11T12:13:14.220025265Z 	sasl.kerberos.min.time.before.relogin = 60000
+pipeline-1  | 2026-12-11T12:13:14.220027509Z 	sasl.kerberos.service.name = null
+pipeline-1  | 2026-12-11T12:13:14.220029853Z 	sasl.kerberos.ticket.renew.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:14.220032589Z 	sasl.kerberos.ticket.renew.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:14.220034873Z 	sasl.login.callback.handler.class = null
+pipeline-1  | 2026-12-11T12:13:14.220037167Z 	sasl.login.class = null
+pipeline-1  | 2026-12-11T12:13:14.220039452Z 	sasl.login.connect.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:14.220041626Z 	sasl.login.read.timeout.ms = null
+pipeline-1  | 2026-12-11T12:13:14.220043760Z 	sasl.login.refresh.buffer.seconds = 300
+pipeline-1  | 2026-12-11T12:13:14.220045934Z 	sasl.login.refresh.min.period.seconds = 60
+pipeline-1  | 2026-12-11T12:13:14.220048118Z 	sasl.login.refresh.window.factor = 0.8
+pipeline-1  | 2026-12-11T12:13:14.220050352Z 	sasl.login.refresh.window.jitter = 0.05
+pipeline-1  | 2026-12-11T12:13:14.220052657Z 	sasl.login.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.220055602Z 	sasl.login.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.220057666Z 	sasl.mechanism = GSSAPI
+pipeline-1  | 2026-12-11T12:13:14.220059690Z 	sasl.oauthbearer.clock.skew.seconds = 30
+pipeline-1  | 2026-12-11T12:13:14.220061954Z 	sasl.oauthbearer.expected.audience = null
+pipeline-1  | 2026-12-11T12:13:14.220064369Z 	sasl.oauthbearer.expected.issuer = null
+pipeline-1  | 2026-12-11T12:13:14.220066713Z 	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+pipeline-1  | 2026-12-11T12:13:14.220069158Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.220071392Z 	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+pipeline-1  | 2026-12-11T12:13:14.220078386Z 	sasl.oauthbearer.jwks.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:14.220080700Z 	sasl.oauthbearer.scope.claim.name = scope
+pipeline-1  | 2026-12-11T12:13:14.220083024Z 	sasl.oauthbearer.sub.claim.name = sub
+pipeline-1  | 2026-12-11T12:13:14.220085379Z 	sasl.oauthbearer.token.endpoint.url = null
+pipeline-1  | 2026-12-11T12:13:14.220087633Z 	security.protocol = PLAINTEXT
+pipeline-1  | 2026-12-11T12:13:14.220090058Z 	security.providers = null
+pipeline-1  | 2026-12-11T12:13:14.220092092Z 	send.buffer.bytes = 131072
+pipeline-1  | 2026-12-11T12:13:14.220094276Z 	session.timeout.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.220096610Z 	socket.connection.setup.timeout.max.ms = 30000
+pipeline-1  | 2026-12-11T12:13:14.220098784Z 	socket.connection.setup.timeout.ms = 10000
+pipeline-1  | 2026-12-11T12:13:14.220100948Z 	ssl.cipher.suites = null
+pipeline-1  | 2026-12-11T12:13:14.220103002Z 	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+pipeline-1  | 2026-12-11T12:13:14.220105227Z 	ssl.endpoint.identification.algorithm = https
+pipeline-1  | 2026-12-11T12:13:14.220107681Z 	ssl.engine.factory.class = null
+pipeline-1  | 2026-12-11T12:13:14.220109795Z 	ssl.key.password = null
+pipeline-1  | 2026-12-11T12:13:14.220112049Z 	ssl.keymanager.algorithm = SunX509
+pipeline-1  | 2026-12-11T12:13:14.220114214Z 	ssl.keystore.certificate.chain = null
+pipeline-1  | 2026-12-11T12:13:14.220116217Z 	ssl.keystore.key = null
+pipeline-1  | 2026-12-11T12:13:14.220118251Z 	ssl.keystore.location = null
+pipeline-1  | 2026-12-11T12:13:14.220120465Z 	ssl.keystore.password = null
+pipeline-1  | 2026-12-11T12:13:14.220122579Z 	ssl.keystore.type = JKS
+pipeline-1  | 2026-12-11T12:13:14.220124994Z 	ssl.protocol = TLSv1.3
+pipeline-1  | 2026-12-11T12:13:14.220127148Z 	ssl.provider = null
+pipeline-1  | 2026-12-11T12:13:14.220129382Z 	ssl.secure.random.implementation = null
+pipeline-1  | 2026-12-11T12:13:14.220131697Z 	ssl.trustmanager.algorithm = PKIX
+pipeline-1  | 2026-12-11T12:13:14.220133861Z 	ssl.truststore.certificates = null
+pipeline-1  | 2026-12-11T12:13:14.220136125Z 	ssl.truststore.location = null
+pipeline-1  | 2026-12-11T12:13:14.220138269Z 	ssl.truststore.password = null
+pipeline-1  | 2026-12-11T12:13:14.220140554Z 	ssl.truststore.type = JKS
+pipeline-1  | 2026-12-11T12:13:14.220142848Z 	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+pipeline-1  | 2026-12-11T12:13:14.220145122Z 
+pipeline-1  | 2026-12-11T12:13:14.229267840Z 2026-12-11T12:13:14.228Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+pipeline-1  | 2026-12-11T12:13:14.229302175Z 2026-12-11T12:13:14.228Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+pipeline-1  | 2026-12-11T12:13:14.229305922Z 2026-12-11T12:13:14.228Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+pipeline-1  | 2026-12-11T12:13:14.229308387Z 2026-12-11T12:13:14.228Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+pipeline-1  | 2026-12-11T12:13:14.229314959Z 2026-12-11T12:13:14.228Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+pipeline-1  | 2026-12-11T12:13:14.285599413Z 2026-12-11T12:13:14.285Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.7.1
+pipeline-1  | 2026-12-11T12:13:14.285633798Z 2026-12-11T12:13:14.285Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: e2494e6ffb89f828
+pipeline-1  | 2026-12-11T12:13:14.285637806Z 2026-12-11T12:13:14.285Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1796991194284
+pipeline-1  | 2026-12-11T12:13:14.286070407Z 2026-12-11T12:13:14.285Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.7.1
+pipeline-1  | 2026-12-11T12:13:14.286080486Z 2026-12-11T12:13:14.285Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: e2494e6ffb89f828
+pipeline-1  | 2026-12-11T12:13:14.286083743Z 2026-12-11T12:13:14.285Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1796991194285
+pipeline-1  | 2026-12-11T12:13:14.286646972Z 2026-12-11T12:13:14.286Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.7.1
+pipeline-1  | 2026-12-11T12:13:14.286653955Z 2026-12-11T12:13:14.286Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: e2494e6ffb89f828
+pipeline-1  | 2026-12-11T12:13:14.286833686Z 2026-12-11T12:13:14.286Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1796991194285
+pipeline-1  | 2026-12-11T12:13:14.287491038Z 2026-12-11T12:13:14.287Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.7.1
+pipeline-1  | 2026-12-11T12:13:14.287708977Z 2026-12-11T12:13:14.287Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: e2494e6ffb89f828
+pipeline-1  | 2026-12-11T12:13:14.287717002Z 2026-12-11T12:13:14.287Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1796991194284
+pipeline-1  | 2026-12-11T12:13:14.288312613Z 2026-12-11T12:13:14.288Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.7.1
+pipeline-1  | 2026-12-11T12:13:14.288568473Z 2026-12-11T12:13:14.288Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: e2494e6ffb89f828
+pipeline-1  | 2026-12-11T12:13:14.288774229Z 2026-12-11T12:13:14.288Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1796991194284
+pipeline-1  | 2026-12-11T12:13:14.291771897Z 2026-12-11T12:13:14.291Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.c.c.k.c.s.c.AssignmentAdapterHelper  : Using NO-OP resume strategy
+pipeline-1  | 2026-12-11T12:13:14.291800100Z 2026-12-11T12:13:14.291Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.c.c.k.c.s.c.AssignmentAdapterHelper  : Using NO-OP resume strategy
+pipeline-1  | 2026-12-11T12:13:14.291802385Z 2026-12-11T12:13:14.291Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.c.c.k.c.s.c.AssignmentAdapterHelper  : Using NO-OP resume strategy
+pipeline-1  | 2026-12-11T12:13:14.292198642Z 2026-12-11T12:13:14.291Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.c.c.k.c.s.c.AssignmentAdapterHelper  : Using NO-OP resume strategy
+pipeline-1  | 2026-12-11T12:13:14.292209873Z 2026-12-11T12:13:14.291Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.c.c.k.c.s.c.AssignmentAdapterHelper  : Using NO-OP resume strategy
+pipeline-1  | 2026-12-11T12:13:14.292319722Z 2026-12-11T12:13:14.292Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.c.component.kafka.KafkaFetchRecords  : Searching for a custom subscribe adapter on the registry
+pipeline-1  | 2026-12-11T12:13:14.292579720Z 2026-12-11T12:13:14.292Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.c.component.kafka.KafkaFetchRecords  : Searching for a custom subscribe adapter on the registry
+pipeline-1  | 2026-12-11T12:13:14.292586804Z 2026-12-11T12:13:14.292Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.c.component.kafka.KafkaFetchRecords  : Searching for a custom subscribe adapter on the registry
+pipeline-1  | 2026-12-11T12:13:14.292702152Z 2026-12-11T12:13:14.292Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.c.component.kafka.KafkaFetchRecords  : Searching for a custom subscribe adapter on the registry
+pipeline-1  | 2026-12-11T12:13:14.292749753Z 2026-12-11T12:13:14.292Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.c.component.kafka.KafkaFetchRecords  : Searching for a custom subscribe adapter on the registry
+pipeline-1  | 2026-12-11T12:13:14.300274168Z 2026-12-11T12:13:14.293Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.c.c.k.c.s.s.DefaultSubscribeAdapter  : Subscribing to topic(s) estado.enriquecido
+pipeline-1  | 2026-12-11T12:13:14.300552050Z 2026-12-11T12:13:14.300Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.c.c.k.c.s.s.DefaultSubscribeAdapter  : Subscribing to topic(s) estado.enriquecido
+pipeline-1  | 2026-12-11T12:13:14.300585474Z 2026-12-11T12:13:14.293Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.c.c.k.c.s.s.DefaultSubscribeAdapter  : Subscribing to topic(s) posicoes.brutas
+pipeline-1  | 2026-12-11T12:13:14.300834055Z 2026-12-11T12:13:14.293Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.c.c.k.c.s.s.DefaultSubscribeAdapter  : Subscribing to topic(s) estado.enriquecido
+pipeline-1  | 2026-12-11T12:13:14.300840518Z 2026-12-11T12:13:14.293Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.c.c.k.c.s.s.DefaultSubscribeAdapter  : Subscribing to topic(s) posicoes.normalizadas
+pipeline-1  | 2026-12-11T12:13:14.303131425Z 2026-12-11T12:13:14.302Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.LegacyKafkaConsumer  : [Consumer clientId=consumer-gravador-5, groupId=gravador] Subscribed to topic(s): estado.enriquecido
+pipeline-1  | 2026-12-11T12:13:14.303166742Z 2026-12-11T12:13:14.302Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.LegacyKafkaConsumer  : [Consumer clientId=consumer-indicadores-1, groupId=indicadores] Subscribed to topic(s): estado.enriquecido
+pipeline-1  | 2026-12-11T12:13:14.303169918Z 2026-12-11T12:13:14.302Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.k.c.c.internals.LegacyKafkaConsumer  : [Consumer clientId=consumer-calculador-4, groupId=calculador] Subscribed to topic(s): posicoes.normalizadas
+pipeline-1  | 2026-12-11T12:13:14.303312178Z 2026-12-11T12:13:14.302Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.k.c.c.internals.LegacyKafkaConsumer  : [Consumer clientId=consumer-gestor-fontes-3, groupId=gestor-fontes] Subscribed to topic(s): posicoes.brutas
+pipeline-1  | 2026-12-11T12:13:14.303451653Z 2026-12-11T12:13:14.302Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.LegacyKafkaConsumer  : [Consumer clientId=consumer-publicador-2, groupId=publicador] Subscribed to topic(s): estado.enriquecido
+pipeline-1  | 2026-12-11T12:13:14.472526395Z 2026-12-11T12:13:14.471Z  INFO 1 --- [simmap-pipeline] [ad | producer-4] org.apache.kafka.clients.Metadata        : [Producer clientId=producer-4] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+pipeline-1  | 2026-12-11T12:13:14.472577161Z 2026-12-11T12:13:14.471Z  INFO 1 --- [simmap-pipeline] [ad | producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=producer-1] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+pipeline-1  | 2026-12-11T12:13:14.472581139Z 2026-12-11T12:13:14.471Z  INFO 1 --- [simmap-pipeline] [ad | producer-3] org.apache.kafka.clients.Metadata        : [Producer clientId=producer-3] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+pipeline-1  | 2026-12-11T12:13:14.472583703Z 2026-12-11T12:13:14.471Z  INFO 1 --- [simmap-pipeline] [ad | producer-2] org.apache.kafka.clients.Metadata        : [Producer clientId=producer-2] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+pipeline-1  | 2026-12-11T12:13:14.472586198Z 2026-12-11T12:13:14.471Z  INFO 1 --- [simmap-pipeline] [ad | producer-5] org.apache.kafka.clients.Metadata        : [Producer clientId=producer-5] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+pipeline-1  | 2026-12-11T12:13:14.472857894Z 2026-12-11T12:13:14.472Z  INFO 1 --- [simmap-pipeline] [ad | producer-4] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=producer-4] ProducerId set to 21 with epoch 0
+pipeline-1  | 2026-12-11T12:13:14.472874085Z 2026-12-11T12:13:14.472Z  INFO 1 --- [simmap-pipeline] [ad | producer-3] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=producer-3] ProducerId set to 24 with epoch 0
+pipeline-1  | 2026-12-11T12:13:14.472980722Z 2026-12-11T12:13:14.472Z  INFO 1 --- [simmap-pipeline] [ad | producer-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=producer-1] ProducerId set to 23 with epoch 0
+pipeline-1  | 2026-12-11T12:13:14.473043571Z 2026-12-11T12:13:14.472Z  INFO 1 --- [simmap-pipeline] [ad | producer-5] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=producer-5] ProducerId set to 20 with epoch 0
+pipeline-1  | 2026-12-11T12:13:14.473126594Z 2026-12-11T12:13:14.472Z  INFO 1 --- [simmap-pipeline] [ad | producer-2] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=producer-2] ProducerId set to 22 with epoch 0
+pipeline-1  | 2026-12-11T12:13:14.473405879Z 2026-12-11T12:13:14.473Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-indicadores-1, groupId=indicadores] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+pipeline-1  | 2026-12-11T12:13:14.473417511Z 2026-12-11T12:13:14.473Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-calculador-4, groupId=calculador] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+pipeline-1  | 2026-12-11T12:13:14.473420467Z 2026-12-11T12:13:14.473Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-gravador-5, groupId=gravador] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+pipeline-1  | 2026-12-11T12:13:14.473633195Z 2026-12-11T12:13:14.473Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-gestor-fontes-3, groupId=gestor-fontes] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+pipeline-1  | 2026-12-11T12:13:14.473640068Z 2026-12-11T12:13:14.473Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-publicador-2, groupId=publicador] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+pipeline-1  | 2026-12-11T12:13:14.474552830Z 2026-12-11T12:13:14.474Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-gestor-fontes-3, groupId=gestor-fontes] Discovered group coordinator kafka:9092 (id: 2147483646 rack: null)
+pipeline-1  | 2026-12-11T12:13:14.474567328Z 2026-12-11T12:13:14.474Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-publicador-2, groupId=publicador] Discovered group coordinator kafka:9092 (id: 2147483646 rack: null)
+pipeline-1  | 2026-12-11T12:13:14.474576515Z 2026-12-11T12:13:14.474Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-gravador-5, groupId=gravador] Discovered group coordinator kafka:9092 (id: 2147483646 rack: null)
+pipeline-1  | 2026-12-11T12:13:14.474803727Z 2026-12-11T12:13:14.474Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-calculador-4, groupId=calculador] Discovered group coordinator kafka:9092 (id: 2147483646 rack: null)
+pipeline-1  | 2026-12-11T12:13:14.475730796Z 2026-12-11T12:13:14.475Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-indicadores-1, groupId=indicadores] Discovered group coordinator kafka:9092 (id: 2147483646 rack: null)
+pipeline-1  | 2026-12-11T12:13:14.483455004Z 2026-12-11T12:13:14.482Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-gravador-5, groupId=gravador] (Re-)joining group
+pipeline-1  | 2026-12-11T12:13:14.483494379Z 2026-12-11T12:13:14.482Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-calculador-4, groupId=calculador] (Re-)joining group
+pipeline-1  | 2026-12-11T12:13:14.483498988Z 2026-12-11T12:13:14.482Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-publicador-2, groupId=publicador] (Re-)joining group
+pipeline-1  | 2026-12-11T12:13:14.483501132Z 2026-12-11T12:13:14.482Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-gestor-fontes-3, groupId=gestor-fontes] (Re-)joining group
+pipeline-1  | 2026-12-11T12:13:14.483503867Z 2026-12-11T12:13:14.482Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-indicadores-1, groupId=indicadores] (Re-)joining group
+pipeline-1  | 2026-12-11T12:13:14.497239314Z 2026-12-11T12:13:14.496Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-gravador-5, groupId=gravador] Request joining group due to: need to re-join with the given member-id: consumer-gravador-5-ad511d93-0aea-4490-ae52-2cb91f6e1eff
+pipeline-1  | 2026-12-11T12:13:14.497261346Z 2026-12-11T12:13:14.496Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-publicador-2, groupId=publicador] Request joining group due to: need to re-join with the given member-id: consumer-publicador-2-4e935053-d219-493e-b44c-e9cf802fde21
+pipeline-1  | 2026-12-11T12:13:14.497408044Z 2026-12-11T12:13:14.496Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-gestor-fontes-3, groupId=gestor-fontes] Request joining group due to: need to re-join with the given member-id: consumer-gestor-fontes-3-dcb2fe26-2651-4349-9237-8bdaf0067ff1
+pipeline-1  | 2026-12-11T12:13:14.497415528Z 2026-12-11T12:13:14.496Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-indicadores-1, groupId=indicadores] Request joining group due to: need to re-join with the given member-id: consumer-indicadores-1-69995a17-dab7-4017-9021-bb0cbb33c4cf
+pipeline-1  | 2026-12-11T12:13:14.497523724Z 2026-12-11T12:13:14.496Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-calculador-4, groupId=calculador] Request joining group due to: need to re-join with the given member-id: consumer-calculador-4-0e496faf-9afc-4af6-a9de-5a5c645883e1
+pipeline-1  | 2026-12-11T12:13:14.497532160Z 2026-12-11T12:13:14.497Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-publicador-2, groupId=publicador] (Re-)joining group
+pipeline-1  | 2026-12-11T12:13:14.497905689Z 2026-12-11T12:13:14.497Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-gravador-5, groupId=gravador] (Re-)joining group
+pipeline-1  | 2026-12-11T12:13:14.497915978Z 2026-12-11T12:13:14.497Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-calculador-4, groupId=calculador] (Re-)joining group
+pipeline-1  | 2026-12-11T12:13:14.497919736Z 2026-12-11T12:13:14.497Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-gestor-fontes-3, groupId=gestor-fontes] (Re-)joining group
+pipeline-1  | 2026-12-11T12:13:14.498079168Z 2026-12-11T12:13:14.497Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-indicadores-1, groupId=indicadores] (Re-)joining group
+pipeline-1  | 2026-12-11T12:13:14.501261858Z 2026-12-11T12:13:14.500Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-publicador-2, groupId=publicador] Successfully joined group with generation Generation{generationId=9, memberId='consumer-publicador-2-4e935053-d219-493e-b44c-e9cf802fde21', protocol='range'}
+pipeline-1  | 2026-12-11T12:13:14.501283970Z 2026-12-11T12:13:14.500Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-gestor-fontes-3, groupId=gestor-fontes] Successfully joined group with generation Generation{generationId=9, memberId='consumer-gestor-fontes-3-dcb2fe26-2651-4349-9237-8bdaf0067ff1', protocol='range'}
+pipeline-1  | 2026-12-11T12:13:14.501287617Z 2026-12-11T12:13:14.500Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-indicadores-1, groupId=indicadores] Successfully joined group with generation Generation{generationId=9, memberId='consumer-indicadores-1-69995a17-dab7-4017-9021-bb0cbb33c4cf', protocol='range'}
+pipeline-1  | 2026-12-11T12:13:14.501290142Z 2026-12-11T12:13:14.500Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-calculador-4, groupId=calculador] Successfully joined group with generation Generation{generationId=9, memberId='consumer-calculador-4-0e496faf-9afc-4af6-a9de-5a5c645883e1', protocol='range'}
+pipeline-1  | 2026-12-11T12:13:14.501677587Z 2026-12-11T12:13:14.501Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-gravador-5, groupId=gravador] Successfully joined group with generation Generation{generationId=9, memberId='consumer-gravador-5-ad511d93-0aea-4490-ae52-2cb91f6e1eff', protocol='range'}
+pipeline-1  | 2026-12-11T12:13:14.509640499Z 2026-12-11T12:13:14.509Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-gestor-fontes-3, groupId=gestor-fontes] Finished assignment for group at generation 9: {consumer-gestor-fontes-3-dcb2fe26-2651-4349-9237-8bdaf0067ff1=Assignment(partitions=[posicoes.brutas-0, posicoes.brutas-1, posicoes.brutas-2])}
+pipeline-1  | 2026-12-11T12:13:14.509670445Z 2026-12-11T12:13:14.509Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-calculador-4, groupId=calculador] Finished assignment for group at generation 9: {consumer-calculador-4-0e496faf-9afc-4af6-a9de-5a5c645883e1=Assignment(partitions=[posicoes.normalizadas-0, posicoes.normalizadas-1, posicoes.normalizadas-2])}
+pipeline-1  | 2026-12-11T12:13:14.509684793Z 2026-12-11T12:13:14.509Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-indicadores-1, groupId=indicadores] Finished assignment for group at generation 9: {consumer-indicadores-1-69995a17-dab7-4017-9021-bb0cbb33c4cf=Assignment(partitions=[estado.enriquecido-0, estado.enriquecido-1, estado.enriquecido-2])}
+pipeline-1  | 2026-12-11T12:13:14.509686696Z 2026-12-11T12:13:14.509Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-gravador-5, groupId=gravador] Finished assignment for group at generation 9: {consumer-gravador-5-ad511d93-0aea-4490-ae52-2cb91f6e1eff=Assignment(partitions=[estado.enriquecido-0, estado.enriquecido-1, estado.enriquecido-2])}
+pipeline-1  | 2026-12-11T12:13:14.509814313Z 2026-12-11T12:13:14.509Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-publicador-2, groupId=publicador] Finished assignment for group at generation 9: {consumer-publicador-2-4e935053-d219-493e-b44c-e9cf802fde21=Assignment(partitions=[estado.enriquecido-0, estado.enriquecido-1, estado.enriquecido-2])}
+pipeline-1  | 2026-12-11T12:13:14.515401987Z 2026-12-11T12:13:14.514Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-calculador-4, groupId=calculador] Successfully synced group in generation Generation{generationId=9, memberId='consumer-calculador-4-0e496faf-9afc-4af6-a9de-5a5c645883e1', protocol='range'}
+pipeline-1  | 2026-12-11T12:13:14.515434259Z 2026-12-11T12:13:14.514Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-gestor-fontes-3, groupId=gestor-fontes] Successfully synced group in generation Generation{generationId=9, memberId='consumer-gestor-fontes-3-dcb2fe26-2651-4349-9237-8bdaf0067ff1', protocol='range'}
+pipeline-1  | 2026-12-11T12:13:14.515437946Z 2026-12-11T12:13:14.514Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-indicadores-1, groupId=indicadores] Successfully synced group in generation Generation{generationId=9, memberId='consumer-indicadores-1-69995a17-dab7-4017-9021-bb0cbb33c4cf', protocol='range'}
+pipeline-1  | 2026-12-11T12:13:14.515440611Z 2026-12-11T12:13:14.514Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-publicador-2, groupId=publicador] Successfully synced group in generation Generation{generationId=9, memberId='consumer-publicador-2-4e935053-d219-493e-b44c-e9cf802fde21', protocol='range'}
+pipeline-1  | 2026-12-11T12:13:14.515830445Z 2026-12-11T12:13:14.515Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-gravador-5, groupId=gravador] Successfully synced group in generation Generation{generationId=9, memberId='consumer-gravador-5-ad511d93-0aea-4490-ae52-2cb91f6e1eff', protocol='range'}
+pipeline-1  | 2026-12-11T12:13:14.515838721Z 2026-12-11T12:13:14.515Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-gestor-fontes-3, groupId=gestor-fontes] Notifying assignor about the new Assignment(partitions=[posicoes.brutas-0, posicoes.brutas-1, posicoes.brutas-2])
+pipeline-1  | 2026-12-11T12:13:14.515843200Z 2026-12-11T12:13:14.515Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-calculador-4, groupId=calculador] Notifying assignor about the new Assignment(partitions=[posicoes.normalizadas-0, posicoes.normalizadas-1, posicoes.normalizadas-2])
+pipeline-1  | 2026-12-11T12:13:14.515969740Z 2026-12-11T12:13:14.515Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-gravador-5, groupId=gravador] Notifying assignor about the new Assignment(partitions=[estado.enriquecido-0, estado.enriquecido-1, estado.enriquecido-2])
+pipeline-1  | 2026-12-11T12:13:14.515993415Z 2026-12-11T12:13:14.515Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-publicador-2, groupId=publicador] Notifying assignor about the new Assignment(partitions=[estado.enriquecido-0, estado.enriquecido-1, estado.enriquecido-2])
+pipeline-1  | 2026-12-11T12:13:14.515995960Z 2026-12-11T12:13:14.515Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-indicadores-1, groupId=indicadores] Notifying assignor about the new Assignment(partitions=[estado.enriquecido-0, estado.enriquecido-1, estado.enriquecido-2])
+pipeline-1  | 2026-12-11T12:13:14.518344226Z 2026-12-11T12:13:14.518Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-gestor-fontes-3, groupId=gestor-fontes] Adding newly assigned partitions: posicoes.brutas-0, posicoes.brutas-1, posicoes.brutas-2
+pipeline-1  | 2026-12-11T12:13:14.518370897Z 2026-12-11T12:13:14.517Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-gravador-5, groupId=gravador] Adding newly assigned partitions: estado.enriquecido-0, estado.enriquecido-1, estado.enriquecido-2
+pipeline-1  | 2026-12-11T12:13:14.518373141Z 2026-12-11T12:13:14.517Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-publicador-2, groupId=publicador] Adding newly assigned partitions: estado.enriquecido-0, estado.enriquecido-1, estado.enriquecido-2
+pipeline-1  | 2026-12-11T12:13:14.518555337Z 2026-12-11T12:13:14.518Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-calculador-4, groupId=calculador] Adding newly assigned partitions: posicoes.normalizadas-0, posicoes.normalizadas-1, posicoes.normalizadas-2
+pipeline-1  | 2026-12-11T12:13:14.518567129Z 2026-12-11T12:13:14.517Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-indicadores-1, groupId=indicadores] Adding newly assigned partitions: estado.enriquecido-0, estado.enriquecido-1, estado.enriquecido-2
+pipeline-1  | 2026-12-11T12:13:14.529067947Z 2026-12-11T12:13:14.528Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition posicoes.normalizadas-2 to the committed offset FetchPosition{offset=300, offsetEpoch=Optional[0], currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null)], epoch=0}}
+pipeline-1  | 2026-12-11T12:13:14.529099657Z 2026-12-11T12:13:14.528Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition estado.enriquecido-1 to the committed offset FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null)], epoch=0}}
+pipeline-1  | 2026-12-11T12:13:14.529102974Z 2026-12-11T12:13:14.528Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition posicoes.brutas-1 to the committed offset FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null)], epoch=0}}
+pipeline-1  | 2026-12-11T12:13:14.529105368Z 2026-12-11T12:13:14.528Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition estado.enriquecido-1 to the committed offset FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null)], epoch=0}}
+pipeline-1  | 2026-12-11T12:13:14.529107612Z 2026-12-11T12:13:14.528Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition posicoes.normalizadas-0 to the committed offset FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null)], epoch=0}}
+pipeline-1  | 2026-12-11T12:13:14.529127841Z 2026-12-11T12:13:14.528Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition estado.enriquecido-1 to the committed offset FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null)], epoch=0}}
+pipeline-1  | 2026-12-11T12:13:14.529135135Z 2026-12-11T12:13:14.528Z  INFO 1 --- [simmap-pipeline] [s.normalizadas]] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition posicoes.normalizadas-1 to the committed offset FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null)], epoch=0}}
+pipeline-1  | 2026-12-11T12:13:14.529361705Z 2026-12-11T12:13:14.528Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition estado.enriquecido-0 to the committed offset FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null)], epoch=0}}
+pipeline-1  | 2026-12-11T12:13:14.529373557Z 2026-12-11T12:13:14.528Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition posicoes.brutas-0 to the committed offset FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null)], epoch=0}}
+pipeline-1  | 2026-12-11T12:13:14.529456204Z 2026-12-11T12:13:14.528Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition estado.enriquecido-0 to the committed offset FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null)], epoch=0}}
+pipeline-1  | 2026-12-11T12:13:14.529463758Z 2026-12-11T12:13:14.529Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition posicoes.brutas-2 to the committed offset FetchPosition{offset=240, offsetEpoch=Optional[0], currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null)], epoch=0}}
+pipeline-1  | 2026-12-11T12:13:14.529467014Z 2026-12-11T12:13:14.529Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition estado.enriquecido-2 to the committed offset FetchPosition{offset=360, offsetEpoch=Optional[0], currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null)], epoch=0}}
+pipeline-1  | 2026-12-11T12:13:14.529722690Z 2026-12-11T12:13:14.529Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition estado.enriquecido-0 to the committed offset FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null)], epoch=0}}
+pipeline-1  | 2026-12-11T12:13:14.529732528Z 2026-12-11T12:13:14.529Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition estado.enriquecido-2 to the committed offset FetchPosition{offset=360, offsetEpoch=Optional[0], currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null)], epoch=0}}
+pipeline-1  | 2026-12-11T12:13:14.529744291Z 2026-12-11T12:13:14.529Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition estado.enriquecido-2 to the committed offset FetchPosition{offset=360, offsetEpoch=Optional[0], currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null)], epoch=0}}
+pipeline-1  | 2026-12-11T12:13:15.149433709Z 2026-12-11T12:13:15.148Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+pipeline-1  | 2026-12-11T12:13:15.350365248Z 2026-12-11T12:13:15.349Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5e8b2722
+pipeline-1  | 2026-12-11T12:13:15.355730319Z 2026-12-11T12:13:15.355Z  INFO 1 --- [simmap-pipeline] [do.enriquecido]] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+pipeline-1  | 2026-12-11T12:13:16.228426728Z 2026-12-11T12:13:16.228Z  INFO 1 --- [simmap-pipeline] [motor-simulacao] p.u.s.p.simulacao.CenarioRepositorio     : Rede guimabus: cenário ativo passa a 'normal'
+pipeline-1  | 2026-12-11T12:13:16.340448493Z 2026-12-11T12:13:16.339Z  INFO 1 --- [simmap-pipeline] [osicoes.brutas]] motor-simulacao                          : ciclo de simulação publicado em posicoes.brutas

@@ -1,0 +1,21 @@
+﻿
+GROUP           TOPIC                 PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                HOST            CLIENT-ID
+calculador      posicoes.normalizadas 0          0               0               0               consumer-calculador-3-d523d05c-f2ae-4135-bb20-7a7ba09f8a8a /172.18.0.7     consumer-calculador-3
+calculador      posicoes.normalizadas 1          0               0               0               consumer-calculador-3-d523d05c-f2ae-4135-bb20-7a7ba09f8a8a /172.18.0.7     consumer-calculador-3
+calculador      posicoes.normalizadas 2          10650           10680           30              consumer-calculador-3-d523d05c-f2ae-4135-bb20-7a7ba09f8a8a /172.18.0.7     consumer-calculador-3
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                   HOST            CLIENT-ID
+gestor-fontes   posicoes.brutas 2          10530           10560           30              consumer-gestor-fontes-2-24dc9fb2-d518-4663-a8f7-28be6f3901c4 /172.18.0.7     consumer-gestor-fontes-2
+gestor-fontes   posicoes.brutas 1          0               0               0               consumer-gestor-fontes-2-24dc9fb2-d518-4663-a8f7-28be6f3901c4 /172.18.0.7     consumer-gestor-fontes-2
+gestor-fontes   posicoes.brutas 0          0               0               0               consumer-gestor-fontes-2-24dc9fb2-d518-4663-a8f7-28be6f3901c4 /172.18.0.7     consumer-gestor-fontes-2
+GROUP           TOPIC              PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                              HOST            CLIENT-ID
+gravador        estado.enriquecido 1          0               0               0               consumer-gravador-4-f935e352-ea47-4e93-adee-9de6dadd5c55 /172.18.0.7     consumer-gravador-4
+gravador        estado.enriquecido 0          0               0               0               consumer-gravador-4-f935e352-ea47-4e93-adee-9de6dadd5c55 /172.18.0.7     consumer-gravador-4
+gravador        estado.enriquecido 2          10770           10800           30              consumer-gravador-4-f935e352-ea47-4e93-adee-9de6dadd5c55 /172.18.0.7     consumer-gravador-4
+GROUP           TOPIC              PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                 HOST            CLIENT-ID
+indicadores     estado.enriquecido 1          0               0               0               consumer-indicadores-1-4b3b152c-e607-4bb5-a147-7bb6a3c1a1a2 /172.18.0.7     consumer-indicadores-1
+indicadores     estado.enriquecido 0          0               0               0               consumer-indicadores-1-4b3b152c-e607-4bb5-a147-7bb6a3c1a1a2 /172.18.0.7     consumer-indicadores-1
+indicadores     estado.enriquecido 2          10770           10800           30              consumer-indicadores-1-4b3b152c-e607-4bb5-a147-7bb6a3c1a1a2 /172.18.0.7     consumer-indicadores-1
+GROUP           TOPIC              PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                HOST            CLIENT-ID
+publicador      estado.enriquecido 1          0               0               0               consumer-publicador-5-2cca2044-f061-40a9-84ad-b076b031df9d /172.18.0.7     consumer-publicador-5
+publicador      estado.enriquecido 0          0               0               0               consumer-publicador-5-2cca2044-f061-40a9-84ad-b076b031df9d /172.18.0.7     consumer-publicador-5
+publicador      estado.enriquecido 2          10770           10800           30              consumer-publicador-5-2cca2044-f061-40a9-84ad-b076b031df9d /172.18.0.7     consumer-publicador-5
