@@ -46,6 +46,27 @@ curl -X PUT -H "X-API-Key: dev-admin-simmap" -H "Content-Type: application/json"
 
 Num Mac com Apple Silicon, a imagem `postgis/postgis` corre em emulação (mais lenta, mas funciona).
 
+## HTTPS (ponto de entrada único, DC08)
+
+O `docker compose up` arranca também um gateway [Caddy](https://caddyserver.com) que é o ponto de entrada com TLS:
+
+| O quê | Onde |
+|---|---|
+| App de demonstração e consola | https://localhost e https://localhost/consola |
+| API REST, gestão e feed GTFS-RT | https://localhost/api/…, https://localhost/admin/…, https://localhost/gtfs-rt/… |
+| Documentação da API | https://localhost/docs |
+
+`http://localhost` redireciona para HTTPS (308). O certificado vem de uma autoridade local do próprio Caddy, por isso o browser avisa até se confiar nela. Para confiar (uma vez por máquina; no macOS):
+
+```bash
+docker compose cp gateway:/data/caddy/pki/authorities/local/root.crt simmap-ca.crt
+sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain simmap-ca.crt
+```
+
+No Windows: abrir `simmap-ca.crt` → *Instalar certificado* → *Autoridades de Certificação de Raiz Fidedignas*. Verificar tudo (redirecionamento, certificado, rotas, chaves): `./scripts/testar_gateway.sh`.
+
+As portas 8080 e 8000 continuam abertas para desenvolvimento e para o guião da demo; em produção só o gateway seria publicado, com um domínio real e certificado Let's Encrypt (o Caddy trata disso sem mudar as rotas).
+
 ## Cenários
 
 O motor aplica o cenário ativo da rede no ciclo seguinte, sem reiniciar nada.

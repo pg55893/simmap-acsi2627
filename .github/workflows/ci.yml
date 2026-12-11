@@ -118,3 +118,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker compose config -q
+
+  gateway:
+    name: gateway HTTPS (DC08, M06)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build gateway
+      - run: ./scripts/testar_gateway.sh
+      - if: failure()
+        run: docker compose logs --tail 100 gateway api frontend
