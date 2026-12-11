@@ -1,0 +1,17 @@
+Issue #13 - Teste de mensagens invalidas
+A obter uma mensagem valida do simulador...
+Processed a total of 1 messages
+Identificador do teste: issue13-1796946094
+TESTE 1 - JSON malformado
+TESTE 2 - Posicao fora da rede
+TESTE 3 - Instante antigo
+A verificar as mensagens rejeitadas...
+CreateTime:1796946095135	motivo:Unexpected character ('j' (code 106)): was expecting double-quote to start field name  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 2]	guimabus	{json invalido issue13-1796946094
+CreateTime:1796946096112	motivo:posição fora da área da rede	guimabus	{"rede": "guimabus", "veiculo": "issue13-1796946094-fora-rede", "viagem": "GUI12-1", "linha": "GUI1", "latitude": 0.0, "longitude": 0.0, "instante": 1796946094, "atraso": 17, "previsoes": [], "origem": "simulado", "progressoForma": 199.66922145363395}
+CreateTime:1796946097145	motivo:instante fora da janela aceite	guimabus	{"rede": "guimabus", "veiculo": "issue13-1796946094-antigo", "viagem": "GUI12-1", "linha": "GUI1", "latitude": 41.43580353771629, "longitude": -8.29658791851228, "instante": 1796938894, "atraso": 17, "previsoes": [], "origem": "simulado", "progressoForma": 199.66922145363395}
+PASS - JSON malformado
+PASS - Posicao fora da rede
+PASS - Instante antigo
+========================================
+RESULTADO: 3/3 testes PASS
+Confirmar visualmente a continuidade do mapa.
