@@ -1,0 +1,150 @@
+{
+  "1-guimabus": {
+    "id": 1,
+    "rede": "guimabus",
+    "origem": "guimabus",
+    "estado": "concluida",
+    "criadaEm": "2026-12-11T15:52:13.585916+00:00",
+    "terminadaEm": "2026-12-11T15:52:14.615096+00:00",
+    "duracao_s": 1.029,
+    "fases": [
+      {
+        "fase": "ler",
+        "duracao_s": 0.3
+      },
+      {
+        "fase": "validar",
+        "duracao_s": 0.103
+      },
+      {
+        "fase": "transformar",
+        "duracao_s": 0.144
+      },
+      {
+        "fase": "carregar",
+        "duracao_s": 0.437
+      }
+    ],
+    "erros": [],
+    "avisos": [],
+    "contagens": {
+      "forma": 235,
+      "linha": 59,
+      "viagem": 2213,
+      "paragem": 1522,
+      "passagem": 81717
+    },
+    "cliente_s": 1.483
+  },
+  "2-guimabus": {
+    "id": 2,
+    "rede": "guimabus",
+    "origem": "guimabus",
+    "estado": "concluida",
+    "criadaEm": "2026-12-11T15:52:14.897282+00:00",
+    "terminadaEm": "2026-12-11T15:52:16.013736+00:00",
+    "duracao_s": 1.116,
+    "fases": [
+      {
+        "fase": "ler",
+        "duracao_s": 0.251
+      },
+      {
+        "fase": "validar",
+        "duracao_s": 0.082
+      },
+      {
+        "fase": "transformar",
+        "duracao_s": 0.136
+      },
+      {
+        "fase": "carregar",
+        "duracao_s": 0.604
+      }
+    ],
+    "erros": [],
+    "avisos": [],
+    "contagens": {
+      "forma": 235,
+      "linha": 59,
+      "viagem": 2213,
+      "paragem": 1522,
+      "passagem": 81717
+    },
+    "cliente_s": 1.279
+  },
+  "3-guimabus": {
+    "id": 3,
+    "rede": "guimabus",
+    "origem": "guimabus",
+    "estado": "concluida",
+    "criadaEm": "2026-12-11T15:52:16.175798+00:00",
+    "terminadaEm": "2026-12-11T15:52:17.257840+00:00",
+    "duracao_s": 1.082,
+    "fases": [
+      {
+        "fase": "ler",
+        "duracao_s": 0.253
+      },
+      {
+        "fase": "validar",
+        "duracao_s": 0.084
+      },
+      {
+        "fase": "transformar",
+        "duracao_s": 0.141
+      },
+      {
+        "fase": "carregar",
+        "duracao_s": 0.561
+      }
+    ],
+    "erros": [],
+    "avisos": [],
+    "contagens": {
+      "forma": 235,
+      "linha": 59,
+      "viagem": 2213,
+      "paragem": 1522,
+      "passagem": 81717
+    },
+    "cliente_s": 1.293
+  },
+  "guimabus-x10": {
+    "id": 4,
+    "rede": "guimabus-x10",
+    "origem": "guimabus-x10.zip",
+    "estado": "concluida",
+    "criadaEm": "2026-12-11T15:52:20.551929+00:00",
+    "terminadaEm": "2026-12-11T15:52:31.445955+00:00",
+    "duracao_s": 10.894,
+    "fases": [
+      {
+        "fase": "ler",
+        "duracao_s": 3.022
+      },
+      {
+        "fase": "validar",
+        "duracao_s": 1.288
+      },
+      {
+        "fase": "transformar",
+        "duracao_s": 1.744
+      },
+      {
+        "fase": "carregar",
+        "duracao_s": 4.792
+      }
+    ],
+    "erros": [],
+    "avisos": [],
+    "contagens": {
+      "forma": 2350,
+      "linha": 590,
+      "viagem": 22130,
+      "paragem": 15220,
+      "passagem": 817170
+    },
+    "cliente_s": 11.204
+  }
+}
