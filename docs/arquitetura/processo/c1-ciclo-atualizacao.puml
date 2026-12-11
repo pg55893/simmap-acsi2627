@@ -1,0 +1,47 @@
+@startuml
+' Visão do Processo - cenário C1 (Marcelo, issue #25): nomes reais das rotas Camel, tópicos e grupos de consumidores.
+' Fonte original: FIG43_C1_M3_final.vpp (Visual Paradigm).
+!include estilo.iuml
+hide footbox
+title SimMAP — Ciclo de atualização (C1)
+autonumber
+actor "Gestor de\ndemonstração" as gestor
+participant "{UC3.1.1.i}\nconsola da simulação" as consola
+participant "{UC3.1.3.c}\nmotor de simulação\n[motor-simulacao]" as motor
+queue "pipe\nposicoes.brutas" as brutas
+participant "{UC6.1.5.c}\ngestor de fontes\n[gestor-fontes]" as gestorf
+queue "pipe\nposicoes.normalizadas" as normalizadas
+participant "{UC3.1.4.c}\ncalculador\n[calculador-previsoes]" as calc
+queue "pipe\nestado.enriquecido" as enriquecido
+participant "{UC3.1.5.c}\npublicador\n[publicador]" as pub
+database "{UC3.2.2.d}\núltimo estado\n(Redis)" as redis
+participant "{UC3.1.6.c}\ngravador\n[gravador-historico]" as grav
+participant "{UC4.3.2.c}\ncalculador de indicadores\n[indicadores-registo]" as ind
+
+gestor -> consola : Iniciar(cenário)
+consola -> motor : iniciarSimulacao(cenário)
+motor -> motor : criar um veículo por viagem ativa
+motor --> consola : simulação em execução
+
+loop ciclo de 15 s (por omissão)
+  motor -> motor : calcular posições ao longo do traçado
+  motor ->> brutas : EstadoVeiculo JSON por veículo
+  brutas ->> gestorf : groupId=gestor-fontes
+  gestorf -> gestorf : validar IDs contra a rede
+  gestorf ->> normalizadas : EstadoVeiculo JSON normalizado
+  normalizadas ->> calc : groupId=calculador
+  calc -> calc : atraso vs. horário; previsões por paragem
+  calc ->> enriquecido : EstadoVeiculo JSON enriquecido
+  par consumidor publicador independente
+    enriquecido ->> pub : groupId=publicador
+    pub -> pub : preparar estado para Redis
+    pub -> redis : guardar estado em Redis
+  else
+    enriquecido ->> grav : groupId=gravador
+    grav -> grav : inserir histórico {UC3.1.6.d}\n(PostgreSQL/PostGIS)
+  else
+    enriquecido ->> ind : groupId=indicadores
+    ind -> ind : registar estado enriquecido
+  end
+end
+@enduml
