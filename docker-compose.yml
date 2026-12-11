@@ -151,6 +151,15 @@ services:
     volumes:
       - ./docs/evidencias:/saida
 
+  # Teste de carga da API (RNF15): ./scripts/teste_carga_api.sh
+  carga-api:
+    build: ./tests/carga/api
+    profiles: ["testes"]
+    depends_on:
+      - api
+    volumes:
+      - ./docs/evidencias:/saida
+
   # Validação dos feeds GTFS-RT com o validador do MobilityData (issue #9): ./scripts/validar_gtfs_rt.sh
   validador-gtfs-rt:
     build: ./tests/gtfs-rt
