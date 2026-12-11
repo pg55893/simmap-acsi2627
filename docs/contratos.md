@@ -49,8 +49,11 @@ Chave das mensagens: a rede (DC04, uma partição por rede). 3 partições, rete
 | `GET /gtfs-rt/{rede}/vehicle-positions` | aberto | GTFS-RT protobuf (`?debug=true` devolve texto) |
 | `GET /gtfs-rt/{rede}/trip-updates` | aberto | GTFS-RT protobuf |
 | `GET /api/redes/{rede}/veiculos` | `X-API-Key` | JSON com o último estado de cada veículo |
-| `GET /api/paragens/{id}/previsoes?rede=` | `X-API-Key` | JSON com as próximas chegadas: `{veiculo, linha, viagem, chegadaPrevista, atraso, instante, nomeCurto, cor, destino}`; sem previsões escritas há mais de 60 s antes do último ciclo (`PREVISAO_IDADE_MAX_S`) |
-| `GET /api/redes/{rede}/paragens` | `X-API-Key` | `{paragens: [{id, nome, latitude, longitude}]}`: só as servidas por alguma viagem (GTFS); 404 se a rede não existir |
+| `GET /api/paragens/{id}/previsoes?rede=` | `X-API-Key` | JSON com as próximas chegadas: `{veiculo, linha, viagem, chegadaPrevista, chegadaPlaneada, atraso, instante, nomeCurto, cor, destino}`; `chegadaPlaneada` = `chegadaPrevista − atraso` (RF20: a hora a que o veículo chegaria sem atraso, no relógio da simulação); sem previsões escritas há mais de 60 s antes do último ciclo (`PREVISAO_IDADE_MAX_S`) |
+| `GET /api/redes` | `X-API-Key` | RF04: `{redes: [{id, nome, municipio, operador, importadaEm, linhas, paragens}]}`; nome e município de `data/gtfs/redes.json`, `importadaEm` da tabela `rede` (`null` se nunca importada ou sem PostgreSQL) |
+| `GET /api/redes/{rede}/paragens` | `X-API-Key` | `{paragens: [{id, nome, latitude, longitude}]}`: só as servidas por alguma viagem (GTFS); 404 se a rede não existir; `?linha=003` (ou o `route_id`): só as da linha (RF21) |
+| `GET /api/redes/{rede}/linhas/{linha}/veiculos` | `X-API-Key` | RF26: `{linha: {id, nomeCurto, nome, cor}, ultimoCiclo, veiculos}`; `{linha}` é o `route_id` (GUI1) ou o nome curto (003); 404 se não existir |
+| `GET /api/redes/{rede}/linhas/{linha}/previsoes` | `X-API-Key` | RF26: próximas chegadas da linha a cada paragem do percurso: `[{paragem, nomeParagem, veiculo, viagem, destino, chegadaPrevista, chegadaPlaneada, atraso}]` |
 | `GET /api/redes/{rede}/linhas` | `X-API-Key` | `{linhas: [{id, nomeCurto, nome, cor}]}` (routes.txt) |
 | `GET /admin/redes/{rede}/cenario` | chave **admin** | `{rede, ativo, cenarios: [{nome, descricao, parametros, ativo}]}` |
 | `PUT /admin/redes/{rede}/cenario` | chave **admin** | corpo `{"nome": "hora-de-ponta"}` → `{rede, ativo}`; 404 se o cenário não existir |

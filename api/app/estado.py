@@ -39,7 +39,33 @@ def previsoes(r: Redis, rede: str, paragem: str, agora: int) -> list[dict[str, A
     limite = (referencia - config.PREVISAO_IDADE_MAX_S) if referencia else None
     validas = (p for p in lista
                if p["chegadaPrevista"] >= agora and (limite is None or p.get("instante", referencia) >= limite))
-    return sorted(validas, key=lambda p: p["chegadaPrevista"])
+    return sorted((com_planeada(p) for p in validas), key=lambda p: p["chegadaPrevista"])
+
+
+def com_planeada(p: dict[str, Any]) -> dict[str, Any]:
+    """RF20: hora planeada = hora prevista sem o atraso do veículo, no relógio da simulação."""
+    p["chegadaPlaneada"] = p["chegadaPrevista"] - int(p.get("atraso") or 0)
+    return p
+
+
+def previsoes_linha(r: Redis, rede: str, linha: str, paragens: list[str], agora: int) -> list[dict[str, Any]]:
+    """Próximas chegadas da linha a cada paragem que ela serve (RF26), pela ordem do percurso."""
+    canal = r.pipeline()
+    for paragem in paragens:
+        canal.hgetall(f"previsoes:{rede}:{paragem}")
+    respostas = canal.execute()
+    referencia = ultimo_ciclo(r, rede)
+    limite = (referencia - config.PREVISAO_IDADE_MAX_S) if referencia else None
+    resultado = []
+    for paragem, dados in zip(paragens, respostas):
+        for v in dados.values():
+            p = json.loads(v)
+            if p.get("linha") != linha or p["chegadaPrevista"] < agora:
+                continue
+            if limite is not None and p.get("instante", referencia) < limite:
+                continue
+            resultado.append({"paragem": paragem, **com_planeada(p)})
+    return resultado
 
 
 def indicadores(r: Redis, rede: str) -> dict[str, Any] | None:

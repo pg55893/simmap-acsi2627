@@ -100,10 +100,44 @@ def _linha_json(linha: gtfs_estatico.Linha) -> dict:
     return {"id": linha.id, "nomeCurto": linha.nome_curto, "nome": linha.nome, "cor": linha.cor}
 
 
+@app.get("/api/redes", dependencies=[Depends(exigir_chave)])
+def listar_redes():
+    """RF04: redes disponíveis, com operador, município, data de importação para o PostGIS e número de linhas e paragens."""
+    importadas = _redes_importadas()
+    meta = gtfs_estatico.metadados()
+    resultado = []
+    for nome in gtfs_estatico.nomes():
+        base = gtfs_estatico.rede(nome)
+        info = meta.get(nome, {})
+        resultado.append({
+            "id": nome, "nome": info.get("nome") or nome, "municipio": info.get("municipio"),
+            "operador": base.operador, "importadaEm": importadas.get(nome),
+            "linhas": len(base.linhas), "paragens": len(base.paragens),
+        })
+    return {"redes": resultado}
+
+
+def _redes_importadas() -> dict[str, str | None]:
+    """Data da última importação de cada rede (tabela rede); vazio se o PostgreSQL não responder."""
+    try:
+        import psycopg
+
+        with psycopg.connect(importador.PostgresImportacao.de_config().conninfo) as conn:
+            return {i: (d.isoformat() if d else None)
+                    for i, d in conn.execute("SELECT id, importada_em FROM rede").fetchall()}
+    except Exception:  # noqa: BLE001
+        log.warning("Sem acesso à tabela rede: a lista de redes segue sem a data de importação")
+        return {}
+
+
 @app.get("/api/redes/{rede}/paragens", dependencies=[Depends(exigir_chave)])
-def paragens_rede(rede: str):
-    """Paragens servidas por alguma viagem da rede (GTFS), para o mapa da app de demonstração."""
-    return {"rede": rede, "paragens": _rede_estatica(rede).paragens}
+def paragens_rede(rede: str, linha: str | None = None):
+    """Paragens servidas por alguma viagem da rede (GTFS), para o mapa; com ?linha=, só as dessa linha (RF21)."""
+    base = _rede_estatica(rede)
+    if linha is None:
+        return {"rede": rede, "paragens": base.paragens}
+    servidas = set(base.paragens_linha.get(_linha(base, linha).id, []))
+    return {"rede": rede, "linha": linha, "paragens": [p for p in base.paragens if p["id"] in servidas]}
 
 
 @app.get("/api/redes/{rede}/linhas", dependencies=[Depends(exigir_chave)])
@@ -112,9 +146,37 @@ def linhas_rede(rede: str):
     return {"rede": rede, "linhas": [_linha_json(l) for l in _rede_estatica(rede).linhas.values()]}
 
 
+def _linha(base: gtfs_estatico.Rede, chave: str) -> gtfs_estatico.Linha:
+    linha = base.linha(chave)
+    if linha is None:
+        raise HTTPException(status_code=404, detail="Linha desconhecida")
+    return linha
+
+
+@app.get("/api/redes/{rede}/linhas/{linha}/veiculos", dependencies=[Depends(exigir_chave)])
+def veiculos_linha(rede: str, linha: str, r: Redis = Depends(get_redis)):
+    """RF26: último estado dos veículos de uma linha (pelo route_id ou pelo nome curto, p. ex. 003)."""
+    l = _linha(_rede_estatica(rede), linha)
+    return {"rede": rede, "linha": _linha_json(l), "ultimoCiclo": estado.ultimo_ciclo(r, rede),
+            "veiculos": [v for v in estado.veiculos(r, rede) if v.get("linha") == l.id]}
+
+
+@app.get("/api/redes/{rede}/linhas/{linha}/previsoes", dependencies=[Depends(exigir_chave)])
+def previsoes_linha(rede: str, linha: str, r: Redis = Depends(get_redis)):
+    """RF26: próximas chegadas dos veículos da linha a cada paragem do percurso, com hora prevista e planeada."""
+    base = _rede_estatica(rede)
+    l = _linha(base, linha)
+    nomes = {p["id"]: p["nome"] for p in base.paragens}
+    lista = estado.previsoes_linha(r, rede, l.id, base.paragens_linha.get(l.id, []), int(time.time()))
+    for p in lista:
+        p["nomeParagem"] = nomes.get(p["paragem"], "")
+        p["destino"] = base.destinos.get(p.get("viagem"), "")
+    return {"rede": rede, "linha": _linha_json(l), "previsoes": lista}
+
+
 @app.get("/api/paragens/{paragem}/previsoes", dependencies=[Depends(exigir_chave)])
 def previsoes_paragem(paragem: str, rede: str = "guimabus", r: Redis = Depends(get_redis)):
-    """Próximas chegadas à paragem, com o nome curto, a cor da linha e o destino da viagem."""
+    """Próximas chegadas à paragem, com a hora prevista e a planeada (RF20), o nome curto, a cor da linha e o destino."""
     lista = estado.previsoes(r, rede, paragem, int(time.time()))
     try:
         base = gtfs_estatico.rede(rede)

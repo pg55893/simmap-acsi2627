@@ -7,6 +7,10 @@ import { REDE, obter } from './api.js'
 export const ZOOM_MINIMO = 15
 const INTERVALO_MS = 15000
 
+function hora(instante) {
+  return new Date(instante * 1000).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' })
+}
+
 function minutos(segundos) {
   const m = Math.round(segundos / 60)
   return m <= 0 ? 'a chegar' : `${m} min`
@@ -47,6 +51,10 @@ function ProximasChegadas({ paragem }) {
               <span className="destino" title={p.destino}>{p.destino || p.viagem}</span>
               <span className="quando">{minutos(p.chegadaPrevista - agora)}</span>
               {p.atraso > 60 && <span className="atraso">+{Math.round(p.atraso / 60)} min</span>}
+              <span className="horas" title="hora prevista · hora planeada (sem atraso)">
+                prevista {hora(p.chegadaPrevista)}
+                {p.chegadaPlaneada != null && p.chegadaPlaneada !== p.chegadaPrevista && ` · planeada ${hora(p.chegadaPlaneada)}`}
+              </span>
             </li>
           ))}
         </ul>
@@ -55,7 +63,7 @@ function ProximasChegadas({ paragem }) {
   )
 }
 
-export default function Paragens({ visivel }) {
+export default function Paragens({ visivel, linha = '' }) {
   const mapa = useMap()
   const [paragens, setParagens] = useState([])
   const [vista, setVista] = useState({ zoom: mapa.getZoom(), limites: mapa.getBounds() })
@@ -65,9 +73,11 @@ export default function Paragens({ visivel }) {
     moveend: () => setVista({ zoom: mapa.getZoom(), limites: mapa.getBounds() }),
   })
 
+  // RF21: com uma linha escolhida, só as paragens que ela serve
   useEffect(() => {
-    obter(`/api/redes/${REDE}/paragens`).then((json) => setParagens(json.paragens)).catch(() => setParagens([]))
-  }, [])
+    const filtro = linha ? `?linha=${encodeURIComponent(linha)}` : ''
+    obter(`/api/redes/${REDE}/paragens${filtro}`).then((json) => setParagens(json.paragens)).catch(() => setParagens([]))
+  }, [linha])
 
   if (!visivel || vista.zoom < ZOOM_MINIMO) return null
   const area = vista.limites.pad(0.2)
