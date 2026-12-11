@@ -1,0 +1,44 @@
+@startuml
+' Visão do Processo - cenário C3 (Marcelo, issue #25): ativação e falha da fonte real, com o circuit breaker.
+' Fonte original: FIG45_C3_M3_final.vpp (Visual Paradigm).
+!include estilo.iuml
+hide footbox
+title SimMAP — Ativação e falha da fonte real (C3)
+autonumber
+actor "Administrador" as admin
+participant "{UC7.2.1.i}\ninterface de\nadministração" as ui
+participant "{UC6.1.5.c}\ngestor de fontes\nde dados" as gestor
+participant "{UC6.1.3.i}\nconector\n[conector-feed-externo]" as conector
+actor "Feed do operador\n(sistema externo)" as feed
+database "{UC1.1.5.d}\nrede de\ntransportes" as rede
+database "{UC6.1.2.d}\nconfiguração\nde fontes" as config
+queue "pipe\nposicoes.brutas" as brutas
+
+admin -> ui : configurar fonte real\n(endereço, formato, credenciais)
+ui -> gestor : configurar(rede, endereço, formato)
+gestor -> conector : testarLigacao()
+conector -> feed : GET feed (Circuit Breaker)
+feed -> conector : amostra
+conector -> gestor : amostra convertida para EstadoVeiculo
+gestor -> rede : validar IDs de viagens e paragens
+alt amostra incompatível
+  gestor -> ui : divergências encontradas;\nfonte real não ativada
+else amostra compatível
+  gestor -> config : fonte ativa = real
+  gestor -> gestor : selecionar fonte real;\nmotor simulado inibido
+  gestor -> ui : fonte real ativa
+end
+
+loop enquanto a fonte real estiver ativa
+  opt CLOSED ou HALF_OPEN com permissão de teste
+    conector -> feed : [Circuito permite chamada] GET feed
+  end
+  alt falha HTTP ou circuito OPEN; teste HALF_OPEN falhou
+    conector -> gestor : Falha HTTP ou pedido bloqueado;\natualizar estado do circuito
+    gestor -> ui : Registar alerta;\nmanter último estado Redis
+  else CLOSED com sucesso ou HALF_OPEN com sucesso (fecha circuito)
+    conector ->> brutas : Publicar JSON por veículo\nem posicoes.brutas
+    brutas ->> gestor : groupId=gestor-fontes
+  end
+end
+@enduml

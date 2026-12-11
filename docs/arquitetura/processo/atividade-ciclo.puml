@@ -1,0 +1,29 @@
+@startuml
+' Visão do Processo - atividade do pipeline de atualização (Marcelo, issue #25).
+' Fonte original: FIG46_M3_atualizado.vpp (Visual Paradigm).
+!include estilo.iuml
+title 06 · Atividade — Pipeline de atualização
+start
+if (Fonte ativa da rede?) then ([simulada])
+  :motor-simulacao: gerar posições;
+else ([real])
+  :conector-feed-externo: consultar feed (circuit breaker);
+endif
+:posicoes.brutas → gestor-fontes (groupId=gestor-fontes):\nvalidar e normalizar;
+if (Posição válida?) then ([não])
+  :Publicar em posicoes.rejeitadas e registar aviso;
+  stop
+else ([sim])
+endif
+:posicoes.normalizadas → calculador-previsoes\n(groupId=calculador): calcular atraso;
+:calculador-previsoes: prever chegadas → estado.enriquecido;
+fork
+  :publicador (groupId=publicador):\nconsumir estado.enriquecido;
+  :Guardar último estado em Redis;\nAPI gera feed a pedido;
+fork again
+  :gravador-historico (groupId=gravador):\ninserir PostgreSQL/PostGIS;
+fork again
+  :indicadores-registo (groupId=indicadores):\nregistar estado;
+end fork
+stop
+@enduml

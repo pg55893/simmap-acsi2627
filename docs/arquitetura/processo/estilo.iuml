@@ -1,0 +1,22 @@
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam ArrowColor #333333
+skinparam SequenceLifeLineBorderColor #777777
+skinparam SequenceGroupBorderColor #555555
+skinparam SequenceGroupHeaderFontStyle bold
+skinparam ParticipantBackgroundColor #7FD0F5
+skinparam ParticipantBorderColor #1F6E99
+skinparam QueueBackgroundColor #FFEBC6
+skinparam QueueBorderColor #B88A2E
+skinparam DatabaseBackgroundColor #EEF5E6
+skinparam DatabaseBorderColor #6E8B4E
+skinparam ActorBackgroundColor #7FD0F5
+skinparam ActorBorderColor #1F6E99
+skinparam ActivityBackgroundColor #E8F0FA
+skinparam ActivityBorderColor #4A6E99
+skinparam ActivityDiamondBackgroundColor #FFF2C2
+skinparam ActivityDiamondBorderColor #B88A2E
+skinparam NoteBackgroundColor #FFFFF0
+skinparam NoteBorderColor #999999
+skinparam maxMessageSize 210
