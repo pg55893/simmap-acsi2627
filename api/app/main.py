@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from google.protobuf import text_format
 from redis import Redis
 
-from . import chaves, config, estado, gestao, gtfs_estatico, gtfs_rt
+from . import chaves, config, estado, gestao, gtfs_estatico, gtfs_rt, importador
 from .dependencias import exigir_admin, exigir_chave, get_redis, get_validador  # noqa: F401 (usados nos testes)
 
 log = logging.getLogger(__name__)
@@ -37,10 +37,11 @@ app = FastAPI(title="SimMAP API", version="0.1.0", lifespan=arranque)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=config.CORS_ORIGINS,
-    allow_methods=["GET", "PUT"],
+    allow_methods=["GET", "PUT", "POST"],
     allow_headers=["X-API-Key", "Content-Type"],
 )
 app.include_router(gestao.router)
+app.include_router(importador.router)
 
 PROTOBUF = "application/x-protobuf"
 

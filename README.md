@@ -113,6 +113,17 @@ Com o sistema a correr, valida VehiclePositions e TripUpdates com o [MobilityDat
 
 A primeira vez compila o validador (alguns minutos). Resultados (`resumo.md`, `resumo.json`, `validador.log`) em `docs/evidencias/<data>-validacao-gtfs-rt/`; as regras que não se corrigem têm a justificação em `tests/gtfs-rt/resumo.py`. Sem Docker na máquina: no GitHub, Actions → **Validação GTFS-RT** → *Run workflow*, e o resumo aparece na própria execução (também corre em cada PR que mexa na API, no pipeline ou no GTFS).
 
+## Importar uma rede GTFS (DC10, RF01, RF02, RNF16)
+
+O importador carrega a rede de `data/gtfs/<rede>/` (ou `data/gtfs/<rede>.zip`) para as tabelas do PostGIS (`paragem`, `linha`, `forma`, `viagem`, `passagem`), em segundo plano, num pipeline de filtros: ler → validar → transformar → carregar. A validação (RF02) para a importação se houver erros (ficheiros ou colunas em falta, ids repetidos ou inexistentes, paragens sem coordenadas, horas mal formadas) e regista avisos (viagens sem horário, linhas sem traçado, ...). A carga substitui os dados da rede numa só transação. O pipeline de tempo real continua a ler os ficheiros GTFS.
+
+```bash
+./scripts/importar_rede.sh guimabus     # importa já e mostra o relatório (fases, erros, avisos, contagens)
+./scripts/teste_importacao.sh           # RNF16: 3 importações + 1 de uma rede sintética 10x maior
+```
+
+Pela API (chave de administrador): `POST /admin/redes/<rede>/importacoes` devolve `202 {"id": ...}`; `GET /admin/importacoes/<id>` devolve o estado (`em_curso`, `concluida`, `invalida`, `falhou`), o tempo de cada fase, os erros e avisos e as contagens. Resultados do teste em `docs/evidencias/<data>-importacao/`.
+
 ## Teste da troca de fonte (RNF17, RF30)
 
 Com o sistema a correr (`docker compose up -d`):
@@ -177,6 +188,6 @@ cd frontend && npm install && npm run dev                # http://localhost:5173
 | Teste de carga RNF13/RNF14 | ferramenta pronta, falta correr 30 min (#15) |
 | Validação GTFS-RT (validador oficial) | ferramenta e workflow prontos (#9) |
 | Teste de carga da API (RNF15) | ferramenta pronta (#16) |
-| Importador, feed externo, outros testes de RNF | issues no board |
+| Importador GTFS → PostGIS (RF01, RF02, RNF16) | feito (#7); teste `scripts/teste_importacao.sh` (#14) |
 
 Tarefas e responsáveis: [docs/TAREFAS.md](docs/TAREFAS.md) e o board do GitHub. Regras de trabalho: [CONTRIBUTING.md](CONTRIBUTING.md).
