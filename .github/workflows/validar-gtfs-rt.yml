@@ -1,0 +1,42 @@
+# Validação GTFS-RT ponta a ponta (issue #9): levanta o sistema, recolhe amostras dos feeds e corre o
+# MobilityData GTFS-Realtime Validator. O resumo aparece na página da execução e os ficheiros no artefacto
+# "validacao-gtfs-rt" (para copiar para docs/evidencias/).
+name: Validação GTFS-RT
+
+on:
+  workflow_dispatch:
+    inputs:
+      amostras:
+        description: Amostras de cada feed (15 s entre elas)
+        default: "8"
+  pull_request:
+    paths:
+      - api/**
+      - pipeline/**
+      - data/gtfs/**
+      - tests/gtfs-rt/**
+      - docker-compose.yml
+      - .github/workflows/validar-gtfs-rt.yml
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Levantar o sistema
+        run: docker compose up -d --build api pipeline   # o validador espera até haver veículos no feed
+      - name: Validar os feeds
+        run: ./scripts/validar_gtfs_rt.sh "${{ github.event.inputs.amostras || '8' }}"
+      - name: Resumo
+        if: always()
+        run: cat docs/evidencias/*-validacao-gtfs-rt/resumo.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validacao-gtfs-rt
+          path: docs/evidencias/*-validacao-gtfs-rt/
+          if-no-files-found: warn
+      - name: Registos em caso de falha
+        if: failure()
+        run: docker compose logs --tail 200 pipeline api

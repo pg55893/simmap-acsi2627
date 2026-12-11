@@ -86,6 +86,10 @@ services:
       SIMMAP_REDE: ${SIMMAP_REDE:-guimabus}
       SIMMAP_VEICULOS: ${SIMMAP_VEICULOS:-30}
       SIMMAP_CICLO_MS: ${SIMMAP_CICLO_MS:-15000}
+      # Feed externo da fonte real (#11). Por omissão, o feed de laboratório (serviço feed-teste, perfil testes);
+      # para um operador real, definir SIMMAP_FONTE_REAL_URL no .env. Só é lido com a fonte real ativa.
+      SIMMAP_FONTE_REAL_URL: ${SIMMAP_FONTE_REAL_URL:-http://feed-teste:8765/vehicle-positions}
+      SIMMAP_FONTE_REAL_PERIODO_MS: ${SIMMAP_FONTE_REAL_PERIODO_MS:-15000}
     volumes:
       - ./data/gtfs:/data/gtfs:ro
     ports:
@@ -97,9 +101,23 @@ services:
     depends_on:
       redis:
         condition: service_healthy
+      postgres:
+        condition: service_healthy
     environment:
       REDIS_URL: redis://redis:6379/0
-      API_KEYS: ${API_KEYS:-dev-key-simmap}
+      # Chaves de API na tabela chave_api (M05, DC11). Gerir: ./scripts/chaves.sh
+      DB_HOST: postgres
+      DB_NAME: ${DB_NAME:-simmap}
+      DB_USER: ${DB_USER:-simmap}
+      DB_PASSWORD: ${DB_PASSWORD:-simmap}
+      CHAVES_CACHE_S: ${CHAVES_CACHE_S:-30}
+      API_KEYS_INICIAIS: ${API_KEYS_INICIAIS-dev-key-simmap}
+      # Chave de administrador para os endpoints de gestão /admin (#17)
+      ADMIN_KEYS_INICIAIS: ${ADMIN_KEYS_INICIAIS-dev-admin-simmap}
+      # Paragens e linhas para a app de demonstração (até haver o importador GTFS → PostGIS, issue #7)
+      GTFS_DIR: /data/gtfs
+    volumes:
+      - ./data/gtfs:/data/gtfs:ro
     ports:
       - "8000:8000"
     restart: unless-stopped
@@ -132,6 +150,25 @@ services:
       - api
     volumes:
       - ./docs/evidencias:/saida
+
+  # Validação dos feeds GTFS-RT com o validador do MobilityData (issue #9): ./scripts/validar_gtfs_rt.sh
+  validador-gtfs-rt:
+    build: ./tests/gtfs-rt
+    profiles: ["testes"]
+    depends_on:
+      - api
+    volumes:
+      - ./data/gtfs:/gtfs:ro
+      - ./docs/evidencias:/saida
+
+  # Feed GTFS-Realtime de laboratório com um veículo (LAB1), para testar a fonte real (#11, #20)
+  feed-teste:
+    build:
+      context: .
+      dockerfile: tests/fonte/Dockerfile.feed
+    profiles: ["testes"]
+    ports:
+      - "8765:8765"
 
 volumes:
   pgdata:

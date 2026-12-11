@@ -27,6 +27,8 @@ public class EstadoVeiculo {
     private List<Previsao> previsoes = new ArrayList<>();
     /** "simulado" ou "real". */
     private String origem;
+    /** Índice fracionário na forma, opcional (0 = início). */
+    private Double progressoForma;
 
     public String getRede() { return rede; }
     public void setRede(String rede) { this.rede = rede; }
@@ -46,6 +48,8 @@ public class EstadoVeiculo {
     public void setAtraso(int atraso) { this.atraso = atraso; }
     public List<Previsao> getPrevisoes() { return previsoes; }
     public void setPrevisoes(List<Previsao> previsoes) { this.previsoes = previsoes; }
+    public Double getProgressoForma() { return progressoForma; }
+    public void setProgressoForma(Double progressoForma) { this.progressoForma = progressoForma; }
     public String getOrigem() { return origem; }
     public void setOrigem(String origem) { this.origem = origem; }
 }

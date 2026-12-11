@@ -27,11 +27,30 @@ jobs:
     defaults:
       run:
         working-directory: api
+    # PostgreSQL real para o teste das chaves de API (tabela chave_api)
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_DB: simmap
+          POSTGRES_USER: simmap
+          POSTGRES_PASSWORD: simmap
+        ports:
+          - "5432:5432"
+        options: >-
+          --health-cmd "pg_isready -U simmap -d simmap"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DB_HOST: localhost
+      PGPASSWORD: simmap
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: psql -h localhost -U simmap -d simmap -v ON_ERROR_STOP=1 -q -f ../infra/postgres/init.sql
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest -q
 
@@ -64,6 +83,20 @@ jobs:
           python-version: "3.12"
       - run: pip install pytest
       - run: python -m pytest -q test_analise.py
+
+  gtfs-rt:
+    name: validação GTFS-RT (resumo)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tests/gtfs-rt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest -q test_resumo.py
 
   compose:
     name: docker compose config

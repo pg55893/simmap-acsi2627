@@ -17,13 +17,32 @@ docker compose up --build
 | O quê | Onde |
 |---|---|
 | App de demonstração (mapa) | http://localhost:8080 |
+| Consola de gestão (cenário e fonte) | http://localhost:8080/consola (chave `dev-admin-simmap`) |
 | API (documentação interativa) | http://localhost:8000/docs |
 | Feed GTFS-RT, VehiclePositions | http://localhost:8000/gtfs-rt/guimabus/vehicle-positions (`?debug=true` para ler) |
 | Feed GTFS-RT, TripUpdates | http://localhost:8000/gtfs-rt/guimabus/trip-updates |
 | Saúde do pipeline | http://localhost:8081/actuator/health |
 | Kafka UI (opcional) | `docker compose --profile ferramentas up` → http://localhost:8090 |
 
-A API REST pede o cabeçalho `X-API-Key` (em desenvolvimento: `dev-key-simmap`). Sem chave, ou com uma chave errada, responde 401.
+A API REST pede o cabeçalho `X-API-Key` (em desenvolvimento: `dev-key-simmap`). Sem chave, ou com uma chave errada ou revogada, responde 401. As chaves ficam na tabela `chave_api`, só com o hash (M05, DC11):
+
+```bash
+./scripts/chaves.sh criar app-demo      # mostra a chave nova uma única vez
+./scripts/chaves.sh listar              # início do hash, estado e consumidor
+./scripts/chaves.sh revogar 3f9a1c2b    # pelo início do hash; deixa de valer em até 30 s
+```
+
+A chave de desenvolvimento é inserida no arranque da API (`API_KEYS_INICIAIS` no `.env`; vazio em produção).
+
+**Gestão (#17).** O cenário ativo e a fonte de dados de cada rede mudam-se pela API, com uma chave de administrador (em desenvolvimento: `dev-admin-simmap`; criar outra com `./scripts/chaves.sh criar consola --admin`). O pipeline aplica a mudança no ciclo seguinte.
+
+```bash
+./scripts/fonte.sh                      # fonte ativa, estado do circuito e alerta
+./scripts/fonte.sh real                 # passa a usar o feed externo (SIMMAP_FONTE_REAL_URL)
+./scripts/fonte.sh simulado
+curl -X PUT -H "X-API-Key: dev-admin-simmap" -H "Content-Type: application/json" \
+     -d '{"nome": "hora-de-ponta"}' http://localhost:8000/admin/redes/guimabus/cenario
+```
 
 Num Mac com Apple Silicon, a imagem `postgis/postgis` corre em emulação (mais lenta, mas funciona).
 
@@ -51,6 +70,30 @@ Com o sistema a correr (`docker compose up -d`):
 ```
 
 Ativa o cenário `carga-rnf13` (300 veículos), mede o tempo desde o início de cada ciclo em `posicoes.brutas` até o feed GTFS-RT ter o ciclo completo e repõe o cenário anterior. Resultados (`resumo.md`, `ciclos.csv`, `latencia.png`) em `docs/evidencias/<data>-carga-pipeline/`.
+
+## Validação do feed GTFS-RT (P5)
+
+Com o sistema a correr, valida VehiclePositions e TripUpdates com o [MobilityData GTFS-Realtime Validator](https://github.com/MobilityData/gtfs-realtime-validator) contra o GTFS da rede:
+
+```bash
+./scripts/validar_gtfs_rt.sh        # 8 amostras de cada feed, 15 s entre elas (~2 min)
+```
+
+A primeira vez compila o validador (alguns minutos). Resultados (`resumo.md`, `resumo.json`, `validador.log`) em `docs/evidencias/<data>-validacao-gtfs-rt/`; as regras que não se corrigem têm a justificação em `tests/gtfs-rt/resumo.py`. Sem Docker na máquina: no GitHub, Actions → **Validação GTFS-RT** → *Run workflow*, e o resumo aparece na própria execução (também corre em cada PR que mexa na API, no pipeline ou no GTFS).
+
+## Teste da troca de fonte (RNF17, RF30)
+
+Com o sistema a correr (`docker compose up -d`):
+
+```bash
+./scripts/teste_troca_fonte.sh
+```
+
+Liga um feed GTFS-Realtime de laboratório (serviço `feed-teste`, com o veículo `LAB1`), troca a fonte para real e de volta pela API de gestão, desliga e religa o feed a meio (circuito aberto e alerta, e depois fechado) e confirma que o pipeline e a API não foram reiniciados. Resultados em `docs/evidencias/20-troca-fonte-<data>/`. Para usar o feed de um operador, definir `SIMMAP_FONTE_REAL_URL` no `.env`.
+
+## Demonstração
+
+`./scripts/preparar_demo.sh` arranca tudo (incluindo o Kafka UI e o feed de laboratório), repõe a fonte simulada e o cenário normal e mostra os separadores a abrir. Guião, plano B e perguntas prováveis em [docs/DEMO.md](docs/DEMO.md).
 
 ## Como os dados passam
 
@@ -89,13 +132,18 @@ cd frontend && npm install && npm run dev                # http://localhost:5173
 
 | Parte | Estado |
 |---|---|
-| API (feed GTFS-RT, REST, chaves) | testes a passar (`pytest`: 6) |
+| API (feed GTFS-RT, REST, chaves) | testes a passar (`pytest`); chaves em PostgreSQL com hash (#8) |
 | Frontend | compila (`npm run build`) |
 | Lógica do pipeline (GTFS, motor, calculador, validador) | compilada e testada com os dados da Guimabus |
 | Rotas Camel, Redis, JDBC | compilam na CI; falta ver a correr com Kafka (issue #2) |
 | Cenários (motor) | feito: `scripts/cenario.sh` (#6) |
 | Indicadores de pontualidade (pipeline, API, app) | feito (#21) |
+| Paragens e próximas chegadas na app | feito (#10) |
+| Endpoints de gestão: cenário e fonte por rede | feito (#17) |
+| Consola de gestão | feito (#19) |
+| Indicação permanente da origem dos dados no mapa (RF24) | feito |
 | Teste de carga RNF13/RNF14 | ferramenta pronta, falta correr 30 min (#15) |
+| Validação GTFS-RT (validador oficial) | ferramenta e workflow prontos (#9) |
 | Importador, feed externo, outros testes de RNF | issues no board |
 
 Tarefas e responsáveis: [docs/TAREFAS.md](docs/TAREFAS.md) e o board do GitHub. Regras de trabalho: [CONTRIBUTING.md](CONTRIBUTING.md).

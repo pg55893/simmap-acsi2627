@@ -3,40 +3,46 @@
 - Feed GTFS-Realtime aberto: /gtfs-rt/{rede}/vehicle-positions e /gtfs-rt/{rede}/trip-updates
 - API REST/JSON com chave (cabeçalho X-API-Key, 401 se inválida): /api/...
 """
+import logging
 import time
-from functools import lru_cache
+from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Response
+from fastapi import Depends, FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from google.protobuf import text_format
 from redis import Redis
 
-from . import config, estado, gtfs_rt
+from . import chaves, config, estado, gestao, gtfs_estatico, gtfs_rt
+from .dependencias import exigir_admin, exigir_chave, get_redis, get_validador  # noqa: F401 (usados nos testes)
 
-app = FastAPI(title="SimMAP API", version="0.1.0")
+log = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def arranque(_app: FastAPI):
+    # Chaves de desenvolvimento (API_KEYS_INICIAIS e ADMIN_KEYS_INICIAIS). Sem PostgreSQL, a API arranca na mesma.
+    try:
+        repo = get_validador().repositorio
+        repo.garantir_esquema()
+        novas = chaves.semear(repo, config.API_KEYS_INICIAIS)
+        novas += chaves.semear(repo, config.ADMIN_KEYS_INICIAIS, "administração (desenvolvimento)", admin=True)
+        if novas:
+            log.info("%d chave(s) inicial(is) inserida(s) em chave_api", novas)
+    except chaves.ChavesIndisponiveis as e:
+        log.warning("Não foi possível semear as chaves iniciais: %s", e)
+    yield
+
+
+app = FastAPI(title="SimMAP API", version="0.1.0", lifespan=arranque)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=config.CORS_ORIGINS,
-    allow_methods=["GET"],
-    allow_headers=["X-API-Key"],
+    allow_methods=["GET", "PUT"],
+    allow_headers=["X-API-Key", "Content-Type"],
 )
+app.include_router(gestao.router)
 
 PROTOBUF = "application/x-protobuf"
-
-
-@lru_cache
-def _redis() -> Redis:
-    return Redis.from_url(config.REDIS_URL, decode_responses=True)
-
-
-def get_redis() -> Redis:
-    return _redis()
-
-
-def exigir_chave(x_api_key: str | None = Header(default=None)) -> str:
-    if not x_api_key or x_api_key not in config.API_KEYS:
-        raise HTTPException(status_code=401, detail="Chave de API inválida ou em falta")
-    return x_api_key
 
 
 @app.get("/health")
@@ -82,10 +88,41 @@ def indicadores_rede(rede: str, r: Redis = Depends(get_redis)):
     return dados
 
 
+def _rede_estatica(rede: str) -> gtfs_estatico.Rede:
+    try:
+        return gtfs_estatico.rede(rede)
+    except gtfs_estatico.RedeDesconhecida:
+        raise HTTPException(status_code=404, detail="Rede desconhecida") from None
+
+
+def _linha_json(linha: gtfs_estatico.Linha) -> dict:
+    return {"id": linha.id, "nomeCurto": linha.nome_curto, "nome": linha.nome, "cor": linha.cor}
+
+
+@app.get("/api/redes/{rede}/paragens", dependencies=[Depends(exigir_chave)])
+def paragens_rede(rede: str):
+    """Paragens servidas por alguma viagem da rede (GTFS), para o mapa da app de demonstração."""
+    return {"rede": rede, "paragens": _rede_estatica(rede).paragens}
+
+
+@app.get("/api/redes/{rede}/linhas", dependencies=[Depends(exigir_chave)])
+def linhas_rede(rede: str):
+    """Linhas da rede (route_id → nome curto, nome e cor), para mostrar "003" em vez de "GUI1"."""
+    return {"rede": rede, "linhas": [_linha_json(l) for l in _rede_estatica(rede).linhas.values()]}
+
+
 @app.get("/api/paragens/{paragem}/previsoes", dependencies=[Depends(exigir_chave)])
 def previsoes_paragem(paragem: str, rede: str = "guimabus", r: Redis = Depends(get_redis)):
-    return {
-        "rede": rede,
-        "paragem": paragem,
-        "previsoes": estado.previsoes(r, rede, paragem, int(time.time())),
-    }
+    """Próximas chegadas à paragem, com o nome curto, a cor da linha e o destino da viagem."""
+    lista = estado.previsoes(r, rede, paragem, int(time.time()))
+    try:
+        base = gtfs_estatico.rede(rede)
+    except gtfs_estatico.RedeDesconhecida:
+        base = None
+    if base is not None:
+        for p in lista:
+            linha = base.linhas.get(p.get("linha"))
+            p["nomeCurto"] = linha.nome_curto if linha else p.get("linha")
+            p["cor"] = linha.cor if linha else None
+            p["destino"] = base.destinos.get(p.get("viagem"), "")
+    return {"rede": rede, "paragem": paragem, "previsoes": lista}
