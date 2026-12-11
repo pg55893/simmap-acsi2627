@@ -31,8 +31,10 @@ CREATE TABLE IF NOT EXISTS forma (
     rede     TEXT NOT NULL REFERENCES rede(id),
     id       TEXT NOT NULL,
     tracado  GEOMETRY(LineString, 4326) NOT NULL,
+    aproximado BOOLEAN NOT NULL DEFAULT FALSE,   -- RF03: gerado a partir das paragens
     PRIMARY KEY (rede, id)
 );
+ALTER TABLE forma ADD COLUMN IF NOT EXISTS aproximado BOOLEAN NOT NULL DEFAULT FALSE;
 CREATE TABLE IF NOT EXISTS viagem (
     rede     TEXT NOT NULL REFERENCES rede(id),
     id       TEXT NOT NULL,

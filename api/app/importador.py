@@ -7,7 +7,8 @@ A importação é um trabalho em segundo plano, organizado como um pipeline batc
 - ler: lê os ficheiros GTFS de data/gtfs/<rede>/ (ou de data/gtfs/<rede>.zip);
 - validar: ficheiros e colunas obrigatórios, identificadores repetidos e referências entre ficheiros (RF02).
   Os erros param a importação sem tocar na base de dados; os avisos ficam no relatório;
-- transformar: converte as linhas em registos das tabelas (paragens e traçados como geometrias PostGIS);
+- transformar: converte as linhas em registos das tabelas (paragens e traçados como geometrias PostGIS) e gera um
+  traçado aproximado, pela sequência das paragens, para as viagens que não o trazem (RF03);
 - carregar: substitui os dados da rede numa só transação (COPY), para nunca ficar uma rede a meio.
 
 Cada filtro recebe e devolve o mesmo contexto; o tempo de cada fase fica no relatório da importação (RNF16).
@@ -261,6 +262,10 @@ def validar(ctx: Contexto) -> Contexto:
     return ctx
 
 
+def _linestring(pontos) -> str:
+    return "SRID=4326;LINESTRING(" + ",".join(f"{lon} {lat}" for lon, lat in pontos) + ")"
+
+
 def transformar(ctx: Contexto) -> Contexto:
     """Filtro 3: registos das tabelas paragem, linha, forma, viagem e passagem (geometrias em EWKT)."""
     f, rede = ctx.ficheiros, ctx.rede
@@ -284,14 +289,42 @@ def transformar(ctx: Contexto) -> Contexto:
         if len(lista) < 2:
             ctx.relatorio.aviso("traçado com menos de 2 pontos", "shapes.txt", forma)
             continue
-        formas.append((rede, forma, "SRID=4326;LINESTRING(" + ",".join(f"{lon} {lat}" for _, lon, lat in lista) + ")"))
-    ctx.registos["forma"] = formas
+        formas.append((rede, forma, _linestring((lon, lat) for _, lon, lat in lista), False))
     validas = {fm[1] for fm in formas}
+
+    # RF03: viagens sem traçado no GTFS recebem um traçado aproximado, a linha reta entre as paragens por ordem.
+    # Viagens com a mesma sequência de paragens partilham o mesmo traçado.
+    coordenadas = {s["stop_id"]: (float(s["stop_lon"]), float(s["stop_lat"])) for s in f["stops.txt"]
+                   if _coordenada(s.get("stop_lat", ""), 90) is not None and _coordenada(s.get("stop_lon", ""), 180) is not None}
+    horarios: dict[str, list[tuple[int, str]]] = {}
+    for st in f["stop_times.txt"]:
+        horarios.setdefault(st["trip_id"], []).append((int(st["stop_sequence"]), st["stop_id"]))
+    aproximadas: dict[tuple[str, ...], str] = {}
+    linhas_aproximadas: set[str] = set()
+    forma_da_viagem: dict[str, str | None] = {}
+    for t in f["trips.txt"]:
+        if t.get("shape_id") in validas:
+            forma_da_viagem[t["trip_id"]] = t["shape_id"]
+            continue
+        sequencia = tuple(paragem for _, paragem in sorted(horarios.get(t["trip_id"], [])) if paragem in coordenadas)
+        if len(sequencia) < 2:
+            forma_da_viagem[t["trip_id"]] = None
+            continue
+        if sequencia not in aproximadas:
+            aproximadas[sequencia] = f"aprox-{t['route_id']}-{len(aproximadas) + 1}"
+            formas.append((rede, aproximadas[sequencia], _linestring(coordenadas[p] for p in sequencia), True))
+            linhas_aproximadas.add(t["route_id"])
+        forma_da_viagem[t["trip_id"]] = aproximadas[sequencia]
+    if aproximadas:
+        linhas = sorted(linhas_aproximadas)
+        ctx.relatorio.aviso("traçado aproximado gerado a partir das paragens", "shapes.txt",
+                            f"{len(aproximadas)} traçados para as linhas {', '.join(linhas[:EXEMPLOS_MAX])}")
+    ctx.registos["forma"] = formas
 
     ctx.registos["viagem"] = [
         (rede, t["trip_id"], t["route_id"], t["service_id"],
          int(float(t["direction_id"])) if t.get("direction_id") else None,
-         t["shape_id"] if t.get("shape_id") in validas else None, t.get("trip_headsign") or None)
+         forma_da_viagem.get(t["trip_id"]), t.get("trip_headsign") or None)
         for t in f["trips.txt"]]
     ctx.registos["passagem"] = [
         (rede, st["trip_id"], int(st["stop_sequence"]), st["stop_id"],
@@ -304,7 +337,7 @@ def transformar(ctx: Contexto) -> Contexto:
 COLUNAS = {
     "paragem": ("rede", "id", "nome", "posicao"),
     "linha": ("rede", "id", "nome_curto", "nome", "cor"),
-    "forma": ("rede", "id", "tracado"),
+    "forma": ("rede", "id", "tracado", "aproximado"),
     "viagem": ("rede", "id", "linha", "servico", "sentido", "forma", "destino"),
     "passagem": ("rede", "viagem", "sequencia", "paragem", "chegada_s", "partida_s"),
 }
@@ -340,8 +373,10 @@ CREATE TABLE IF NOT EXISTS forma (
     rede     TEXT NOT NULL REFERENCES rede(id),
     id       TEXT NOT NULL,
     tracado  GEOMETRY(LineString, 4326) NOT NULL,
+    aproximado BOOLEAN NOT NULL DEFAULT FALSE,   -- RF03: gerado a partir das paragens
     PRIMARY KEY (rede, id)
 );
+ALTER TABLE forma ADD COLUMN IF NOT EXISTS aproximado BOOLEAN NOT NULL DEFAULT FALSE;
 CREATE TABLE IF NOT EXISTS viagem (
     rede     TEXT NOT NULL REFERENCES rede(id),
     id       TEXT NOT NULL,

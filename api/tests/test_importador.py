@@ -53,14 +53,28 @@ def regras(lista):
 def test_gtfs_valido_gera_os_registos_de_cada_tabela(tmp_path):
     ctx = processar(gtfs(tmp_path))
     assert ctx.relatorio.erros == []
-    assert ctx.contagens == {"paragem": 3, "linha": 2, "forma": 1, "viagem": 3, "passagem": 6}
+    # a viagem V3 (linha L2) não traz traçado: recebe um aproximado (RF03)
+    assert ctx.contagens == {"paragem": 3, "linha": 2, "forma": 2, "viagem": 3, "passagem": 6}
     assert ctx.nome_rede == "Rede Teste"
     assert ctx.registos["paragem"][0] == ("teste", "P1", "Paragem 1", "SRID=4326;POINT(-8.29 41.44)")
     # pontos do traçado ordenados por shape_pt_sequence
-    assert ctx.registos["forma"][0][2] == "SRID=4326;LINESTRING(-8.29 41.44,-8.3 41.45)"
+    assert ctx.registos["forma"][0][2:] == ("SRID=4326;LINESTRING(-8.29 41.44,-8.3 41.45)", False)
     # horas depois da meia-noite (25:10:00) são válidas no GTFS
     assert ("teste", "V2", 1, "P2", 25 * 3600 + 600, 25 * 3600 + 600) in ctx.registos["passagem"]
     assert [f["fase"] for f in ctx.fases] == ["ler", "validar", "transformar"]
+
+
+def test_tracado_aproximado_a_partir_das_paragens(tmp_path):
+    trips = MINIMO["trips.txt"] + "L2,S1,V4,1,,Sul\n"
+    stop_times = MINIMO["stop_times.txt"] + "V4,09:00:00,09:00:00,P1,1\nV4,09:09:00,09:09:00,P3,2\n"
+    ctx = processar(gtfs(tmp_path, **{"trips.txt": trips, "stop_times.txt": stop_times}))
+    aprox = [fm for fm in ctx.registos["forma"] if fm[3]]
+    assert aprox == [("teste", "aprox-L2-1", "SRID=4326;LINESTRING(-8.29 41.44,-8.31 41.46)", True)]
+    viagens = {v[1]: v[5] for v in ctx.registos["viagem"]}
+    assert viagens["V3"] == viagens["V4"] == "aprox-L2-1"        # mesma sequência P1 → P3: um só traçado
+    assert viagens["V1"] == "F1"
+    aviso = regras(ctx.relatorio.avisos)["traçado aproximado gerado a partir das paragens"]
+    assert aviso["exemplos"] == ["1 traçados para as linhas L2"]
 
 
 def test_avisos_linha_sem_tracado_e_viagem_sem_horario(tmp_path):

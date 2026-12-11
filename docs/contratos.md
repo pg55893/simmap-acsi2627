@@ -177,7 +177,7 @@ Pipeline batch de filtros em `api/app/importador.py`: **ler** (CSV de uma pasta 
 |---|---|---|
 | `paragem` | (rede, id) | nome, `posicao` Point 4326 (stops.txt com location_type 0, 1 ou 2) |
 | `linha` | (rede, id) | nome curto, nome, cor (routes.txt) |
-| `forma` | (rede, id) | `tracado` LineString 4326 (shapes.txt, pontos por ordem) |
+| `forma` | (rede, id) | `tracado` LineString 4326 (shapes.txt, pontos por ordem); `aproximado` = TRUE quando o GTFS não traz o traçado e o importador o gera pela sequência das paragens (RF03, id `aprox-<linha>-<n>`) |
 | `viagem` | (rede, id) | linha, serviço, sentido, forma, destino (trips.txt) |
 | `passagem` | (rede, viagem, sequencia) | paragem, `chegada_s`, `partida_s` em segundos desde a meia-noite do dia de serviço (pode passar de 86 400) |
 | `importacao` | id | estado, fases, erros, avisos e contagens de cada importação |
