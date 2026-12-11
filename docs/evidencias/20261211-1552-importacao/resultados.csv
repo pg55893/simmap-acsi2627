@@ -1,0 +1,5 @@
+ensaio,rede,id,estado,total_s,cliente_s,ler_s,validar_s,transformar_s,carregar_s,paragens,linhas,tracados,viagens,horarios,erros,avisos,cumpre
+1,guimabus,1,concluida,1.029,1.483,0.3,0.103,0.144,0.437,1522,59,235,2213,81717,0,0,sim
+2,guimabus,2,concluida,1.116,1.279,0.251,0.082,0.136,0.604,1522,59,235,2213,81717,0,0,sim
+3,guimabus,3,concluida,1.082,1.293,0.253,0.084,0.141,0.561,1522,59,235,2213,81717,0,0,sim
+x10,guimabus-x10,4,concluida,10.894,11.204,3.022,1.288,1.744,4.792,15220,590,2350,22130,817170,0,0,sim
