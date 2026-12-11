@@ -1,0 +1,33 @@
+# Ponto de entrada único com TLS (issue #18, DC08, M06): https://localhost
+#   /api/*, /admin/*, /gtfs-rt/*, /health, /docs  -> API (FastAPI)
+#   tudo o resto                                   -> frontend (app de demonstração e consola)
+# O certificado é emitido por uma autoridade local do próprio Caddy (o browser avisa até se confiar nela:
+# ver README, "HTTPS"). Em produção seria um domínio real com certificado Let's Encrypt, sem mudar as rotas.
+{
+	local_certs
+}
+
+# HTTP só redireciona para HTTPS. 308 (e não 301) mantém o método: um PUT da consola continua PUT.
+http://localhost {
+	redir https://{host}{uri} 308
+}
+
+localhost {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+		# Sem HSTS de propósito: em localhost obrigaria o browser a usar HTTPS também nas portas
+		# de desenvolvimento (8080, 8000). Em produção, com domínio próprio, ativar HSTS.
+	}
+
+	@api path /api/* /admin/* /gtfs-rt/* /health /docs /docs/* /openapi.json
+	handle @api {
+		reverse_proxy api:8000
+	}
+	handle {
+		reverse_proxy frontend:80
+	}
+}
