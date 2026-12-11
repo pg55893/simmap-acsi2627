@@ -22,7 +22,8 @@ import java.util.function.Consumer;
 
 /**
  * Dados de base da rede lidos dos ficheiros GTFS (data/gtfs/&lt;rede&gt;).
- * Protótipo: lê os ficheiros diretamente. A issue "Importador GTFS → PostGIS" (DC10)
+ * Protótipo: lê os ficheiros diretamente. A issue "Importador GTFS → PostGIS"
+ * (DC10)
  * passa estes dados para a base de dados.
  */
 @Component
@@ -30,12 +31,15 @@ public class GtfsRepositorio {
 
     private static final Logger LOG = LoggerFactory.getLogger(GtfsRepositorio.class);
 
-    public record Viagem(String id, String linha, String forma) { }
+    public record Viagem(String id, String linha, String forma) {
+    }
 
-    public record PassagemParagem(String paragem, int sequencia, int chegadaSegundos) { }
+    public record PassagemParagem(String paragem, int sequencia, int chegadaSegundos) {
+    }
 
     /** Linha (routes.txt): nome curto (ex.: "003") e cor em hexadecimal sem '#'. */
-    public record Linha(String id, String nomeCurto, String nome, String cor) { }
+    public record Linha(String id, String nomeCurto, String nome, String cor) {
+    }
 
     private final Map<String, Viagem> viagens = new LinkedHashMap<>();
     private final Map<String, List<double[]>> formas = new HashMap<>();
@@ -43,9 +47,17 @@ public class GtfsRepositorio {
     private final Map<String, double[]> paragens = new HashMap<>();
     private final Map<String, Linha> linhas = new HashMap<>();
 
+    private double latitudeMin = Double.POSITIVE_INFINITY;
+
+    private double latitudeMax = Double.NEGATIVE_INFINITY;
+
+    private double longitudeMin = Double.POSITIVE_INFINITY;
+
+    private double longitudeMax = Double.NEGATIVE_INFINITY;
+
     @Autowired
     public GtfsRepositorio(@Value("${simmap.gtfs-dir}") String gtfsDir,
-                           @Value("${simmap.rede}") String rede) throws IOException {
+            @Value("${simmap.rede}") String rede) throws IOException {
         this(Path.of(gtfsDir, rede));
     }
 
@@ -61,7 +73,7 @@ public class GtfsRepositorio {
             pontos.computeIfAbsent(id, k -> new ArrayList<>()).add(new double[] {
                     Double.parseDouble(c.get("shape_pt_lat")),
                     Double.parseDouble(c.get("shape_pt_lon")),
-                    Double.parseDouble(c.get("shape_pt_sequence"))});
+                    Double.parseDouble(c.get("shape_pt_sequence")) });
         });
         pontos.forEach((id, lista) -> {
             lista.sort(Comparator.comparingDouble(p -> p[2]));
@@ -72,7 +84,7 @@ public class GtfsRepositorio {
                 c.get("route_id"), c.get("route_short_name"), c.get("route_long_name"), c.get("route_color"))));
 
         ler(pasta.resolve("stops.txt"), c -> paragens.put(c.get("stop_id"), new double[] {
-                Double.parseDouble(c.get("stop_lat")), Double.parseDouble(c.get("stop_lon"))}));
+                Double.parseDouble(c.get("stop_lat")), Double.parseDouble(c.get("stop_lon")) }));
 
         ler(pasta.resolve("stop_times.txt"), c -> horarios
                 .computeIfAbsent(c.get("trip_id"), k -> new ArrayList<>())
@@ -88,12 +100,57 @@ public class GtfsRepositorio {
                 viagens.put(id, new Viagem(id, c.get("route_id"), forma));
             }
         });
+        calcularLimitesRede();
         LOG.info("GTFS carregado de {}: {} viagens, {} formas, {} paragens",
                 pasta, viagens.size(), formas.size(), paragens.size());
     }
 
     public List<Viagem> viagens() {
         return List.copyOf(viagens.values());
+    }
+
+    private void calcularLimitesRede() {
+
+        for (List<double[]> pontos : formas.values()) {
+
+            for (double[] ponto : pontos) {
+
+                atualizarLimites(ponto[0], ponto[1]);
+
+            }
+
+        }
+
+        for (double[] ponto : paragens.values()) {
+
+            atualizarLimites(ponto[0], ponto[1]);
+
+        }
+
+    }
+
+    private void atualizarLimites(double latitude, double longitude) {
+
+        latitudeMin = Math.min(latitudeMin, latitude);
+
+        latitudeMax = Math.max(latitudeMax, latitude);
+
+        longitudeMin = Math.min(longitudeMin, longitude);
+
+        longitudeMax = Math.max(longitudeMax, longitude);
+
+    }
+
+    public boolean dentroDaRede(double latitude, double longitude) {
+
+        return latitude >= latitudeMin
+
+                && latitude <= latitudeMax
+
+                && longitude >= longitudeMin
+
+                && longitude <= longitudeMax;
+
     }
 
     public Viagem viagem(String id) {
@@ -108,7 +165,9 @@ public class GtfsRepositorio {
         return horarios.getOrDefault(viagem, Collections.emptyList());
     }
 
-    /** Linha pelo route_id; se não existir no GTFS devolve uma linha só com o id. */
+    /**
+     * Linha pelo route_id; se não existir no GTFS devolve uma linha só com o id.
+     */
     public Linha linha(String id) {
         return linhas.getOrDefault(id, new Linha(id, id, id, null));
     }

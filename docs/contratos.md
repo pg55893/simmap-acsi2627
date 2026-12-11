@@ -103,3 +103,58 @@ Histórico: a cada 5 min é gravada uma linha por linha de autocarro (e `*` para
 ## Progresso da forma (issue #5)
 
 `progressoForma` é um campo JSON opcional: índice fracionário, começando em zero, na lista ordenada de pontos da forma da viagem. Ex.: `3.5` é o meio do segmento entre os índices 3 e 4. O motor fornece-o; mensagens anteriores e fontes reais sem este campo continuam compatíveis. O calculador usa a projeção da posição na forma quando o progresso não existe; se houver projeções praticamente indistinguíveis em partes afastadas do percurso, não inventa previsões. O ETA é o instante atual + tempo de horário restante interpolado entre paragens + atraso atual, limitado ao futuro e à ordem das paragens. Esta é uma heurística do protótipo, não uma previsão calibrada.
+
+## Validação e normalização das posições (issue #4, P6, M12)
+
+O gestor de fontes recebe mensagens do tópico posicoes.brutas,
+independentemente de terem origem simulada ou real.
+
+### Regras de validação
+
+- A mensagem não pode ser nula.
+- A rede é obrigatória e deve corresponder à rede configurada.
+- O identificador do veículo é obrigatório.
+- A viagem é obrigatória e deve existir no repositório GTFS.
+- A latitude e a longitude são obrigatórias e devem ser valores finitos.
+- A latitude deve estar entre -90 e 90 graus.
+- A longitude deve estar entre -180 e 180 graus.
+- A posição deve pertencer à área geográfica da rede.
+- A área da rede corresponde ao retângulo delimitado pelas coordenadas
+  mínimas e máximas das formas e paragens do GTFS.
+- O instante não pode estar mais de 600 segundos no futuro.
+- O instante não pode estar mais de 3600 segundos no passado.
+- A origem deve ser simulado ou real.
+
+### Regras de normalização
+
+- As coordenadas são arredondadas a seis casas decimais.
+- Quando a linha está em falta, é preenchida a partir da viagem GTFS.
+- Os restantes campos são preservados.
+
+### Encaminhamento
+
+- Mensagens válidas: posicoes.normalizadas.
+- Mensagens inválidas: posicoes.rejeitadas.
+- As mensagens rejeitadas preservam o conteúdo original e incluem
+  o cabeçalho motivo com a causa da rejeição.
+- Uma mensagem inválida não impede o processamento das seguintes.
+
+### Testes automatizados
+
+A implementação é verificada através de testes unitários,
+testes com dados GTFS reais e testes da rota Apache Camel.
+
+Os testes Camel utilizam AdviceWith e MockEndpoint para substituir
+os endpoints Kafka, permitindo verificar o encaminhamento sem
+depender da infraestrutura externa.
+
+### Identificação dos veículos
+
+Os identificadores dos veículos simulados são gerados dinamicamente
+pelo motor de simulação. Os identificadores dos veículos reais são
+fornecidos pelo feed GTFS-Realtime.
+
+Como o GTFS estático não disponibiliza um catálogo individual de
+veículos, o gestor valida a presença do identificador, a rede e a
+existência da viagem associada, mas não confirma a existência
+individual do veículo num registo de frota.
