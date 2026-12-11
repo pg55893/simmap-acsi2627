@@ -82,6 +82,7 @@ docker compose down -v     # remove também a base de dados (recomeçar do zero)
 | O pipeline reinicia em ciclo | Falta memória ao Docker: subir para 6 GB e `docker compose up -d` |
 | Mac com Apple Silicon | A imagem `postgis/postgis` corre em emulação: o primeiro arranque é mais lento, mas funciona |
 | Erros na base de dados depois de atualizar o código | O volume é de uma versão anterior: `docker compose down -v && docker compose up -d --build` |
+| `failed to fetch oauth token ... auth.docker.io ... 504` no `--build` | Falha temporária do Docker Hub. Se o código do pipeline e da API não mudou, arrancar sem compilar (`docker compose up -d`); senão, esperar uns minutos (https://www.dockerstatus.com) ou `docker pull maven:3.9-eclipse-temurin-21` e repetir |
 | `git pull` recusa por ficheiros em `docs/evidencias` | São resultados de testes locais que já estão no repositório: movê-los para fora da pasta e repetir |
 
 ## Gestão e chaves
