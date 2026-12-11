@@ -119,6 +119,18 @@ CREATE TABLE IF NOT EXISTS chave_api (
     admin       BOOLEAN NOT NULL DEFAULT FALSE
 );
 
+-- Registo de cada simulação (RNF18, M13): início e fim de cada cenário, trocas de fonte, erros e recuperações.
+-- A API cria a tabela no arranque se a base de dados for anterior (app/gestao.py, ESQUEMA_REGISTO).
+CREATE TABLE IF NOT EXISTS registo_simulacao (
+    id        BIGSERIAL PRIMARY KEY,
+    rede      TEXT NOT NULL,
+    instante  TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
+    tipo      TEXT NOT NULL,
+    cenario   TEXT,
+    detalhe   TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS registo_simulacao_rede ON registo_simulacao (rede, id DESC);
+
 INSERT INTO rede (id, nome) VALUES ('guimabus', 'Guimabus (Guimarães)') ON CONFLICT DO NOTHING;
 
 -- Cenários de exemplo da Guimabus (linhas pelo route_id: GUI1 = linha 003, GUI2 = linha 004)

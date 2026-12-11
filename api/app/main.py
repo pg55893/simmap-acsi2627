@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from google.protobuf import text_format
 from redis import Redis
 
-from . import chaves, config, estado, gestao, gtfs_estatico, gtfs_rt, importador
+from . import chaves, config, estado, gestao, gtfs_estatico, gtfs_rt, importador, registador
 from .dependencias import exigir_admin, exigir_chave, get_redis, get_validador  # noqa: F401 (usados nos testes)
 
 log = logging.getLogger(__name__)
@@ -30,14 +30,27 @@ async def arranque(_app: FastAPI):
             log.info("%d chave(s) inicial(is) inserida(s) em chave_api", novas)
     except chaves.ChavesIndisponiveis as e:
         log.warning("Não foi possível semear as chaves iniciais: %s", e)
+    # RNF18: registo de cada simulação (tabela registo_simulacao) e observação de erros em segundo plano
+    parar = None
+    if config.REGISTO_INTERVALO_S > 0:
+        repo = gestao._repositorio_cenarios()
+        try:
+            repo.garantir_esquema()
+        except Exception as e:  # noqa: BLE001
+            log.warning("Sem tabela registo_simulacao por agora: %s", e)
+        parar = registador.iniciar(registador.Registador(
+            get_redis(), lambda rede, tipo, detalhe: repo.registar(rede, tipo, None, detalhe), repo.tem_inicio),
+            config.REGISTO_INTERVALO_S)
     yield
+    if parar:
+        parar.set()
 
 
 app = FastAPI(title="SimMAP API", version="0.1.0", lifespan=arranque)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=config.CORS_ORIGINS,
-    allow_methods=["GET", "PUT", "POST"],
+    allow_methods=["GET", "PUT", "POST", "DELETE"],
     allow_headers=["X-API-Key", "Content-Type"],
 )
 app.include_router(gestao.router)
