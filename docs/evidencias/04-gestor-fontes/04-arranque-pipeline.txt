@@ -1,0 +1,4 @@
+NAME                IMAGE             COMMAND                  SERVICE    CREATED         STATUS         PORTS
+simmap-pipeline-1   simmap-pipeline   "java -jar /app/app.…"   pipeline   5 minutes ago   Up 5 minutes   0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
+{"status":"UP"}
+Reinicios: 0

@@ -1,0 +1,498 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< pt.uminho.simmap:simmap-pipeline >------------------
+[INFO] Building SimMAP pipeline (Apache Camel + Kafka) 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ simmap-pipeline ---
+[INFO] Deleting /app/pipeline/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ simmap-pipeline ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ simmap-pipeline ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 27 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ simmap-pipeline ---
+[INFO] skip non existing resourceDirectory /app/pipeline/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ simmap-pipeline ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ simmap-pipeline ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pt.uminho.simmap.pipeline.simulacao.MotorCenariosTest
+23:30:19.805 [main] INFO pt.uminho.simmap.pipeline.simulacao.GtfsRepositorio -- GTFS carregado de ../data/gtfs/guimabus: 2213 viagens, 235 formas, 1522 paragens
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.505 s -- in pt.uminho.simmap.pipeline.simulacao.MotorCenariosTest
+[INFO] Running pt.uminho.simmap.pipeline.indicadores.CalculadorIndicadoresTest
+23:30:20.242 [main] INFO pt.uminho.simmap.pipeline.simulacao.GtfsRepositorio -- GTFS carregado de ../data/gtfs/guimabus: 2213 viagens, 235 formas, 1522 paragens
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.147 s -- in pt.uminho.simmap.pipeline.indicadores.CalculadorIndicadoresTest
+[INFO] Running pt.uminho.simmap.pipeline.ValidadorPosicaoTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.621 s -- in pt.uminho.simmap.pipeline.ValidadorPosicaoTest
+[INFO] Running pt.uminho.simmap.pipeline.CalculadorPrevisoesTest
+23:30:21.125 [main] INFO pt.uminho.simmap.pipeline.simulacao.GtfsRepositorio -- GTFS carregado de ../data/gtfs/guimabus: 2213 viagens, 235 formas, 1522 paragens
+23:30:21.138 [main] INFO pt.uminho.simmap.pipeline.simulacao.GtfsRepositorio -- GTFS carregado de /tmp/junit1466812759413652861: 1 viagens, 1 formas, 4 paragens
+23:30:21.141 [main] INFO pt.uminho.simmap.pipeline.simulacao.GtfsRepositorio -- GTFS carregado de /tmp/junit676567324684272953: 1 viagens, 1 formas, 4 paragens
+23:30:21.143 [main] INFO pt.uminho.simmap.pipeline.simulacao.GtfsRepositorio -- GTFS carregado de /tmp/junit12082011095807122999: 1 viagens, 1 formas, 4 paragens
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.260 s -- in pt.uminho.simmap.pipeline.CalculadorPrevisoesTest
+[INFO] Running pt.uminho.simmap.pipeline.GtfsRepositorioTest
+23:30:21.232 [main] INFO pt.uminho.simmap.pipeline.simulacao.GtfsRepositorio -- GTFS carregado de ../data/gtfs/guimabus: 2213 viagens, 235 formas, 1522 paragens
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.103 s -- in pt.uminho.simmap.pipeline.GtfsRepositorioTest
+[INFO] Running pt.uminho.simmap.pipeline.GestorFontesRouteTest
+23:30:21.334 [main] INFO pt.uminho.simmap.pipeline.simulacao.GtfsRepositorio -- GTFS carregado de ../data/gtfs/guimabus: 2213 viagens, 235 formas, 1522 paragens
+23:30:21.709 [main] INFO org.apache.camel.builder.AdviceWithTasks -- AdviceWith replace input from [kafka:posicoes.brutas?groupId=gestor-fontes] --> [direct:entrada]
+23:30:21.710 [main] INFO org.apache.camel.builder.AdviceWithTasks -- AdviceWith (kafka:posicoes.normalizadas) : [To[kafka:posicoes.normalizadas]] --> replace [To[mock:normalizadas]]
+23:30:21.710 [main] INFO org.apache.camel.builder.AdviceWithTasks -- AdviceWith (kafka:posicoes.rejeitadas) : [To[kafka:posicoes.rejeitadas]] --> replace [To[mock:rejeitadas]]
+23:30:21.710 [main] INFO org.apache.camel.builder.AdviceWith -- AdviceWith route after: Route(gestor-fontes)[From[direct:entrada] -> [ConvertBodyTo[java.lang.String], SetProperty[original, simple{${body}}], DoTry[[Unmarshal[org.apache.camel.model.dataformat.JsonDataFormat@483f286e], process[Processor@0x1e12a5a6], Marshal[org.apache.camel.model.dataformat.JsonDataFormat@68ef01a5], ConvertBodyTo[java.lang.String], To[mock:normalizadas], DoCatch[ [class java.lang.Exception] -> [SetBody[exchangeProperty{original}], process[Processor@0x4877919f], Log[mensagem rejeitada: ${header.motivo}], To[mock:rejeitadas]]]]]]]
+23:30:21.715 [main] INFO org.apache.camel.builder.AdviceWith -- Adviced route before/after as XML:
+<route xmlns="http://camel.apache.org/schema/spring" id="gestor-fontes">
+    <from uri="kafka:posicoes.brutas?groupId=gestor-fontes"/>
+    <convertBodyTo type="java.lang.String"/>
+    <setProperty name="original">
+        <simple>${body}</simple>
+    </setProperty>
+    <doTry>
+        <unmarshal>
+            <json library="Jackson"/>
+        </unmarshal>
+        <process/>
+        <marshal>
+            <json library="Jackson"/>
+        </marshal>
+        <convertBodyTo type="java.lang.String"/>
+        <to uri="kafka:posicoes.normalizadas"/>
+        <doCatch>
+            <exception>java.lang.Exception</exception>
+            <setBody>
+                <exchangeProperty>original</exchangeProperty>
+            </setBody>
+            <process/>
+            <log loggingLevel="WARN" message="mensagem rejeitada: ${header.motivo}"/>
+            <to uri="kafka:posicoes.rejeitadas"/>
+        </doCatch>
+    </doTry>
+</route>
+
+<route xmlns="http://camel.apache.org/schema/spring" id="gestor-fontes">
+    <from uri="direct:entrada"/>
+    <convertBodyTo type="java.lang.String"/>
+    <setProperty name="original">
+        <simple>${body}</simple>
+    </setProperty>
+    <doTry>
+        <unmarshal>
+            <json library="Jackson"/>
+        </unmarshal>
+        <process/>
+        <marshal>
+            <json library="Jackson"/>
+        </marshal>
+        <convertBodyTo type="java.lang.String"/>
+        <to uri="mock:normalizadas"/>
+        <doCatch>
+            <exception>java.lang.Exception</exception>
+            <setBody>
+                <exchangeProperty>original</exchangeProperty>
+            </setBody>
+            <process/>
+            <log loggingLevel="WARN" message="mensagem rejeitada: ${header.motivo}"/>
+            <to uri="mock:rejeitadas"/>
+        </doCatch>
+    </doTry>
+</route>
+23:30:21.786 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-1) is starting
+23:30:21.790 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Routes startup (total:1)
+23:30:21.790 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext --     Started gestor-fontes (direct://entrada)
+23:30:21.790 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-1) started in 4ms (build:0ms init:0ms start:4ms)
+23:30:21.819 [main] INFO org.apache.camel.component.mock.MockEndpoint -- Asserting: mock://normalizadas is satisfied
+23:30:21.819 [main] INFO org.apache.camel.component.mock.MockEndpoint -- Asserting: mock://rejeitadas is satisfied
+23:30:21.821 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-1) is shutting down (timeout:45s)
+23:30:21.824 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Routes stopped (total:1)
+23:30:21.824 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext --     Stopped gestor-fontes (direct://entrada)
+23:30:21.824 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-1) shutdown in 3ms (uptime:0s)
+23:30:21.927 [main] INFO pt.uminho.simmap.pipeline.simulacao.GtfsRepositorio -- GTFS carregado de ../data/gtfs/guimabus: 2213 viagens, 235 formas, 1522 paragens
+23:30:21.981 [main] INFO org.apache.camel.builder.AdviceWithTasks -- AdviceWith replace input from [kafka:posicoes.brutas?groupId=gestor-fontes] --> [direct:entrada]
+23:30:21.982 [main] INFO org.apache.camel.builder.AdviceWithTasks -- AdviceWith (kafka:posicoes.normalizadas) : [To[kafka:posicoes.normalizadas]] --> replace [To[mock:normalizadas]]
+23:30:21.982 [main] INFO org.apache.camel.builder.AdviceWithTasks -- AdviceWith (kafka:posicoes.rejeitadas) : [To[kafka:posicoes.rejeitadas]] --> replace [To[mock:rejeitadas]]
+23:30:21.982 [main] INFO org.apache.camel.builder.AdviceWith -- AdviceWith route after: Route(gestor-fontes)[From[direct:entrada] -> [ConvertBodyTo[java.lang.String], SetProperty[original, simple{${body}}], DoTry[[Unmarshal[org.apache.camel.model.dataformat.JsonDataFormat@79be91eb], process[Processor@0x6ddc67d0], Marshal[org.apache.camel.model.dataformat.JsonDataFormat@65593327], ConvertBodyTo[java.lang.String], To[mock:normalizadas], DoCatch[ [class java.lang.Exception] -> [SetBody[exchangeProperty{original}], process[Processor@0x4877919f], Log[mensagem rejeitada: ${header.motivo}], To[mock:rejeitadas]]]]]]]
+23:30:21.984 [main] INFO org.apache.camel.builder.AdviceWith -- Adviced route before/after as XML:
+<route xmlns="http://camel.apache.org/schema/spring" id="gestor-fontes">
+    <from uri="kafka:posicoes.brutas?groupId=gestor-fontes"/>
+    <convertBodyTo type="java.lang.String"/>
+    <setProperty name="original">
+        <simple>${body}</simple>
+    </setProperty>
+    <doTry>
+        <unmarshal>
+            <json library="Jackson"/>
+        </unmarshal>
+        <process/>
+        <marshal>
+            <json library="Jackson"/>
+        </marshal>
+        <convertBodyTo type="java.lang.String"/>
+        <to uri="kafka:posicoes.normalizadas"/>
+        <doCatch>
+            <exception>java.lang.Exception</exception>
+            <setBody>
+                <exchangeProperty>original</exchangeProperty>
+            </setBody>
+            <process/>
+            <log loggingLevel="WARN" message="mensagem rejeitada: ${header.motivo}"/>
+            <to uri="kafka:posicoes.rejeitadas"/>
+        </doCatch>
+    </doTry>
+</route>
+
+<route xmlns="http://camel.apache.org/schema/spring" id="gestor-fontes">
+    <from uri="direct:entrada"/>
+    <convertBodyTo type="java.lang.String"/>
+    <setProperty name="original">
+        <simple>${body}</simple>
+    </setProperty>
+    <doTry>
+        <unmarshal>
+            <json library="Jackson"/>
+        </unmarshal>
+        <process/>
+        <marshal>
+            <json library="Jackson"/>
+        </marshal>
+        <convertBodyTo type="java.lang.String"/>
+        <to uri="mock:normalizadas"/>
+        <doCatch>
+            <exception>java.lang.Exception</exception>
+            <setBody>
+                <exchangeProperty>original</exchangeProperty>
+            </setBody>
+            <process/>
+            <log loggingLevel="WARN" message="mensagem rejeitada: ${header.motivo}"/>
+            <to uri="mock:rejeitadas"/>
+        </doCatch>
+    </doTry>
+</route>
+23:30:21.994 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-2) is starting
+23:30:21.995 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Routes startup (total:1)
+23:30:21.995 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext --     Started gestor-fontes (direct://entrada)
+23:30:21.995 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-2) started in 1ms (build:0ms init:0ms start:1ms)
+23:30:21.999 [main] INFO org.apache.camel.component.mock.MockEndpoint -- Asserting: mock://normalizadas is satisfied
+23:30:21.999 [main] INFO org.apache.camel.component.mock.MockEndpoint -- Asserting: mock://rejeitadas is satisfied
+23:30:21.999 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-2) is shutting down (timeout:45s)
+23:30:22.000 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Routes stopped (total:1)
+23:30:22.000 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext --     Stopped gestor-fontes (direct://entrada)
+23:30:22.001 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-2) shutdown in 1ms (uptime:0s)
+23:30:22.087 [main] INFO pt.uminho.simmap.pipeline.simulacao.GtfsRepositorio -- GTFS carregado de ../data/gtfs/guimabus: 2213 viagens, 235 formas, 1522 paragens
+23:30:22.135 [main] INFO org.apache.camel.builder.AdviceWithTasks -- AdviceWith replace input from [kafka:posicoes.brutas?groupId=gestor-fontes] --> [direct:entrada]
+23:30:22.135 [main] INFO org.apache.camel.builder.AdviceWithTasks -- AdviceWith (kafka:posicoes.normalizadas) : [To[kafka:posicoes.normalizadas]] --> replace [To[mock:normalizadas]]
+23:30:22.136 [main] INFO org.apache.camel.builder.AdviceWithTasks -- AdviceWith (kafka:posicoes.rejeitadas) : [To[kafka:posicoes.rejeitadas]] --> replace [To[mock:rejeitadas]]
+23:30:22.136 [main] INFO org.apache.camel.builder.AdviceWith -- AdviceWith route after: Route(gestor-fontes)[From[direct:entrada] -> [ConvertBodyTo[java.lang.String], SetProperty[original, simple{${body}}], DoTry[[Unmarshal[org.apache.camel.model.dataformat.JsonDataFormat@7f51f588], process[Processor@0xedb83f8], Marshal[org.apache.camel.model.dataformat.JsonDataFormat@69a373fd], ConvertBodyTo[java.lang.String], To[mock:normalizadas], DoCatch[ [class java.lang.Exception] -> [SetBody[exchangeProperty{original}], process[Processor@0x4877919f], Log[mensagem rejeitada: ${header.motivo}], To[mock:rejeitadas]]]]]]]
+23:30:22.138 [main] INFO org.apache.camel.builder.AdviceWith -- Adviced route before/after as XML:
+<route xmlns="http://camel.apache.org/schema/spring" id="gestor-fontes">
+    <from uri="kafka:posicoes.brutas?groupId=gestor-fontes"/>
+    <convertBodyTo type="java.lang.String"/>
+    <setProperty name="original">
+        <simple>${body}</simple>
+    </setProperty>
+    <doTry>
+        <unmarshal>
+            <json library="Jackson"/>
+        </unmarshal>
+        <process/>
+        <marshal>
+            <json library="Jackson"/>
+        </marshal>
+        <convertBodyTo type="java.lang.String"/>
+        <to uri="kafka:posicoes.normalizadas"/>
+        <doCatch>
+            <exception>java.lang.Exception</exception>
+            <setBody>
+                <exchangeProperty>original</exchangeProperty>
+            </setBody>
+            <process/>
+            <log loggingLevel="WARN" message="mensagem rejeitada: ${header.motivo}"/>
+            <to uri="kafka:posicoes.rejeitadas"/>
+        </doCatch>
+    </doTry>
+</route>
+
+<route xmlns="http://camel.apache.org/schema/spring" id="gestor-fontes">
+    <from uri="direct:entrada"/>
+    <convertBodyTo type="java.lang.String"/>
+    <setProperty name="original">
+        <simple>${body}</simple>
+    </setProperty>
+    <doTry>
+        <unmarshal>
+            <json library="Jackson"/>
+        </unmarshal>
+        <process/>
+        <marshal>
+            <json library="Jackson"/>
+        </marshal>
+        <convertBodyTo type="java.lang.String"/>
+        <to uri="mock:normalizadas"/>
+        <doCatch>
+            <exception>java.lang.Exception</exception>
+            <setBody>
+                <exchangeProperty>original</exchangeProperty>
+            </setBody>
+            <process/>
+            <log loggingLevel="WARN" message="mensagem rejeitada: ${header.motivo}"/>
+            <to uri="mock:rejeitadas"/>
+        </doCatch>
+    </doTry>
+</route>
+23:30:22.149 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-3) is starting
+23:30:22.150 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Routes startup (total:1)
+23:30:22.150 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext --     Started gestor-fontes (direct://entrada)
+23:30:22.150 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-3) started in 0ms (build:0ms init:0ms start:0ms)
+23:30:22.153 [main] WARN gestor-fontes -- mensagem rejeitada: instante fora da janela aceite
+23:30:22.153 [main] INFO org.apache.camel.component.mock.MockEndpoint -- Asserting: mock://normalizadas is satisfied
+23:30:22.153 [main] INFO org.apache.camel.component.mock.MockEndpoint -- Asserting: mock://rejeitadas is satisfied
+23:30:22.154 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-3) is shutting down (timeout:45s)
+23:30:22.154 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Routes stopped (total:1)
+23:30:22.154 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext --     Stopped gestor-fontes (direct://entrada)
+23:30:22.154 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-3) shutdown in 0ms (uptime:0s)
+23:30:22.235 [main] INFO pt.uminho.simmap.pipeline.simulacao.GtfsRepositorio -- GTFS carregado de ../data/gtfs/guimabus: 2213 viagens, 235 formas, 1522 paragens
+23:30:22.279 [main] INFO org.apache.camel.builder.AdviceWithTasks -- AdviceWith replace input from [kafka:posicoes.brutas?groupId=gestor-fontes] --> [direct:entrada]
+23:30:22.279 [main] INFO org.apache.camel.builder.AdviceWithTasks -- AdviceWith (kafka:posicoes.normalizadas) : [To[kafka:posicoes.normalizadas]] --> replace [To[mock:normalizadas]]
+23:30:22.279 [main] INFO org.apache.camel.builder.AdviceWithTasks -- AdviceWith (kafka:posicoes.rejeitadas) : [To[kafka:posicoes.rejeitadas]] --> replace [To[mock:rejeitadas]]
+23:30:22.279 [main] INFO org.apache.camel.builder.AdviceWith -- AdviceWith route after: Route(gestor-fontes)[From[direct:entrada] -> [ConvertBodyTo[java.lang.String], SetProperty[original, simple{${body}}], DoTry[[Unmarshal[org.apache.camel.model.dataformat.JsonDataFormat@5d7f1e59], process[Processor@0x656ec00d], Marshal[org.apache.camel.model.dataformat.JsonDataFormat@2326180c], ConvertBodyTo[java.lang.String], To[mock:normalizadas], DoCatch[ [class java.lang.Exception] -> [SetBody[exchangeProperty{original}], process[Processor@0x4877919f], Log[mensagem rejeitada: ${header.motivo}], To[mock:rejeitadas]]]]]]]
+23:30:22.282 [main] INFO org.apache.camel.builder.AdviceWith -- Adviced route before/after as XML:
+<route xmlns="http://camel.apache.org/schema/spring" id="gestor-fontes">
+    <from uri="kafka:posicoes.brutas?groupId=gestor-fontes"/>
+    <convertBodyTo type="java.lang.String"/>
+    <setProperty name="original">
+        <simple>${body}</simple>
+    </setProperty>
+    <doTry>
+        <unmarshal>
+            <json library="Jackson"/>
+        </unmarshal>
+        <process/>
+        <marshal>
+            <json library="Jackson"/>
+        </marshal>
+        <convertBodyTo type="java.lang.String"/>
+        <to uri="kafka:posicoes.normalizadas"/>
+        <doCatch>
+            <exception>java.lang.Exception</exception>
+            <setBody>
+                <exchangeProperty>original</exchangeProperty>
+            </setBody>
+            <process/>
+            <log loggingLevel="WARN" message="mensagem rejeitada: ${header.motivo}"/>
+            <to uri="kafka:posicoes.rejeitadas"/>
+        </doCatch>
+    </doTry>
+</route>
+
+<route xmlns="http://camel.apache.org/schema/spring" id="gestor-fontes">
+    <from uri="direct:entrada"/>
+    <convertBodyTo type="java.lang.String"/>
+    <setProperty name="original">
+        <simple>${body}</simple>
+    </setProperty>
+    <doTry>
+        <unmarshal>
+            <json library="Jackson"/>
+        </unmarshal>
+        <process/>
+        <marshal>
+            <json library="Jackson"/>
+        </marshal>
+        <convertBodyTo type="java.lang.String"/>
+        <to uri="mock:normalizadas"/>
+        <doCatch>
+            <exception>java.lang.Exception</exception>
+            <setBody>
+                <exchangeProperty>original</exchangeProperty>
+            </setBody>
+            <process/>
+            <log loggingLevel="WARN" message="mensagem rejeitada: ${header.motivo}"/>
+            <to uri="mock:rejeitadas"/>
+        </doCatch>
+    </doTry>
+</route>
+23:30:22.292 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-4) is starting
+23:30:22.293 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Routes startup (total:1)
+23:30:22.293 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext --     Started gestor-fontes (direct://entrada)
+23:30:22.293 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-4) started in 0ms (build:0ms init:0ms start:0ms)
+23:30:22.296 [main] WARN gestor-fontes -- mensagem rejeitada: Unexpected character ('j' (code 106)): was expecting double-quote to start field name
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 2]
+23:30:22.298 [main] INFO org.apache.camel.component.mock.MockEndpoint -- Asserting: mock://normalizadas is satisfied
+23:30:22.298 [main] INFO org.apache.camel.component.mock.MockEndpoint -- Asserting: mock://rejeitadas is satisfied
+23:30:22.298 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-4) is shutting down (timeout:45s)
+23:30:22.299 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Routes stopped (total:1)
+23:30:22.299 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext --     Stopped gestor-fontes (direct://entrada)
+23:30:22.299 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-4) shutdown in 0ms (uptime:0s)
+23:30:22.405 [main] INFO pt.uminho.simmap.pipeline.simulacao.GtfsRepositorio -- GTFS carregado de ../data/gtfs/guimabus: 2213 viagens, 235 formas, 1522 paragens
+23:30:22.473 [main] INFO org.apache.camel.builder.AdviceWithTasks -- AdviceWith replace input from [kafka:posicoes.brutas?groupId=gestor-fontes] --> [direct:entrada]
+23:30:22.473 [main] INFO org.apache.camel.builder.AdviceWithTasks -- AdviceWith (kafka:posicoes.normalizadas) : [To[kafka:posicoes.normalizadas]] --> replace [To[mock:normalizadas]]
+23:30:22.473 [main] INFO org.apache.camel.builder.AdviceWithTasks -- AdviceWith (kafka:posicoes.rejeitadas) : [To[kafka:posicoes.rejeitadas]] --> replace [To[mock:rejeitadas]]
+23:30:22.473 [main] INFO org.apache.camel.builder.AdviceWith -- AdviceWith route after: Route(gestor-fontes)[From[direct:entrada] -> [ConvertBodyTo[java.lang.String], SetProperty[original, simple{${body}}], DoTry[[Unmarshal[org.apache.camel.model.dataformat.JsonDataFormat@542c65d9], process[Processor@0xec5f944], Marshal[org.apache.camel.model.dataformat.JsonDataFormat@cd5ff55], ConvertBodyTo[java.lang.String], To[mock:normalizadas], DoCatch[ [class java.lang.Exception] -> [SetBody[exchangeProperty{original}], process[Processor@0x4877919f], Log[mensagem rejeitada: ${header.motivo}], To[mock:rejeitadas]]]]]]]
+23:30:22.479 [main] INFO org.apache.camel.builder.AdviceWith -- Adviced route before/after as XML:
+<route xmlns="http://camel.apache.org/schema/spring" id="gestor-fontes">
+    <from uri="kafka:posicoes.brutas?groupId=gestor-fontes"/>
+    <convertBodyTo type="java.lang.String"/>
+    <setProperty name="original">
+        <simple>${body}</simple>
+    </setProperty>
+    <doTry>
+        <unmarshal>
+            <json library="Jackson"/>
+        </unmarshal>
+        <process/>
+        <marshal>
+            <json library="Jackson"/>
+        </marshal>
+        <convertBodyTo type="java.lang.String"/>
+        <to uri="kafka:posicoes.normalizadas"/>
+        <doCatch>
+            <exception>java.lang.Exception</exception>
+            <setBody>
+                <exchangeProperty>original</exchangeProperty>
+            </setBody>
+            <process/>
+            <log loggingLevel="WARN" message="mensagem rejeitada: ${header.motivo}"/>
+            <to uri="kafka:posicoes.rejeitadas"/>
+        </doCatch>
+    </doTry>
+</route>
+
+<route xmlns="http://camel.apache.org/schema/spring" id="gestor-fontes">
+    <from uri="direct:entrada"/>
+    <convertBodyTo type="java.lang.String"/>
+    <setProperty name="original">
+        <simple>${body}</simple>
+    </setProperty>
+    <doTry>
+        <unmarshal>
+            <json library="Jackson"/>
+        </unmarshal>
+        <process/>
+        <marshal>
+            <json library="Jackson"/>
+        </marshal>
+        <convertBodyTo type="java.lang.String"/>
+        <to uri="mock:normalizadas"/>
+        <doCatch>
+            <exception>java.lang.Exception</exception>
+            <setBody>
+                <exchangeProperty>original</exchangeProperty>
+            </setBody>
+            <process/>
+            <log loggingLevel="WARN" message="mensagem rejeitada: ${header.motivo}"/>
+            <to uri="mock:rejeitadas"/>
+        </doCatch>
+    </doTry>
+</route>
+23:30:22.508 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-5) is starting
+23:30:22.509 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Routes startup (total:1)
+23:30:22.509 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext --     Started gestor-fontes (direct://entrada)
+23:30:22.509 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-5) started in 0ms (build:0ms init:0ms start:0ms)
+23:30:22.511 [main] WARN gestor-fontes -- mensagem rejeitada: Unexpected character ('j' (code 106)): was expecting double-quote to start field name
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 2]
+23:30:22.512 [main] INFO org.apache.camel.component.mock.MockEndpoint -- Asserting: mock://normalizadas is satisfied
+23:30:22.512 [main] INFO org.apache.camel.component.mock.MockEndpoint -- Asserting: mock://rejeitadas is satisfied
+23:30:22.512 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-5) is shutting down (timeout:45s)
+23:30:22.513 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Routes stopped (total:1)
+23:30:22.513 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext --     Stopped gestor-fontes (direct://entrada)
+23:30:22.513 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-5) shutdown in 1ms (uptime:0s)
+23:30:22.599 [main] INFO pt.uminho.simmap.pipeline.simulacao.GtfsRepositorio -- GTFS carregado de ../data/gtfs/guimabus: 2213 viagens, 235 formas, 1522 paragens
+23:30:22.641 [main] INFO org.apache.camel.builder.AdviceWithTasks -- AdviceWith replace input from [kafka:posicoes.brutas?groupId=gestor-fontes] --> [direct:entrada]
+23:30:22.641 [main] INFO org.apache.camel.builder.AdviceWithTasks -- AdviceWith (kafka:posicoes.normalizadas) : [To[kafka:posicoes.normalizadas]] --> replace [To[mock:normalizadas]]
+23:30:22.641 [main] INFO org.apache.camel.builder.AdviceWithTasks -- AdviceWith (kafka:posicoes.rejeitadas) : [To[kafka:posicoes.rejeitadas]] --> replace [To[mock:rejeitadas]]
+23:30:22.641 [main] INFO org.apache.camel.builder.AdviceWith -- AdviceWith route after: Route(gestor-fontes)[From[direct:entrada] -> [ConvertBodyTo[java.lang.String], SetProperty[original, simple{${body}}], DoTry[[Unmarshal[org.apache.camel.model.dataformat.JsonDataFormat@55e91e61], process[Processor@0x3348c987], Marshal[org.apache.camel.model.dataformat.JsonDataFormat@7d6c4079], ConvertBodyTo[java.lang.String], To[mock:normalizadas], DoCatch[ [class java.lang.Exception] -> [SetBody[exchangeProperty{original}], process[Processor@0x4877919f], Log[mensagem rejeitada: ${header.motivo}], To[mock:rejeitadas]]]]]]]
+23:30:22.643 [main] INFO org.apache.camel.builder.AdviceWith -- Adviced route before/after as XML:
+<route xmlns="http://camel.apache.org/schema/spring" id="gestor-fontes">
+    <from uri="kafka:posicoes.brutas?groupId=gestor-fontes"/>
+    <convertBodyTo type="java.lang.String"/>
+    <setProperty name="original">
+        <simple>${body}</simple>
+    </setProperty>
+    <doTry>
+        <unmarshal>
+            <json library="Jackson"/>
+        </unmarshal>
+        <process/>
+        <marshal>
+            <json library="Jackson"/>
+        </marshal>
+        <convertBodyTo type="java.lang.String"/>
+        <to uri="kafka:posicoes.normalizadas"/>
+        <doCatch>
+            <exception>java.lang.Exception</exception>
+            <setBody>
+                <exchangeProperty>original</exchangeProperty>
+            </setBody>
+            <process/>
+            <log loggingLevel="WARN" message="mensagem rejeitada: ${header.motivo}"/>
+            <to uri="kafka:posicoes.rejeitadas"/>
+        </doCatch>
+    </doTry>
+</route>
+
+<route xmlns="http://camel.apache.org/schema/spring" id="gestor-fontes">
+    <from uri="direct:entrada"/>
+    <convertBodyTo type="java.lang.String"/>
+    <setProperty name="original">
+        <simple>${body}</simple>
+    </setProperty>
+    <doTry>
+        <unmarshal>
+            <json library="Jackson"/>
+        </unmarshal>
+        <process/>
+        <marshal>
+            <json library="Jackson"/>
+        </marshal>
+        <convertBodyTo type="java.lang.String"/>
+        <to uri="mock:normalizadas"/>
+        <doCatch>
+            <exception>java.lang.Exception</exception>
+            <setBody>
+                <exchangeProperty>original</exchangeProperty>
+            </setBody>
+            <process/>
+            <log loggingLevel="WARN" message="mensagem rejeitada: ${header.motivo}"/>
+            <to uri="mock:rejeitadas"/>
+        </doCatch>
+    </doTry>
+</route>
+23:30:22.652 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-6) is starting
+23:30:22.653 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Routes startup (total:1)
+23:30:22.653 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext --     Started gestor-fontes (direct://entrada)
+23:30:22.653 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-6) started in 0ms (build:0ms init:0ms start:0ms)
+23:30:22.655 [main] WARN gestor-fontes -- mensagem rejeitada: posição fora da área da rede
+23:30:22.656 [main] INFO org.apache.camel.component.mock.MockEndpoint -- Asserting: mock://normalizadas is satisfied
+23:30:22.656 [main] INFO org.apache.camel.component.mock.MockEndpoint -- Asserting: mock://rejeitadas is satisfied
+23:30:22.656 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-6) is shutting down (timeout:45s)
+23:30:22.657 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Routes stopped (total:1)
+23:30:22.657 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext --     Stopped gestor-fontes (direct://entrada)
+23:30:22.657 [main] INFO org.apache.camel.impl.engine.AbstractCamelContext -- Apache Camel 4.8.1 (camel-6) shutdown in 0ms (uptime:0s)
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.405 s -- in pt.uminho.simmap.pipeline.GestorFontesRouteTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.577 s
+[INFO] Finished at: 2026-12-10T23:30:22Z
+[INFO] ------------------------------------------------------------------------

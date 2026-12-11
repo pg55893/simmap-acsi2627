@@ -2,6 +2,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
@@ -35,65 +36,97 @@
   </dependencyManagement>
 
   <dependencies>
+
     <!-- Camel: filtros -->
     <dependency>
       <groupId>org.apache.camel.springboot</groupId>
       <artifactId>camel-spring-boot-starter</artifactId>
     </dependency>
+
     <dependency>
       <groupId>org.apache.camel.springboot</groupId>
       <artifactId>camel-kafka-starter</artifactId>
     </dependency>
+
     <dependency>
       <groupId>org.apache.camel.springboot</groupId>
       <artifactId>camel-jackson-starter</artifactId>
     </dependency>
+
     <dependency>
       <groupId>org.apache.camel.springboot</groupId>
       <artifactId>camel-timer-starter</artifactId>
     </dependency>
-    <!-- M10 circuit breaker (conector do feed externo, issue própria) -->
+
+    <!-- M10 circuit breaker -->
     <dependency>
       <groupId>org.apache.camel.springboot</groupId>
       <artifactId>camel-resilience4j-starter</artifactId>
     </dependency>
-      <!-- GTFS-Realtime: leitura do feed VehiclePositions -->
+
+    <!-- GTFS-Realtime -->
     <dependency>
       <groupId>org.mobilitydata</groupId>
       <artifactId>gtfs-realtime-bindings</artifactId>
       <version>0.0.8</version>
     </dependency>
 
-    <!-- Destinos: Redis (último estado, DC03) e PostgreSQL/PostGIS (histórico) -->
+    <!-- Redis: último estado (DC03) -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-data-redis</artifactId>
     </dependency>
+
+    <!-- PostgreSQL/PostGIS: histórico -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-jdbc</artifactId>
     </dependency>
+
     <dependency>
       <groupId>org.postgresql</groupId>
       <artifactId>postgresql</artifactId>
       <scope>runtime</scope>
     </dependency>
 
-    <!-- Saúde e métricas (/actuator/health) -->
+    <!-- Saúde e métricas -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-web</artifactId>
     </dependency>
+
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-actuator</artifactId>
     </dependency>
 
+    <!-- Testes Spring Boot e JUnit -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>
       <scope>test</scope>
     </dependency>
+
+    <!-- Testes das rotas Apache Camel -->
+    <dependency>
+      <groupId>org.apache.camel</groupId>
+      <artifactId>camel-test-spring-junit5</artifactId>
+      <version>${camel.version}</version>
+      <scope>test</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.apache.camel</groupId>
+      <artifactId>camel-mock</artifactId>
+      <version>${camel.version}</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.apache.camel</groupId>
+      <artifactId>camel-direct</artifactId>
+      <version>${camel.version}</version>
+    </dependency>
+
   </dependencies>
 
   <build>
@@ -105,4 +138,5 @@
       </plugin>
     </plugins>
   </build>
+
 </project>
