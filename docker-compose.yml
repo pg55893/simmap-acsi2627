@@ -114,7 +114,7 @@ services:
       API_KEYS_INICIAIS: ${API_KEYS_INICIAIS-dev-key-simmap}
       # Chave de administrador para os endpoints de gestão /admin (#17)
       ADMIN_KEYS_INICIAIS: ${ADMIN_KEYS_INICIAIS-dev-admin-simmap}
-      # Paragens e linhas para a app de demonstração (até haver o importador GTFS → PostGIS, issue #7)
+      # Redes GTFS: paragens e linhas para a app e origem do importador GTFS → PostGIS (issue #7)
       GTFS_DIR: /data/gtfs
     volumes:
       - ./data/gtfs:/data/gtfs:ro

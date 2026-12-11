@@ -25,6 +25,46 @@ CREATE TABLE IF NOT EXISTS linha (
     PRIMARY KEY (rede, id)
 );
 
+-- Traçados, viagens, horários e registo das importações (importador, issue #7). A API cria estas tabelas no
+-- arranque do importador se a base de dados for anterior (app/importador.py, ESQUEMA).
+CREATE TABLE IF NOT EXISTS forma (
+    rede     TEXT NOT NULL REFERENCES rede(id),
+    id       TEXT NOT NULL,
+    tracado  GEOMETRY(LineString, 4326) NOT NULL,
+    PRIMARY KEY (rede, id)
+);
+CREATE TABLE IF NOT EXISTS viagem (
+    rede     TEXT NOT NULL REFERENCES rede(id),
+    id       TEXT NOT NULL,
+    linha    TEXT NOT NULL,
+    servico  TEXT NOT NULL,
+    sentido  SMALLINT,
+    forma    TEXT,
+    destino  TEXT,
+    PRIMARY KEY (rede, id)
+);
+CREATE TABLE IF NOT EXISTS passagem (
+    rede       TEXT NOT NULL,
+    viagem     TEXT NOT NULL,
+    sequencia  INTEGER NOT NULL,
+    paragem    TEXT NOT NULL,
+    chegada_s  INTEGER,
+    partida_s  INTEGER,
+    PRIMARY KEY (rede, viagem, sequencia)
+);
+CREATE TABLE IF NOT EXISTS importacao (
+    id            BIGSERIAL PRIMARY KEY,
+    rede          TEXT NOT NULL,
+    origem        TEXT NOT NULL,
+    estado        TEXT NOT NULL,
+    criada_em     TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
+    terminada_em  TIMESTAMPTZ,
+    fases         JSONB NOT NULL DEFAULT '[]'::jsonb,
+    erros         JSONB NOT NULL DEFAULT '[]'::jsonb,
+    avisos        JSONB NOT NULL DEFAULT '[]'::jsonb,
+    contagens     JSONB NOT NULL DEFAULT '{}'::jsonb
+);
+
 -- P2 Cenários: o motor de simulação lê o cenário ativo de cada rede em cada ciclo.
 -- Parâmetros (JSON): ver docs/contratos.md. Mudar de cenário: ./scripts/cenario.sh <nome>
 CREATE TABLE IF NOT EXISTS cenario (

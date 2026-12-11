@@ -56,6 +56,8 @@ Chave das mensagens: a rede (DC04, uma partição por rede). 3 partições, rete
 | `PUT /admin/redes/{rede}/cenario` | chave **admin** | corpo `{"nome": "hora-de-ponta"}` → `{rede, ativo}`; 404 se o cenário não existir |
 | `GET /admin/redes/{rede}/fonte` | chave **admin** | `{rede, fonte: "simulado"\|"real", circuito, alerta}` |
 | `PUT /admin/redes/{rede}/fonte` | chave **admin** | corpo `{"fonte": "real"}` → estado da fonte; 422 se não for `simulado` ou `real` |
+| `POST /admin/redes/{rede}/importacoes` | chave **admin** | `202 {id, rede, estado: "em_curso"}` e `Location`; importa `data/gtfs/{rede}/` ou `{rede}.zip` em segundo plano; 404 sem GTFS; 409 se já houver uma em curso |
+| `GET /admin/importacoes/{id}` | chave **admin** | `{id, rede, origem, estado, criadaEm, terminadaEm, duracao_s, fases: [{fase, duracao_s}], erros, avisos, contagens}`; `estado`: `em_curso`, `concluida`, `invalida` (erros de validação, nada escrito) ou `falhou` |
 | `GET /api/redes/{rede}/indicadores` | `X-API-Key` | JSON de indicadores; 404 enquanto não houver dados |
 | `GET /health` | aberto | estado do Redis |
 
@@ -158,3 +160,18 @@ Como o GTFS estático não disponibiliza um catálogo individual de
 veículos, o gestor valida a presença do identificador, a rede e a
 existência da viagem associada, mas não confirma a existência
 individual do veículo num registo de frota.
+
+## Importador GTFS → PostGIS (issue #7, DC10)
+
+Pipeline batch de filtros em `api/app/importador.py`: **ler** (CSV de uma pasta ou zip) → **validar** (RF02) → **transformar** (registos e geometrias EWKT) → **carregar** (uma transação: apaga e copia os dados da rede com `COPY`). Cada fase é medida (RNF16).
+
+| Tabela | Chave | Conteúdo |
+|---|---|---|
+| `paragem` | (rede, id) | nome, `posicao` Point 4326 (stops.txt com location_type 0, 1 ou 2) |
+| `linha` | (rede, id) | nome curto, nome, cor (routes.txt) |
+| `forma` | (rede, id) | `tracado` LineString 4326 (shapes.txt, pontos por ordem) |
+| `viagem` | (rede, id) | linha, serviço, sentido, forma, destino (trips.txt) |
+| `passagem` | (rede, viagem, sequencia) | paragem, `chegada_s`, `partida_s` em segundos desde a meia-noite do dia de serviço (pode passar de 86 400) |
+| `importacao` | id | estado, fases, erros, avisos e contagens de cada importação |
+
+Erros (param a importação; nada é escrito): ficheiro obrigatório em falta (agency, stops, routes, trips, stop_times e calendar ou calendar_dates), coluna obrigatória em falta, id vazio ou repetido, viagem de uma linha inexistente, horário de uma viagem ou paragem inexistente, paragem sem coordenadas válidas, `stop_sequence` inválido, hora mal formada. Avisos: viagem sem horário, linha sem traçado, traçado inexistente ou com menos de 2 pontos, serviço sem calendário, estação-mãe inexistente, paragem que nenhuma viagem serve. Cada regra regista a quantidade e até 10 exemplos.
