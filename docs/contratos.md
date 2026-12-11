@@ -59,6 +59,11 @@ Chave das mensagens: a rede (DC04, uma partição por rede). 3 partições, rete
 | `PUT /admin/redes/{rede}/cenario` | chave **admin** | corpo `{"nome": "hora-de-ponta"}` → `{rede, ativo}`; 404 se o cenário não existir |
 | `GET /admin/redes/{rede}/fonte` | chave **admin** | `{rede, fonte: "simulado"\|"real", circuito, alerta}` |
 | `PUT /admin/redes/{rede}/fonte` | chave **admin** | corpo `{"fonte": "real"}` → estado da fonte; 422 se não for `simulado` ou `real` |
+| `POST /admin/redes/{rede}/cenarios` | chave **admin** | RF06/RF10: `{nome, descricao?, base?, parametros?}` → 201; `base` duplica outro cenário (os `parametros` dados sobrepõem-se); `nome` em minúsculas, números e hífenes; 409 se já existir; 422 se os parâmetros estiverem fora dos limites ou uma linha não existir |
+| `PUT /admin/redes/{rede}/cenarios/{nome}` | chave **admin** | RF10: `{descricao, parametros}`; se o cenário estiver ativo, o motor aplica-o no ciclo seguinte |
+| `DELETE /admin/redes/{rede}/cenarios/{nome}` | chave **admin** | RF10: 204; 409 se for o ativo |
+| `GET /admin/redes/{rede}/registo?limite=50` | chave **admin** | RNF18: `{registo: [{id, instante, tipo, cenario, detalhe}]}`, do mais recente; `tipo`: `inicio`, `fim`, `fonte`, `erro`, `recuperacao`, `cenario-criado`, `cenario-editado`, `cenario-apagado` |
+| `GET /admin/redes/{rede}/historico?formato=csv\|json&desde=&ate=` ou `?simulacao=<id>` | chave **admin** | RF27: estados gravados (`instante, veiculo, linha, viagem, atraso, origem, latitude, longitude`) em CSV ou JSON (uma linha por estado), por omissão a última hora, máximo 24 h; `simulacao` = id de um `inicio` do registo (até ao início seguinte) |
 | `POST /admin/redes/{rede}/importacoes` | chave **admin** | `202 {id, rede, estado: "em_curso"}` e `Location`; importa `data/gtfs/{rede}/` ou `{rede}.zip` em segundo plano; 404 sem GTFS; 409 se já houver uma em curso |
 | `GET /admin/importacoes/{id}` | chave **admin** | `{id, rede, origem, estado, criadaEm, terminadaEm, duracao_s, fases: [{fase, duracao_s}], erros, avisos, contagens}`; `estado`: `em_curso`, `concluida`, `invalida` (erros de validação, nada escrito) ou `falhou` |
 | `GET /api/redes/{rede}/indicadores` | `X-API-Key` | JSON de indicadores; 404 enquanto não houver dados |
@@ -86,7 +91,7 @@ O motor de simulação lê em cada ciclo o cenário com `ativo = true` da sua re
 | `atrasoMedioS` | 0 | atraso (s) para onde os veículos tendem |
 | `variacaoAtrasoS` | 12 | variação aleatória máxima do atraso por ciclo (s) |
 | `velocidade` | 1.0 | fator de velocidade ao longo da forma |
-| `linhasSuspensas` | `[]` | `route_id` sem serviço: os veículos mudam para outras linhas |
+| `linhasSuspensas` | `[]` | `route_id` sem serviço: os veículos mudam para outras linhas (na API de gestão também se aceita o nome curto, 003) |
 | `atrasoExtraLinhas` | `{}` | atraso adicional por `route_id`, em segundos |
 
 Cenários de exemplo da Guimabus: `normal` (ativo), `hora-de-ponta`, `perturbacao-linha` e `carga-rnf13` (300 veículos). Para mudar: `./scripts/cenario.sh <nome>`.
@@ -178,3 +183,7 @@ Pipeline batch de filtros em `api/app/importador.py`: **ler** (CSV de uma pasta 
 | `importacao` | id | estado, fases, erros, avisos e contagens de cada importação |
 
 Erros (param a importação; nada é escrito): ficheiro obrigatório em falta (agency, stops, routes, trips, stop_times e calendar ou calendar_dates), coluna obrigatória em falta, id vazio ou repetido, viagem de uma linha inexistente, horário de uma viagem ou paragem inexistente, paragem sem coordenadas válidas, `stop_sequence` inválido, hora mal formada. Avisos: viagem sem horário, linha sem traçado, traçado inexistente ou com menos de 2 pontos, serviço sem calendário, estação-mãe inexistente, paragem que nenhuma viagem serve. Cada regra regista a quantidade e até 10 exemplos.
+
+## Registo das simulações (RNF18, tabela `registo_simulacao`)
+
+Uma "simulação" é o período em que um cenário está ativo: começa com um registo `inicio` (cenário ativado na consola, ou o estado inicial no arranque da API) e acaba com o `fim` desse cenário. A gestão regista também as trocas de fonte e a criação, edição e remoção de cenários. Um observador na API (`app/registador.py`, a cada `REGISTO_INTERVALO_S`, 10 s por omissão) regista como `erro` o pipeline sem ciclos há mais de 45 s, o circuito do feed externo aberto e os alertas da fonte, e como `recuperacao` o regresso ao normal.

@@ -29,6 +29,9 @@ class CenariosMemoria:
         self._verificar()
         return [dict(c) for c in self.lista.get(rede, [])]
 
+    def registar(self, rede, tipo, cenario, detalhe):
+        self._verificar()
+
     def ativar(self, rede, nome):
         self._verificar()
         cenarios = self.lista.get(rede, [])

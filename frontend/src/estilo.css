@@ -89,5 +89,27 @@ header a { color: white; font-size: 14px; }
 /* RF24: origem dos dados sempre visível */
 .selo { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 8px;
   border-radius: 4px; background: #f39c12; color: #1f2933; opacity: 1 !important; }
-.selo.real { background: #27ae60; color: white; }
+.selo.real { background: #1e7b45; color: white; }   /* contraste 5,2:1 (WCAG AA) */
 .selo.misto { background: #ffffff; color: #1f4e79; }
+
+/* Gestão de cenários (RF06, RF10), registo (RNF18) e histórico (RF27) */
+.cenarios .botoes { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.consola button.secundario { background: white; color: #1f4e79; }
+.consola button.perigo { color: #922b21; border-color: #922b21; }
+.consola button.novo { margin-top: 12px; }
+.consola .ligacao-texto { all: unset; cursor: pointer; text-decoration: underline; color: inherit; margin-left: 8px; }
+.editor { display: grid; gap: 6px; }
+.editor h3 { margin: 0 0 4px; font-size: 15px; }
+.editor label, .exportar label { font-size: 13px; color: #3d4852; }
+.editor input, .exportar input, .exportar select { font: inherit; padding: 6px 8px; border: 1px solid #8a97a3; border-radius: 6px; }
+.editor .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.editor .campos div { display: grid; gap: 4px; }
+.editor .acoes { display: flex; gap: 8px; margin-top: 8px; }
+.registo { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.registo li { display: grid; grid-template-columns: 140px 92px 1fr auto; gap: 8px; align-items: center; padding: 4px 0;
+  border-bottom: 1px solid #eef1f4; }
+.registo time { color: #3d4852; font-variant-numeric: tabular-nums; }
+.registo .etiqueta { margin-left: 0; text-align: center; }
+.registo button { padding: 2px 8px; font-size: 12px; }
+.exportar { display: grid; gap: 6px; }
+.exportar button { justify-self: start; margin-top: 6px; }

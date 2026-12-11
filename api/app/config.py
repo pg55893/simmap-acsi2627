@@ -23,3 +23,6 @@ ESTADO_IDADE_MAX_S = int(os.getenv("ESTADO_IDADE_MAX_S", "60"))
 GTFS_DIR = os.getenv("GTFS_DIR", str(__import__("pathlib").Path(__file__).resolve().parents[2] / "data" / "gtfs"))
 # Previsões gravadas há mais do que isto (em relação ao último ciclo) já não são mostradas.
 PREVISAO_IDADE_MAX_S = int(os.getenv("PREVISAO_IDADE_MAX_S", "60"))
+
+# RNF18: segundos entre observações do registo de simulação (0 desliga)
+REGISTO_INTERVALO_S = float(os.getenv("REGISTO_INTERVALO_S", "10"))

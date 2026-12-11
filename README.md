@@ -61,6 +61,8 @@ curl -k -H "X-API-Key: dev-key-simmap" https://localhost/api/redes/guimabus/veic
 
 - **No mapa**: filtrar por município e por linha (as paragens também passam a ser só as da linha); ao clicar numa paragem, as próximas chegadas com a hora prevista e a planeada. O endereço da página guarda a vista e os filtros: copiar o link partilha a mesma vista.
 
+- **Gerir cenários** (consola): criar, duplicar um pré-definido, editar os parâmetros (veículos, atraso, velocidade, linhas suspensas, atraso extra por linha) e apagar. Um cenário novo fica inativo até ser ativado.
+- **Registo e histórico** (consola): o registo mostra o início e o fim de cada simulação, as trocas de fonte e os erros (pipeline parado, feed externo em falha); o histórico de um intervalo ou de uma simulação descarrega-se em CSV ou JSON.
 - **Mudar de cenário**: na consola, ou `./scripts/cenario.sh hora-de-ponta` (60 veículos), `perturbacao-linha`, `carga-rnf13` (300 veículos) e `normal`. Aplica-se no ciclo seguinte, sem reiniciar nada. Os veículos que saem de circulação desaparecem do mapa até 60 s depois (margem para um feed real que falhe uma atualização).
 - **Trocar a fonte de dados** para um feed GTFS-Realtime externo: na consola, ou `./scripts/fonte.sh real` e `./scripts/fonte.sh simulado`. Por omissão aponta para o feed de laboratório (`docker compose --profile testes up -d feed-teste`); para um operador real, definir `SIMMAP_FONTE_REAL_URL` no `.env`.
 - **Importar a rede GTFS para o PostGIS**: `./scripts/importar_rede.sh guimabus`.
@@ -209,6 +211,16 @@ Interrompe à força o contentor do pipeline (`docker compose kill`), volta a ar
 
 Publica em `posicoes.brutas` um JSON malformado, uma posição fora da rede e uma posição com o instante antigo, e confirma que as três chegam a `posicoes.rejeitadas` com o motivo, sem parar o pipeline.
 
+## Verificação de acessibilidade (RNF08)
+
+```bash
+pip install playwright && python -m playwright install chromium     # uma vez
+npm install --prefix tests/acessibilidade axe-core@4                 # uma vez
+python tests/acessibilidade/verificar_wcag.py --guardar
+```
+
+Corre o [axe-core](https://github.com/dequelabs/axe-core) (regras WCAG 2.1 A e AA) na consola, no editor de cenários e no mapa. Resultados em `docs/evidencias/<data>-acessibilidade/`.
+
 ## Teste da troca de fonte (RNF17, RF30)
 
 Com o sistema a correr (`docker compose up -d`):
@@ -273,6 +285,7 @@ Todos os testes correm a partir do repositório; os resultados completos estão 
 | M12 | `teste_mensagens_invalidas.sh` | 3/3 mensagens inválidas desviadas para `posicoes.rejeitadas` |
 | RNF01 | `testar_gateway.sh` | HTTPS com TLS 1.3, HTTP redirecionado, chaves e papéis através do gateway |
 | P5 | `validar_gtfs_rt.sh` | feed validado com o validador da MobilityData: 0 erros |
+| RNF08 | `tests/acessibilidade/verificar_wcag.py` | 0 violações automáticas WCAG 2.1 AA na consola e no mapa; contraste revisto à mão |
 
 A CI (GitHub Actions) compila e testa o pipeline, a API (com PostGIS), o frontend, o gateway e as ferramentas de análise em cada pull request.
 

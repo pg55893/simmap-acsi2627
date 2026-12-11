@@ -1,0 +1,122 @@
+{
+ "consola (entrada)": {
+  "violations": [],
+  "passes": [
+   "aria-hidden-body",
+   "autocomplete-valid",
+   "button-name",
+   "bypass",
+   "color-contrast",
+   "document-title",
+   "duplicate-id-aria",
+   "form-field-multiple-labels",
+   "html-has-lang",
+   "html-lang-valid",
+   "label",
+   "link-name",
+   "meta-viewport",
+   "nested-interactive"
+  ],
+  "incomplete": []
+ },
+ "consola": {
+  "violations": [],
+  "passes": [
+   "aria-allowed-attr",
+   "aria-conditional-attr",
+   "aria-deprecated-role",
+   "aria-hidden-body",
+   "aria-prohibited-attr",
+   "aria-required-attr",
+   "aria-roles",
+   "aria-valid-attr-value",
+   "aria-valid-attr",
+   "button-name",
+   "bypass",
+   "color-contrast",
+   "definition-list",
+   "dlitem",
+   "document-title",
+   "duplicate-id-aria",
+   "form-field-multiple-labels",
+   "html-has-lang",
+   "html-lang-valid",
+   "label-content-name-mismatch",
+   "label",
+   "link-name",
+   "list",
+   "listitem",
+   "meta-viewport",
+   "nested-interactive",
+   "select-name"
+  ],
+  "incomplete": []
+ },
+ "consola (editor de cenário)": {
+  "violations": [],
+  "passes": [
+   "aria-allowed-attr",
+   "aria-conditional-attr",
+   "aria-deprecated-role",
+   "aria-hidden-body",
+   "aria-prohibited-attr",
+   "aria-required-attr",
+   "aria-roles",
+   "aria-valid-attr-value",
+   "aria-valid-attr",
+   "button-name",
+   "bypass",
+   "color-contrast",
+   "definition-list",
+   "dlitem",
+   "document-title",
+   "duplicate-id-aria",
+   "form-field-multiple-labels",
+   "html-has-lang",
+   "html-lang-valid",
+   "label-content-name-mismatch",
+   "label",
+   "link-name",
+   "list",
+   "listitem",
+   "meta-viewport",
+   "nested-interactive",
+   "select-name"
+  ],
+  "incomplete": [
+   "color-contrast"
+  ]
+ },
+ "mapa": {
+  "violations": [],
+  "passes": [
+   "aria-allowed-attr",
+   "aria-conditional-attr",
+   "aria-deprecated-role",
+   "aria-hidden-body",
+   "aria-hidden-focus",
+   "aria-prohibited-attr",
+   "aria-required-attr",
+   "aria-roles",
+   "aria-valid-attr-value",
+   "aria-valid-attr",
+   "avoid-inline-spacing",
+   "button-name",
+   "bypass",
+   "color-contrast",
+   "document-title",
+   "form-field-multiple-labels",
+   "html-has-lang",
+   "html-lang-valid",
+   "label",
+   "link-name",
+   "meta-viewport",
+   "nested-interactive",
+   "select-name"
+  ],
+  "incomplete": [
+   "color-contrast",
+   "label-content-name-mismatch"
+  ]
+ }
+}
