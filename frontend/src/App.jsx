@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { CircleMarker, MapContainer, Popup, TileLayer, useMapEvents } from 'react-leaflet'
 import { REDE, CHAVE_API, obter } from './api.js'
 import Indicadores from './Indicadores.jsx'
@@ -40,9 +40,52 @@ function SeloOrigem({ veiculos }) {
   return <span className="selo">dados simulados</span>
 }
 
-function SeguirZoom({ aoMudar }) {
-  useMapEvents({ zoomend: (e) => aoMudar(e.target.getZoom()) })
+// A vista (zoom, centro) e os filtros ficam no endereço da página: o mesmo link abre a mesma vista.
+function lerEndereco() {
+  const q = new URLSearchParams(window.location.search)
+  const [z, lat, lng] = window.location.hash.slice(1).split('/').map(Number)
+  const vista = Number.isFinite(z) && Number.isFinite(lat) && Number.isFinite(lng) ? { zoom: z, centro: [lat, lng] } : null
+  return { linha: q.get('linha') ?? '', municipio: q.get('municipio') ?? '', vista }
+}
+
+function escreverEndereco({ linha, municipio }, vista) {
+  const q = new URLSearchParams()
+  if (municipio) q.set('municipio', municipio)
+  if (linha) q.set('linha', linha)
+  const hash = vista ? `#${vista.zoom}/${vista.centro[0].toFixed(5)}/${vista.centro[1].toFixed(5)}` : window.location.hash
+  window.history.replaceState(null, '', `${window.location.pathname}${q.toString() ? `?${q}` : ''}${hash}`)
+}
+
+function SeguirVista({ aoMudar }) {
+  useMapEvents({
+    moveend: (e) => {
+      const c = e.target.getCenter()
+      aoMudar({ zoom: e.target.getZoom(), centro: [c.lat, c.lng] })
+    },
+  })
   return null
+}
+
+// RF21: filtrar o mapa por município e por linha
+function Filtros({ redes, linhas, filtro, aoMudar }) {
+  const municipios = [...new Set(redes.map((r) => r.municipio).filter(Boolean))].sort()
+  const ordenadas = Object.values(linhas).sort((a, b) => a.nomeCurto.localeCompare(b.nomeCurto, 'pt', { numeric: true }))
+  return (
+    <div className="filtros">
+      <label>Município
+        <select value={filtro.municipio} onChange={(e) => aoMudar({ ...filtro, municipio: e.target.value })}>
+          <option value="">Todos</option>
+          {municipios.map((m) => <option key={m} value={m}>{m}</option>)}
+        </select>
+      </label>
+      <label>Linha
+        <select value={filtro.linha} onChange={(e) => aoMudar({ ...filtro, linha: e.target.value })}>
+          <option value="">Todas</option>
+          {ordenadas.map((l) => <option key={l.id} value={l.nomeCurto}>{l.nomeCurto}{l.nome ? ` · ${l.nome}` : ''}</option>)}
+        </select>
+      </label>
+    </div>
+  )
 }
 
 export default function App() {
@@ -50,13 +93,26 @@ export default function App() {
   const [linhas, setLinhas] = useState({})
   const [erro, setErro] = useState(null)
   const [mostrarParagens, setMostrarParagens] = useState(true)
-  const [zoom, setZoom] = useState(13)
+  const inicial = useMemo(lerEndereco, [])
+  const [vista, setVista] = useState(inicial.vista ?? { zoom: 13, centro: GUIMARAES })
+  const [filtro, setFiltro] = useState({ linha: inicial.linha, municipio: inicial.municipio })
+  const [redes, setRedes] = useState([])
 
   useEffect(() => {
     obter(`/api/redes/${REDE}/linhas`)
       .then((json) => setLinhas(Object.fromEntries(json.linhas.map((l) => [l.id, l]))))
       .catch(() => setLinhas({}))
+    obter('/api/redes').then((json) => setRedes(json.redes)).catch(() => setRedes([]))
   }, [])
+
+  useEffect(() => { escreverEndereco(filtro, vista) }, [filtro, vista])
+
+  // Linha escolhida pelo nome curto (003); o estado dos veículos traz o route_id (GUI1)
+  const linhaEscolhida = Object.values(linhas).find((l) => l.nomeCurto === filtro.linha)
+  const municipioDaRede = redes.find((r) => r.id === REDE)?.municipio
+  const foraDoMunicipio = Boolean(filtro.municipio && municipioDaRede && filtro.municipio !== municipioDaRede)
+  const visiveis = foraDoMunicipio ? []
+    : dados.veiculos.filter((v) => !filtro.linha || (linhaEscolhida ? v.linha === linhaEscolhida.id : v.linha === filtro.linha))
 
   useEffect(() => {
     let ativo = true
@@ -80,8 +136,9 @@ export default function App() {
       <header>
         <h1>SimMAP · {REDE}</h1>
         <SeloOrigem veiculos={dados.veiculos} />
-        <span>{dados.veiculos.length} veículos</span>
+        <span>{visiveis.length} veículos{filtro.linha || filtro.municipio ? ` (de ${dados.veiculos.length})` : ''}</span>
         <span>último ciclo: {ciclo}</span>
+        <Filtros redes={redes} linhas={linhas} filtro={filtro} aoMudar={setFiltro} />
         <label className="interruptor">
           <input type="checkbox" checked={mostrarParagens} onChange={(e) => setMostrarParagens(e.target.checked)} />
           Paragens
@@ -89,14 +146,14 @@ export default function App() {
         <a className="ligacao-consola" href="/consola">Consola</a>
         {erro && <span className="erro">{erro}</span>}
       </header>
-      <MapContainer center={GUIMARAES} zoom={13} style={{ height: '100%' }} preferCanvas>
+      <MapContainer center={vista.centro} zoom={vista.zoom} style={{ height: '100%' }} preferCanvas>
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        <SeguirZoom aoMudar={setZoom} />
-        <Paragens visivel={mostrarParagens} />
-        {dados.veiculos.map((v) => {
+        <SeguirVista aoMudar={setVista} />
+        <Paragens visivel={mostrarParagens && !foraDoMunicipio} linha={filtro.linha} />
+        {visiveis.map((v) => {
           const linha = linhas[v.linha]
           return (
             <CircleMarker key={v.veiculo} center={[v.latitude, v.longitude]} radius={7}
@@ -111,7 +168,7 @@ export default function App() {
           )
         })}
       </MapContainer>
-      <Legenda zoom={zoom} paragensVisiveis={mostrarParagens} />
+      <Legenda zoom={vista.zoom} paragensVisiveis={mostrarParagens} />
       <Indicadores rede={REDE} chave={CHAVE_API} />
     </div>
   )

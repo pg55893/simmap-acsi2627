@@ -35,6 +35,12 @@ header span { font-size: 14px; opacity: 0.9; }
 .chegadas .destino { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chegadas .quando { font-weight: 600; font-variant-numeric: tabular-nums; }
 .chegadas .atraso { color: #c0392b; font-size: 11px; }
+.chegadas .horas { grid-column: 2 / -1; color: #5b6670; font-size: 11px; margin-top: -2px; font-variant-numeric: tabular-nums; }
+
+/* RF21: filtros do mapa */
+.filtros { display: flex; gap: 10px; align-items: baseline; }
+.filtros label { display: flex; gap: 4px; align-items: baseline; font-size: 14px; }
+.filtros select { font: inherit; font-size: 13px; padding: 2px 4px; border-radius: 4px; border: 0; max-width: 220px; }
 
 @media (max-width: 600px) {
   .legenda-mapa { bottom: auto; top: 64px; }

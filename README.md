@@ -45,7 +45,7 @@ Ao fim de 1 a 2 minutos o mapa mostra os autocarros a mexer, atualizados a cada 
 | Documentação interativa da API | https://localhost/docs | |
 | Feed GTFS-Realtime, VehiclePositions | https://localhost/gtfs-rt/guimabus/vehicle-positions (`?debug=true` para ler em texto) | aberto |
 | Feed GTFS-Realtime, TripUpdates | https://localhost/gtfs-rt/guimabus/trip-updates | aberto |
-| API REST (veículos, paragens, previsões, indicadores) | https://localhost/api/redes/guimabus/veiculos | cabeçalho `X-API-Key: dev-key-simmap` |
+| API REST (redes, veículos e previsões por linha e por paragem, indicadores) | https://localhost/api/redes/guimabus/veiculos, …/linhas/003/veiculos, …/linhas/003/previsoes (lista completa em `/docs`) | cabeçalho `X-API-Key: dev-key-simmap` |
 | Kafka UI (tópicos e grupos de consumidores) | `docker compose --profile ferramentas up -d kafka-ui` → http://localhost:8090 | |
 
 O browser avisa que o certificado não é de confiança: o gateway usa uma autoridade de certificação local (ver **HTTPS** abaixo para confiar nela uma vez). Em alternativa, em desenvolvimento, a app e a API respondem também sem TLS em http://localhost:8080 e http://localhost:8000.
@@ -58,6 +58,8 @@ curl -k -H "X-API-Key: dev-key-simmap" https://localhost/api/redes/guimabus/veic
 ```
 
 ### 5. Usar
+
+- **No mapa**: filtrar por município e por linha (as paragens também passam a ser só as da linha); ao clicar numa paragem, as próximas chegadas com a hora prevista e a planeada. O endereço da página guarda a vista e os filtros: copiar o link partilha a mesma vista.
 
 - **Mudar de cenário**: na consola, ou `./scripts/cenario.sh hora-de-ponta` (60 veículos), `perturbacao-linha`, `carga-rnf13` (300 veículos) e `normal`. Aplica-se no ciclo seguinte, sem reiniciar nada. Os veículos que saem de circulação desaparecem do mapa até 60 s depois (margem para um feed real que falhe uma atualização).
 - **Trocar a fonte de dados** para um feed GTFS-Realtime externo: na consola, ou `./scripts/fonte.sh real` e `./scripts/fonte.sh simulado`. Por omissão aponta para o feed de laboratório (`docker compose --profile testes up -d feed-teste`); para um operador real, definir `SIMMAP_FONTE_REAL_URL` no `.env`.
