@@ -27,10 +27,11 @@ node "Sistema consumidor" as consumidor <<device>>
 
 node "Computador com Docker Engine" as host <<device>> {
   node "Docker Compose · rede simmap" as compose <<executionEnvironment>> {
+    node "gateway\nCaddy 2.8 · TLS (CA local)\n:443 (:80 → 308)" as gateway <<container>>
     node "frontend\nnginx 1.27 · React + Leaflet\n:8080" as frontend <<container>>
     node "api\nPython 3.12 · FastAPI\n:8000" as api <<container>>
     node "pipeline\nJava 21 · Spring Boot · Apache Camel\n:8081 (saúde)" as pipeline <<container>> {
-      artifact "motor-simulacao\ngestor-fontes\ncalculador-previsoes\npublicador\ngravador-historico\nindicadores-*" as rotas <<rotas Camel>>
+      artifact "motor-simulacao\nconector-feed-externo\ngestor-fontes\ncalculador-previsoes\npublicador\ngravador-historico\nindicadores-*" as rotas <<rotas Camel>>
     }
     node "kafka\nApache Kafka 3.8 · KRaft\n:29092" as kafka <<container>> {
       artifact "posicoes.brutas\nposicoes.normalizadas\nestado.enriquecido\nposicoes.rejeitadas" as topicos <<tópicos>>
@@ -40,12 +41,14 @@ node "Computador com Docker Engine" as host <<device>> {
     node "postgres\nPostgreSQL 16 + PostGIS 3.4\n:5432" as postgres <<container>>
   }
   database "volume pgdata" as vol
+  database "volume caddy-dados\n(autoridade local)" as volcaddy
   artifact "data/gtfs\n(GTFS Guimabus)" as gtfs <<ficheiros>>
 }
 
-nav --> frontend : HTTP\n(página, /api, /gtfs-rt)
-consumidor --> api : HTTP · GTFS-RT\nREST/JSON + X-API-Key
-frontend --> api : HTTP\n(proxy)
+nav --> gateway : HTTPS\n(página, /api, /admin, /gtfs-rt)
+consumidor --> gateway : HTTPS · GTFS-RT\nREST/JSON + X-API-Key
+gateway --> frontend : HTTP\n(página)
+gateway --> api : HTTP\n(/api, /admin, /gtfs-rt)
 api --> redis : RESP\n(último estado)
 pipeline --> kafka : Kafka\n(produz e consome)
 pipeline --> redis : RESP
@@ -53,4 +56,5 @@ pipeline --> postgres : JDBC
 pipeline ..> gtfs : leitura
 init ..> kafka : cria tópicos
 postgres ..> vol
+gateway ..> volcaddy
 @enduml
