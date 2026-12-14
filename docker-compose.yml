@@ -35,7 +35,7 @@ services:
     entrypoint: ["/bin/bash", "-c"]
     command:
       - |
-        for t in posicoes.brutas posicoes.normalizadas estado.enriquecido posicoes.rejeitadas; do
+        for t in posicoes.brutas posicoes.normalizadas estado.enriquecido posicoes.rejeitadas posicoes.anonimizadas; do
           /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists \
             --topic $$t --partitions 3 --replication-factor 1 --config retention.ms=86400000
         done
@@ -92,6 +92,7 @@ services:
         SIMMAP_CICLO_MS: ${SIMMAP_CICLO_MS:-15000}
         SIMMAP_LOG_RASTREIO: ${SIMMAP_LOG_RASTREIO:-INFO}
         SIMMAP_ENTRADA_CALCULADOR: ${SIMMAP_ENTRADA_CALCULADOR:-posicoes.normalizadas}
+        SIMMAP_ANONIMIZADOR: ${SIMMAP_ANONIMIZADOR:-false}
         # Feed externo da fonte real (#11). Por omissão, o feed de laboratório (serviço feed-teste, perfil testes);
         # para um operador real, definir SIMMAP_FONTE_REAL_URL no .env. Só é lido com a fonte real ativa.
         SIMMAP_FONTE_REAL_URL: ${SIMMAP_FONTE_REAL_URL:-http://feed-teste:8765/vehicle-positions}
