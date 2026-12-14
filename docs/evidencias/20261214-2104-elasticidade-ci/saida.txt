@@ -1,0 +1,64 @@
+Amostra: 300 posições reais de 30 veículos
+
+== 1 réplica(s): 20000 mensagens ==
+{
+  "replicas": 1,
+  "mensagens": 20000,
+  "publicacao_s": 1.76,
+  "drenagem_s": 47.79,
+  "debito_msg_s": 418.5,
+  "capacidade_veiculos_por_ciclo_15s": 6277,
+  "mensagens_por_replica": {
+    "/172.18.0.7": 20090
+  },
+  "particoes": [
+    {
+      "particao": 0,
+      "consumidor": "consumer-calculador-1-569a510f-8003-41a6-8b5f-2ae08d37e4a2",
+      "host": "/172.18.0.7"
+    },
+    {
+      "particao": 1,
+      "consumidor": "consumer-calculador-1-569a510f-8003-41a6-8b5f-2ae08d37e4a2",
+      "host": "/172.18.0.7"
+    },
+    {
+      "particao": 2,
+      "consumidor": "consumer-calculador-1-569a510f-8003-41a6-8b5f-2ae08d37e4a2",
+      "host": "/172.18.0.7"
+    }
+  ]
+}
+
+== 3 réplica(s): 20000 mensagens ==
+{
+  "replicas": 3,
+  "mensagens": 20000,
+  "publicacao_s": 2.02,
+  "drenagem_s": 32.81,
+  "debito_msg_s": 609.6,
+  "capacidade_veiculos_por_ciclo_15s": 9143,
+  "mensagens_por_replica": {
+    "/172.18.0.9": 5948,
+    "/172.18.0.7": 6712,
+    "/172.18.0.8": 7430
+  },
+  "particoes": [
+    {
+      "particao": 2,
+      "consumidor": "consumer-calculador-1-cf451e6c-0f9f-4908-abe2-75b15c326ca5",
+      "host": "/172.18.0.9"
+    },
+    {
+      "particao": 1,
+      "consumidor": "consumer-calculador-1-569a510f-8003-41a6-8b5f-2ae08d37e4a2",
+      "host": "/172.18.0.7"
+    },
+    {
+      "particao": 0,
+      "consumidor": "consumer-calculador-1-12bd35b1-ad6a-4d37-a432-c74c6a401323",
+      "host": "/172.18.0.8"
+    }
+  ]
+}
+

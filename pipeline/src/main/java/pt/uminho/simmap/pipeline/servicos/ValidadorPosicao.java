@@ -40,6 +40,19 @@ public class ValidadorPosicao {
             throw new MensagemInvalidaException("mensagem vazia");
         }
 
+        // 1b. Validar esquema, versão e identificador (catálogo de mensagens)
+        if (!EstadoVeiculo.ESQUEMA.equals(e.getEsquema())) {
+            throw new MensagemInvalidaException("esquema desconhecido");
+        }
+
+        if (e.getVersao() == null || e.getVersao() != EstadoVeiculo.VERSAO) {
+            throw new MensagemInvalidaException("versão do esquema não suportada");
+        }
+
+        if (vazio(e.getIdMensagem())) {
+            throw new MensagemInvalidaException("idMensagem em falta");
+        }
+
         // 2. Validar rede
         if (vazio(e.getRede())) {
             throw new MensagemInvalidaException("rede em falta");

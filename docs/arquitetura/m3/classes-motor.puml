@@ -1,0 +1,53 @@
+@startuml classes-motor
+' Componente {UC3.1.3.c} motor de simulação (rota motor-simulacao): fonte do pipeline.
+!include estilo.iuml
+title {UC3.1.3.c} Motor de simulação — classes
+abstract class "RouteBuilder\n(Apache Camel)" as RB
+class MotorSimulacaoRoute <<rota motor-simulacao>> {
+  + configure()  // timer simmap.ciclo-ms
+}
+class MotorSimulacao <<serviço, com estado: frota>> {
+  - rede : String
+  - atrasoMax : int
+  - frota : List<Veiculo>
+  + ciclo(cenario : Cenario) : List<EstadoVeiculo>
+  - ajustarFrota(alvo, disponiveis)
+  - novaViagem(v, disponiveis)
+}
+class Veiculo {
+  id : String
+  viagem : Viagem
+  forma : List<double[]>
+  posicao : double
+  atraso : int
+}
+class CenarioRepositorio <<{UC2.1.5.d} cenários>> {
+  + ativo(rede) : Cenario
+}
+class Cenario <<record>> {
+  id : long
+  nome : String
+}
+class ParametrosCenario {
+  veiculos : Integer
+  atrasoMedioS : int
+  variacaoAtrasoS : int
+  velocidade : double
+  linhasSuspensas : List<String>
+  atrasoExtraLinhas : Map<String,Integer>
+}
+class FonteAtiva <<{UC6.1.2.d} configuração de fontes>> {
+  + real(rede) : boolean
+}
+class GtfsRepositorio <<{UC1.1.5.d} rede>>
+class EstadoVeiculo <<mensagem>>
+RB <|-- MotorSimulacaoRoute
+MotorSimulacaoRoute --> MotorSimulacao
+MotorSimulacaoRoute --> CenarioRepositorio
+MotorSimulacaoRoute --> FonteAtiva : só publica com a fonte simulada
+MotorSimulacao *-- "0..*" Veiculo
+MotorSimulacao --> GtfsRepositorio
+CenarioRepositorio ..> Cenario
+Cenario *-- ParametrosCenario
+MotorSimulacao ..> EstadoVeiculo : cria e carimba
+@enduml

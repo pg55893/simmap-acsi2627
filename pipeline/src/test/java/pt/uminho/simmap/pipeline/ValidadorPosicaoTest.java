@@ -43,7 +43,7 @@ class ValidadorPosicaoTest {
         e.setInstante(AGORA);
         e.setOrigem("simulado");
 
-        return e;
+        return e.carimbar();
     }
 
     @Test

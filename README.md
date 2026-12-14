@@ -18,6 +18,8 @@ O protótipo segue a arquitetura do relatório: **Pipes and Filters**, com **Apa
 
 Não é preciso instalar Java, Python nem Node: tudo é compilado dentro dos contentores.
 
+Versões usadas: **Java 21** (Eclipse Temurin), **Apache Camel 4.8** (Java DSL) com Spring Boot 3.3, **Apache Kafka 3.8** (modo KRaft, imagem `apache/kafka:3.8.1`), Python 3.12, PostgreSQL 16 + PostGIS 3.4, Redis 7.4, Node 22 (só para compilar a app).
+
 ### 2. Obter o código e arrancar
 
 ```bash
@@ -31,7 +33,7 @@ A primeira vez demora **5 a 10 minutos** (descarrega as imagens e compila o pipe
 ### 3. Confirmar que está a funcionar
 
 ```bash
-docker compose ps          # kafka, postgres, redis, pipeline, api, frontend e gateway "running" (kafka-init termina sozinho)
+docker compose ps          # kafka, postgres, redis, pipeline, calculador (3 réplicas), api, frontend e gateway "running" (kafka-init termina sozinho)
 ```
 
 Ao fim de 1 a 2 minutos o mapa mostra os autocarros a mexer, atualizados a cada 15 s. Se não aparecerem, ver **Problemas comuns** abaixo.
@@ -210,7 +212,26 @@ Interrompe à força o contentor do pipeline (`docker compose kill`), volta a ar
 ./scripts/teste_mensagens_invalidas.sh
 ```
 
-Publica em `posicoes.brutas` um JSON malformado, uma posição fora da rede e uma posição com o instante antigo, e confirma que as três chegam a `posicoes.rejeitadas` com o motivo, sem parar o pipeline.
+Publica em `posicoes.brutas` um JSON malformado, uma posição fora da rede e uma posição com o instante antigo, e confirma que as três chegam a `posicoes.rejeitadas` no formato `Rejeicao` v1 (original, motivo, componente, instante), sem parar o pipeline.
+
+## Réplicas e rastreio de uma mensagem
+
+O calculador de previsões corre em **3 réplicas** (serviço `calculador`) no mesmo grupo de consumidores; o Kafka dá uma partição de `posicoes.normalizadas` a cada uma (a chave das mensagens é `rede/veículo`).
+
+```bash
+docker compose exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --describe --group calculador
+docker compose up -d --scale calculador=1      # menos ou mais réplicas, sem mudar código
+./scripts/seguir_mensagem.sh                   # segue a última posição criada, da fonte ao Redis, pelo idMensagem
+```
+
+## Testes automáticos
+
+```bash
+cd pipeline && mvn test                                   # filtros (Camel com endpoints mock) e serviços; precisa de Java 21 e Maven
+cd api && pip install -r requirements-dev.txt && python -m pytest
+```
+
+Sem Java nem Maven na máquina: `docker run --rm -v "$PWD/pipeline":/src -v "$PWD/data":/data -w /src maven:3.9-eclipse-temurin-21 mvn -q test`. Correm também no GitHub em cada PR (Actions → CI).
 
 ## Verificação de acessibilidade (RNF08)
 
@@ -241,9 +262,10 @@ Liga um feed GTFS-Realtime de laboratório (serviço `feed-teste`, com o veícul
 ```
 GTFS (data/gtfs)                                     ┌─► publicador ─► Redis ─► API: feed GTFS-RT, REST ─► app
      │                                               │
-motor de simulação ─► posicoes.brutas ─► gestor de fontes ─► posicoes.normalizadas ─► calculador ─► estado.enriquecido
+motor de simulação ─► posicoes.brutas ─► gestor de fontes ─► posicoes.normalizadas ─► calculador ×3 ─► estado.enriquecido
 (feed externo, M10) ─┘                        │                                                      │
                                               └─► posicoes.rejeitadas (M12)                          └─► gravador ─► PostGIS
+                                         (qualquer filtro, em erro) ─┘
 ```
 
 Os tópicos, o formato `EstadoVeiculo` e as chaves Redis estão em [docs/contratos.md](docs/contratos.md).

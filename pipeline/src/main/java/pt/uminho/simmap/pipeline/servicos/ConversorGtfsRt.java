@@ -70,7 +70,7 @@ public class ConversorGtfsRt {
             estado.setInstante(instante);
             estado.setOrigem("real");
             estado.setAtraso(0);
-            estados.add(estado);
+            estados.add(estado.carimbar());
         }
 
         return estados;

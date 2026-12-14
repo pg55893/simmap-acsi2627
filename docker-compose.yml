@@ -35,7 +35,7 @@ services:
     entrypoint: ["/bin/bash", "-c"]
     command:
       - |
-        for t in posicoes.brutas posicoes.normalizadas estado.enriquecido posicoes.rejeitadas; do
+        for t in posicoes.brutas posicoes.normalizadas estado.enriquecido posicoes.rejeitadas posicoes.anonimizadas; do
           /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists \
             --topic $$t --partitions 3 --replication-factor 1 --config retention.ms=86400000
         done
@@ -66,9 +66,12 @@ services:
       interval: 5s
       retries: 10
 
+  # Filtros do pipeline (rotas Apache Camel). Este serviço corre todas as rotas menos o calculador, que tem
+  # serviço próprio com réplicas (abaixo). A escolha é feita por SIMMAP_ROTAS_INCLUIR/EXCLUIR.
   pipeline:
     build: ./pipeline
-    depends_on:
+    image: simmap-pipeline:local
+    depends_on: &pipeline-depende
       kafka-init:
         condition: service_completed_successfully
       postgres:
@@ -76,24 +79,49 @@ services:
       redis:
         condition: service_healthy
     environment:
-      KAFKA_BROKERS: kafka:9092
-      REDIS_HOST: redis
-      DB_HOST: postgres
-      DB_NAME: ${DB_NAME:-simmap}
-      DB_USER: ${DB_USER:-simmap}
-      DB_PASSWORD: ${DB_PASSWORD:-simmap}
-      GTFS_DIR: /data/gtfs
-      SIMMAP_REDE: ${SIMMAP_REDE:-guimabus}
-      SIMMAP_VEICULOS: ${SIMMAP_VEICULOS:-30}
-      SIMMAP_CICLO_MS: ${SIMMAP_CICLO_MS:-15000}
-      # Feed externo da fonte real (#11). Por omissão, o feed de laboratório (serviço feed-teste, perfil testes);
-      # para um operador real, definir SIMMAP_FONTE_REAL_URL no .env. Só é lido com a fonte real ativa.
-      SIMMAP_FONTE_REAL_URL: ${SIMMAP_FONTE_REAL_URL:-http://feed-teste:8765/vehicle-positions}
-      SIMMAP_FONTE_REAL_PERIODO_MS: ${SIMMAP_FONTE_REAL_PERIODO_MS:-15000}
-    volumes:
+      <<: &pipeline-ambiente
+        KAFKA_BROKERS: kafka:9092
+        REDIS_HOST: redis
+        DB_HOST: postgres
+        DB_NAME: ${DB_NAME:-simmap}
+        DB_USER: ${DB_USER:-simmap}
+        DB_PASSWORD: ${DB_PASSWORD:-simmap}
+        GTFS_DIR: /data/gtfs
+        SIMMAP_REDE: ${SIMMAP_REDE:-guimabus}
+        SIMMAP_VEICULOS: ${SIMMAP_VEICULOS:-30}
+        SIMMAP_CICLO_MS: ${SIMMAP_CICLO_MS:-15000}
+        SIMMAP_LOG_RASTREIO: ${SIMMAP_LOG_RASTREIO:-INFO}
+        SIMMAP_ENTRADA_CALCULADOR: ${SIMMAP_ENTRADA_CALCULADOR:-posicoes.normalizadas}
+        SIMMAP_ANONIMIZADOR: ${SIMMAP_ANONIMIZADOR:-false}
+        # Feed externo da fonte real (#11). Por omissão, o feed de laboratório (serviço feed-teste, perfil testes);
+        # para um operador real, definir SIMMAP_FONTE_REAL_URL no .env. Só é lido com a fonte real ativa.
+        SIMMAP_FONTE_REAL_URL: ${SIMMAP_FONTE_REAL_URL:-http://feed-teste:8765/vehicle-positions}
+        SIMMAP_FONTE_REAL_PERIODO_MS: ${SIMMAP_FONTE_REAL_PERIODO_MS:-15000}
+      SIMMAP_ROTAS_EXCLUIR: ${SIMMAP_ROTAS_EXCLUIR_PIPELINE:-calculador-previsoes}
+    volumes: &pipeline-volumes
       - ./data/gtfs:/data/gtfs:ro
     ports:
       - "8081:8081"
+    restart: unless-stopped
+
+  # Filtro calculador de atrasos e previsões em 3 réplicas no mesmo grupo de consumidores (calculador): o
+  # Kafka reparte as 3 partições de posicoes.normalizadas pelas réplicas (uma cada). Mesma imagem do
+  # pipeline, só com esta rota (e a do canal de rejeitados). Mudar o número de réplicas:
+  #   docker compose up -d --scale calculador=1
+  calculador:
+    build: ./pipeline
+    image: simmap-pipeline:local
+    depends_on:
+      <<: *pipeline-depende
+      pipeline:
+        condition: service_started
+    environment:
+      <<: *pipeline-ambiente
+      SIMMAP_ROTAS_INCLUIR: calculador-previsoes,rejeitar
+      JAVA_TOOL_OPTIONS: -Xmx256m
+    volumes: *pipeline-volumes
+    deploy:
+      replicas: 3
     restart: unless-stopped
 
   api:

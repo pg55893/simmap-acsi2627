@@ -1,0 +1,48 @@
+@startuml seq-nominal-c1
+' Cenário nominal C1 (ciclo de atualização), refeito no M3 com os participantes concretos: rotas Camel,
+' tópicos Kafka (com o grupo de consumidores) e repositórios. Identificadores do 4SRS mantidos.
+' Baseado em ../processo/c1-ciclo-atualizacao.puml (Marcelo, #25).
+!include estilo.iuml
+hide footbox
+title SimMAP — C1 ciclo de atualização (nominal), no protótipo
+autonumber
+participant "{UC3.1.3.c}\n[motor-simulacao]" as motor
+queue "posicoes.brutas\n(3 partições)" as brutas
+participant "{UC6.1.5.c}\n[gestor-fontes]" as gestorf
+queue "posicoes.normalizadas\n(3 partições)" as normalizadas
+participant "{UC3.1.4.c}\n[calculador-previsoes]\nréplica k de 3" as calc
+queue "estado.enriquecido" as enriquecido
+participant "{UC3.1.5.c}\n[publicador]" as pub
+database "{UC3.2.2.d}\nRedis" as redis
+participant "{UC3.1.6.c}\n[gravador-historico]" as grav
+database "{UC3.1.6.d}\nPostgreSQL\nhistorico_estado" as pg
+participant "{UC4.3.2.c}\n[indicadores-registo]" as ind
+participant "{UC5.1.1.i}\nAPI GTFS-RT" as api
+
+loop timer a cada simmap.ciclo-ms (15 s)
+  motor -> motor : ciclo(cenário ativo): posição de cada veículo;\ncarimbar(): esquema, versao=1, idMensagem
+  motor ->> brutas : EstadoVeiculo v1\nchave = rede/veículo
+  brutas ->> gestorf : grupo gestor-fontes
+  gestorf -> gestorf : validar(esquema, versão, rede, viagem,\nposição, instante, origem); normalizar
+  gestorf -> gestorf : Idempotent Consumer (idMensagem)
+  gestorf ->> normalizadas : EstadoVeiculo v1\nchave = rede/veículo
+  normalizadas ->> calc : grupo calculador\n(partição k → réplica k)
+  calc -> calc : Idempotent Consumer;\nenriquecer(): atraso e previsões
+  calc ->> enriquecido : EstadoVeiculo v1 com previsões
+  par três grupos de consumidores independentes
+    enriquecido ->> pub : grupo publicador
+    pub -> redis : guardar() se instante ≥ último do veículo\n(HSET estado, previsoes; SET ciclo)
+  else
+    enriquecido ->> grav : grupo gravador
+    grav -> pg : INSERT historico_estado
+  else
+    enriquecido ->> ind : grupo indicadores
+    ind -> ind : registar na janela de 5 min
+  end
+end
+api -> redis : ler último estado (a cada pedido)
+note over motor, pub
+  Cada passo escreve no log simmap.rastreio a linha "id=<idMensagem> ...":
+  scripts/seguir_mensagem.sh junta-as e mostra o percurso (medido: 114 ms do motor ao Redis).
+end note
+@enduml

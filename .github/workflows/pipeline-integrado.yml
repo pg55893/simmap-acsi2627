@@ -1,0 +1,85 @@
+# Pipeline integrado (guião do M3, §6 e §7): levanta o pipeline com as réplicas do calculador e verifica,
+# com o Kafka e as rotas reais, o que os testes unitários não cobrem:
+#   - as 3 réplicas do calculador estão no mesmo grupo e cada uma ficou com partições (§6.3);
+#   - as mensagens inválidas vão para posicoes.rejeitadas em Rejeicao v1 (§6.4);
+#   - uma mensagem segue-se pelos logs, da fonte ao destino, pelo idMensagem (§6.6);
+#   - elasticidade: débito do calculador com 1 e 3 réplicas (§7);
+#   - recombinação: inserir e retirar um filtro só por configuração (§7).
+name: Pipeline integrado
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - pipeline/**
+      - docker-compose.yml
+      - scripts/**
+      - tests/elasticidade/**
+      - .github/workflows/pipeline-integrado.yml
+
+jobs:
+  integrado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # o teste de recombinação mostra o diff do commit que inseriu o filtro
+
+      - name: Levantar o pipeline (com 3 réplicas do calculador) e a API
+        run: docker compose up -d --build api pipeline calculador
+
+      - name: Esperar por veículos na API
+        run: |
+          for _ in $(seq 1 60); do
+            n=$(curl -fsS -H "X-API-Key: dev-key-simmap" http://localhost:8000/api/redes/guimabus/veiculos 2>/dev/null \
+                | grep -o '"veiculo"' | wc -l || true)
+            [ "${n:-0}" -gt 0 ] && { echo "$n veículos"; exit 0; }
+            sleep 5
+          done
+          echo "Sem veículos ao fim de 5 min"; exit 1
+
+      - name: Réplicas do calculador no mesmo grupo
+        run: |
+          docker compose ps calculador
+          saida=$(docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh \
+                    --bootstrap-server kafka:9092 --describe --group calculador)
+          echo "$saida"
+          membros=$(echo "$saida" | awk 'NR>1 && $1=="calculador" {print $7}' | sort -u | grep -vc '^-$' || true)
+          echo "Consumidores distintos com partições: $membros"
+          [ "$membros" -eq 3 ]
+
+      - name: Mensagens inválidas (M12, Rejeicao v1)
+        run: ./scripts/teste_mensagens_invalidas.sh
+
+      - name: Seguir uma mensagem pelo idMensagem
+        run: |
+          saida=$(./scripts/seguir_mensagem.sh)
+          echo "$saida"
+          echo "$saida" | grep -q "criada em motor-simulacao"
+          echo "$saida" | grep -q "validada em gestor-fontes"
+          echo "$saida" | grep -q "enriquecida em calculador-previsoes"
+          echo "$saida" | grep -q "publicada em Redis"
+
+      - name: Elasticidade (1 e 3 réplicas do calculador)
+        run: |
+          ./scripts/teste_elasticidade.sh --mensagens 20000 --saida evidencias/elasticidade
+          cat evidencias/elasticidade/resumo.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Recombinação (inserir e retirar o anonimizador)
+        run: |
+          ./scripts/teste_recombinacao.sh
+          mkdir -p evidencias && cp -r docs/evidencias/*-recombinacao evidencias/
+          cat docs/evidencias/*-recombinacao/resumo.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Guardar evidências
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-pipeline-integrado
+          path: evidencias/
+          if-no-files-found: ignore
+
+      - name: Logs em caso de falha
+        if: failure()
+        run: docker compose logs --tail 150 pipeline calculador api

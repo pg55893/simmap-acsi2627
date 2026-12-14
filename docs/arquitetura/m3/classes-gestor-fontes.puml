@@ -1,0 +1,50 @@
+@startuml classes-gestor-fontes
+' Componente {UC6.1.5.c} gestor de fontes de dados (rota gestor-fontes) e o canal de rejeitados.
+!include estilo.iuml
+title {UC6.1.5.c} Gestor de fontes — classes
+abstract class "RouteBuilder\n(Apache Camel)" as RB
+abstract class FiltroBase {
+  + {static} REJEITAR = "direct:rejeitar"
+  + {static} RASTREIO = "simmap.rastreio"
+  # filtro(topico, grupo, routeId) : RouteDefinition
+  # lerSemRepetidas(rota, routeId)
+  # semRepetidas(rota, routeId)
+}
+class GestorFontesRoute <<rota gestor-fontes>> {
+  + {static} ID = "gestor-fontes"
+  + configure()
+}
+class ValidadorPosicao <<serviço>> {
+  - rede : String
+  + validar(e : EstadoVeiculo) : EstadoVeiculo
+  + validar(e, agora : long) : EstadoVeiculo
+}
+class MensagemInvalidaException
+class GtfsRepositorio <<{UC1.1.5.d} rede>> {
+  + viagem(id) : Viagem
+  + dentroDaRede(lat, lon) : boolean
+}
+class RejeitadosRoute <<rota rejeitar>> {
+  + configure()
+  ~ {static} motivo(erro) : String
+  ~ {static} idMensagem(original) : String
+}
+class Rotas {
+  + {static} ativa(contexto, routeId) : boolean
+}
+class "MemoryIdempotentRepository\n(Camel)" as Idem
+
+RB <|-- FiltroBase
+FiltroBase <|-- GestorFontesRoute
+RB <|-- RejeitadosRoute
+GestorFontesRoute --> ValidadorPosicao
+ValidadorPosicao --> GtfsRepositorio
+ValidadorPosicao ..> MensagemInvalidaException : lança
+GestorFontesRoute ..> RejeitadosRoute : direct:rejeitar
+FiltroBase ..> Rotas
+FiltroBase ..> Idem : Idempotent Consumer
+RejeitadosRoute ..> Rejeicao : cria
+GestorFontesRoute ..> EstadoVeiculo
+class EstadoVeiculo <<mensagem>>
+class Rejeicao <<mensagem>>
+@enduml

@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Levantar o sistema
-        run: docker compose up -d --build api pipeline   # o validador espera até haver veículos no feed
+        run: docker compose up -d --build api pipeline calculador   # o validador espera até haver veículos no feed
       - name: Validar os feeds
         run: ./scripts/validar_gtfs_rt.sh "${{ github.event.inputs.amostras || '8' }}"
       - name: Resumo

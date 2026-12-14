@@ -1,0 +1,18 @@
+Issue #13 - Teste de mensagens invalidas
+A obter uma mensagem valida do simulador...
+Processed a total of 1 messages
+Identificador do teste: issue13-1797281627
+TESTE 1 - JSON malformado
+TESTE 2 - Posicao fora da rede
+TESTE 3 - Instante antigo
+A verificar as mensagens rejeitadas...
+CreateTime:1797281628286	motivo:Unexpected character ('j' (code 106)): was expecting double-quote to start field name	guimabus	{"esquema":"Rejeicao","versao":1,"componente":"gestor-fontes","motivo":"Unexpected character ('j' (code 106)): was expecting double-quote to start field name","instante":1797281628,"original":"{json invalido issue13-1797281627"}
+CreateTime:1797281629649	motivo:posição fora da área da rede	guimabus	{"esquema":"Rejeicao","versao":1,"idMensagem":"8364bd46-8a43-484a-a2db-8f738ff32de9","componente":"gestor-fontes","motivo":"posição fora da área da rede","instante":1797281629,"original":"{\"esquema\": \"EstadoVeiculo\", \"versao\": 1, \"idMensagem\": \"8364bd46-8a43-484a-a2db-8f738ff32de9\", \"rede\": \"guimabus\", \"veiculo\": \"issue13-1797281627-fora-rede\", \"viagem\": \"GUI12-1\", \"linha\": \"GUI1\", \"latitude\": 0.0, \"longitude\": 0.0, \"instante\": 1797281627, \"atraso\": 26, \"origem\": \"simulado\", \"progressoForma\": 33.612416144483284, \"previsoes\": []}"}
+CreateTime:1797281631000	motivo:instante fora da janela aceite	guimabus	{"esquema":"Rejeicao","versao":1,"idMensagem":"39606c5b-6556-4956-833d-f656129b472f","componente":"gestor-fontes","motivo":"instante fora da janela aceite","instante":1797281631,"original":"{\"esquema\": \"EstadoVeiculo\", \"versao\": 1, \"idMensagem\": \"39606c5b-6556-4956-833d-f656129b472f\", \"rede\": \"guimabus\", \"veiculo\": \"issue13-1797281627-antigo\", \"viagem\": \"GUI12-1\", \"linha\": \"GUI1\", \"latitude\": 41.448358, \"longitude\": -8.29796, \"instante\": 1797274427, \"atraso\": 26, \"origem\": \"simulado\", \"progressoForma\": 33.612416144483284, \"previsoes\": []}"}
+PASS - JSON malformado
+PASS - Posicao fora da rede
+PASS - Instante antigo
+PASS - Formato Rejeicao v1 (componente)
+PASS - Formato Rejeicao v1 (esquema)
+========================================
+RESULTADO: 5/5 verificações PASS

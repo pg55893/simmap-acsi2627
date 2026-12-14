@@ -14,7 +14,7 @@ REDE="${REDE:-guimabus}"
 
 echo "1/4 A arrancar o sistema, o Kafka UI e o feed de laboratório..."
 docker compose --profile ferramentas --profile testes up -d --build \
-  kafka kafka-init postgres redis pipeline api frontend gateway kafka-ui feed-teste >/dev/null
+  kafka kafka-init postgres redis pipeline calculador api frontend gateway kafka-ui feed-teste >/dev/null
 
 echo "2/4 À espera da API..."
 for _ in $(seq 1 60); do curl -fsS "$API/health" >/dev/null 2>&1 && break; sleep 2; done

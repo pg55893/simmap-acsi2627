@@ -1,0 +1,55 @@
+@startuml classes-indicadores
+' Componente {UC4.3.2.c} calculador de indicadores (rotas indicadores-registo, -publicar, -gravar).
+!include estilo.iuml
+title {UC4.3.2.c} Calculador de indicadores — classes
+abstract class FiltroBase
+class CalculadorIndicadoresRoute <<rotas indicadores-*>> {
+  + configure()
+}
+class CalculadorIndicadores <<serviço, com estado: janela>> {
+  - janelaS : int = 300
+  - pontualMinS : int = -60
+  - pontualMaxS : int = 300
+  - porRede : Map<rede, Deque<Observacao>>
+  + registar(e : EstadoVeiculo)
+  + redes() : Set<String>
+  + calcular(rede, agora) : Indicadores
+}
+class Observacao <<record>> {
+  linha : String
+  veiculo : String
+  atraso : int
+  instante : long
+}
+class Indicadores <<record>> {
+  rede : String
+  instante : long
+  janelaS : int
+  pontualMinS : int
+  pontualMaxS : int
+}
+class IndicadorLinha <<record>> {
+  linha : String
+  nomeCurto : String
+  cor : String
+  observacoes : int
+  veiculos : int
+  atrasoMedioS : double
+  pontualidadePct : double
+}
+class IndicadoresRepositorio <<Redis indicadores:{rede}; tabela indicador_linha>> {
+  + publicar(i : Indicadores)
+  + gravar(i : Indicadores)
+}
+FiltroBase <|-- CalculadorIndicadoresRoute
+CalculadorIndicadoresRoute --> CalculadorIndicadores
+CalculadorIndicadoresRoute --> IndicadoresRepositorio
+CalculadorIndicadores *-- "0..*" Observacao
+CalculadorIndicadores ..> Indicadores : cria
+Indicadores *-- "1" IndicadorLinha : global
+Indicadores *-- "0..*" IndicadorLinha : linhas
+note bottom of CalculadorIndicadores
+  Tem estado (a janela de 5 min): corre numa só instância,
+  com grupo de consumidores próprio (indicadores).
+end note
+@enduml
