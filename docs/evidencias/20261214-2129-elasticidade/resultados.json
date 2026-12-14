@@ -1,0 +1,60 @@
+[
+  {
+    "replicas": 1,
+    "mensagens": 60000,
+    "publicacao_s": 1.3,
+    "drenagem_s": 62.86,
+    "debito_msg_s": 954.5,
+    "capacidade_veiculos_por_ciclo_15s": 14317,
+    "mensagens_por_replica": {
+      "/172.20.0.11": 60120
+    },
+    "particoes": [
+      {
+        "particao": 0,
+        "consumidor": "consumer-calculador-1-79907810-d7f8-40e5-8811-657b459254d9",
+        "host": "/172.20.0.11"
+      },
+      {
+        "particao": 1,
+        "consumidor": "consumer-calculador-1-79907810-d7f8-40e5-8811-657b459254d9",
+        "host": "/172.20.0.11"
+      },
+      {
+        "particao": 2,
+        "consumidor": "consumer-calculador-1-79907810-d7f8-40e5-8811-657b459254d9",
+        "host": "/172.20.0.11"
+      }
+    ]
+  },
+  {
+    "replicas": 3,
+    "mensagens": 60000,
+    "publicacao_s": 1.39,
+    "drenagem_s": 41.64,
+    "debito_msg_s": 1440.9,
+    "capacidade_veiculos_por_ciclo_15s": 21613,
+    "mensagens_por_replica": {
+      "/172.20.0.13": 24412,
+      "/172.20.0.12": 24205,
+      "/172.20.0.11": 11473
+    },
+    "particoes": [
+      {
+        "particao": 1,
+        "consumidor": "consumer-calculador-1-749edf40-91cd-41a5-b898-34fa46651dbe",
+        "host": "/172.20.0.13"
+      },
+      {
+        "particao": 0,
+        "consumidor": "consumer-calculador-1-11438d6d-9967-4afc-91d0-b11e0cf30fe9",
+        "host": "/172.20.0.12"
+      },
+      {
+        "particao": 2,
+        "consumidor": "consumer-calculador-1-79907810-d7f8-40e5-8811-657b459254d9",
+        "host": "/172.20.0.11"
+      }
+    ]
+  }
+]

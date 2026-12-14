@@ -1,0 +1,8 @@
+commit d076bce
+Inserir o filtro anonimizador entre o gestor de fontes e o calculador (recombinação)
+
+
+ docker-compose.yml                                 |  3 +-
+ .../simmap/pipeline/routes/AnonimizadorRoute.java  | 51 ++++++++++++++++++++++
+ pipeline/src/main/resources/application.yml        |  5 +++
+ 3 files changed, 58 insertions(+), 1 deletion(-)
