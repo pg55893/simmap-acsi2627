@@ -9,14 +9,23 @@ Este é o acordo entre quem escreve e quem lê cada pipe ou chave. Quem o mudar 
 | `posicoes.brutas` | motor de simulação; conector do feed externo | gestor de fontes | EstadoVeiculo sem previsões |
 | `posicoes.normalizadas` | gestor de fontes | calculador de atrasos e previsões | EstadoVeiculo validado |
 | `estado.enriquecido` | calculador | publicador (grupo `publicador`); gravador (grupo `gravador`); calculador de indicadores (grupo `indicadores`) | EstadoVeiculo com previsões |
-| `posicoes.rejeitadas` | gestor de fontes | (consola de administração) | mensagem original + cabeçalho `motivo` |
+| `posicoes.rejeitadas` | qualquer filtro (Dead Letter Channel) | (consola do Kafka / Kafka UI) | `Rejeicao` v1 (abaixo) e cabeçalho `motivo` |
 
-Chave das mensagens: a rede (DC04, uma partição por rede). 3 partições, retenção 24 h.
+Os nomes dos tópicos estão em `pipeline/src/main/resources/application.yml` (`simmap.topicos.*`) e o tópico de entrada de cada filtro em `simmap.entradas.*` (por omissão, o pipe da tabela). 3 partições, retenção 24 h.
+
+**Chave das mensagens: `rede/veículo`** (DC04 revista no M3; no M2 era a rede). O Kafka só garante a ordem dentro de uma partição: com esta chave as posições de cada veículo chegam por ordem e as de veículos diferentes repartem-se pelas 3 partições, e portanto pelas réplicas do calculador (grupo `calculador`, 3 réplicas). Com a chave `rede` e uma só rede, todas as mensagens iam para a mesma partição e as réplicas não repartiam nada.
+
+**Repetidas.** Cada mensagem tem um `idMensagem` (UUID) atribuído na fonte e mantido ao longo do pipeline. Todos os filtros são idempotentes (Idempotent Consumer do Camel): um `idMensagem` já visto pela rota é ignorado e fica no log (`repetida, ignorada`). Cada rota recorda os últimos `simmap.idempotencia.tamanho` (10 000) ids, em memória.
+
+**Atrasadas ou fora de ordem.** O gestor de fontes rejeita posições com `instante` mais de 1 h no passado ou 10 min no futuro (motivo `instante fora da janela aceite`). O publicador descarta uma posição mais antiga do que a última publicada do mesmo veículo (log `fora de ordem, descartada`): o feed nunca recua. O gravador guarda-a (o histórico regista o que chegou).
 
 ## EstadoVeiculo (JSON, DC02)
 
 ```json
 {
+  "esquema": "EstadoVeiculo",
+  "versao": 1,
+  "idMensagem": "3f6b2c1e-8a47-4d2b-9c0e-5e1f7a9b2d40",
   "rede": "guimabus",
   "veiculo": "V001",
   "viagem": "GUI56-1",
@@ -32,6 +41,30 @@ Chave das mensagens: a rede (DC04, uma partição por rede). 3 partições, rete
 
 - `instante` e `chegadaPrevista` em epoch (segundos). `atraso` em segundos, positivo = atrasado.
 - `origem`: `simulado` ou `real`. O resto do pipeline não distingue as duas (RF30, RNF17).
+- `esquema`, `versao` e `idMensagem` são obrigatórios e atribuídos pela fonte (motor ou conector). O gestor de fontes rejeita um esquema ou uma versão que não conhece (`versão do esquema não suportada`).
+
+## Rejeicao (JSON, posicoes.rejeitadas)
+
+```json
+{
+  "esquema": "Rejeicao",
+  "versao": 1,
+  "idMensagem": "3f6b2c1e-8a47-4d2b-9c0e-5e1f7a9b2d40",
+  "componente": "gestor-fontes",
+  "motivo": "posição fora da área da rede",
+  "instante": 1797000003,
+  "original": "{\"esquema\":\"EstadoVeiculo\",\"versao\":1, ...}"
+}
+```
+
+- `original`: a mensagem tal como chegou ao filtro, sem alterações (também quando não é JSON válido).
+- `componente`: a rota que a rejeitou (`gestor-fontes`, `calculador-previsoes`, `publicador`, `gravador-historico`, `indicadores-registo`).
+- `idMensagem`: o da original, quando se conseguiu ler; ausente se a original não for JSON.
+- O gestor de fontes rejeita logo as inválidas; nos outros filtros, um erro inesperado (por exemplo, o Redis ou o PostgreSQL em baixo) é tentado mais 2 vezes, com 0,5 s de intervalo, e só depois vai para este canal.
+
+## Rastreio de uma mensagem
+
+Todas as rotas escrevem no logger `simmap.rastreio` uma linha com `id=<idMensagem>` (nível em `SIMMAP_LOG_RASTREIO`, por omissão `INFO`). `./scripts/seguir_mensagem.sh [<idMensagem>]` junta as linhas do pipeline e das réplicas do calculador e mostra o percurso: `criada em motor-simulacao` → `validada em gestor-fontes` → `enriquecida em calculador-previsoes` (com a réplica no prefixo, `calculador-2`) → `publicada em Redis`.
 
 ## Redis (último estado, DC03)
 
