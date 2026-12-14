@@ -1,0 +1,10 @@
+NAME                  IMAGE                   COMMAND                  SERVICE      CREATED              STATUS          PORTS
+simmap-calculador-1   simmap-pipeline:local   "java -jar /app/app.…"   calculador   About a minute ago   Up 41 seconds   8081/tcp
+simmap-calculador-2   simmap-pipeline:local   "java -jar /app/app.…"   calculador   About a minute ago   Up 41 seconds   8081/tcp
+simmap-calculador-3   simmap-pipeline:local   "java -jar /app/app.…"   calculador   About a minute ago   Up 41 seconds   8081/tcp
+
+GROUP           TOPIC                 PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                HOST            CLIENT-ID
+calculador      posicoes.normalizadas 2          9               9               0               consumer-calculador-1-eba5bfbc-c928-4f1d-a9c3-749278bdf29c /172.18.0.8     consumer-calculador-1
+calculador      posicoes.normalizadas 0          11              11              0               consumer-calculador-1-7249ff43-9196-41d8-bd6a-a234090ff1fb /172.18.0.7     consumer-calculador-1
+calculador      posicoes.normalizadas 1          10              10              0               consumer-calculador-1-b7a86431-de52-4705-900a-a5ec0cde1015 /172.18.0.9     consumer-calculador-1
+Consumidores distintos com partições: 3
