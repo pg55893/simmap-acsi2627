@@ -26,8 +26,9 @@ print(json.loads(os.environ["BASE"])["rede"])
 export TESTE_ID="issue13-$(date +%s)"
 
 FORA_REDE=$(python3 -c '
-import json, os, time
+import json, os, time, uuid
 d = json.loads(os.environ["BASE"])
+d["idMensagem"] = str(uuid.uuid4())
 d["veiculo"] = os.environ["TESTE_ID"] + "-fora-rede"
 d["latitude"] = 0.0
 d["longitude"] = 0.0
@@ -36,8 +37,9 @@ print(json.dumps(d))
 ')
 
 INSTANTE_ANTIGO=$(python3 -c '
-import json, os, time
+import json, os, time, uuid
 d = json.loads(os.environ["BASE"])
+d["idMensagem"] = str(uuid.uuid4())
 d["veiculo"] = os.environ["TESTE_ID"] + "-antigo"
 d["instante"] = int(time.time()) - 7200
 print(json.dumps(d))
@@ -108,11 +110,13 @@ verificar() {
 verificar "{json invalido" "Unexpected character" "JSON malformado"
 verificar "$TESTE_ID-fora-rede" "posição fora da área da rede" "Posicao fora da rede"
 verificar "$TESTE_ID-antigo" "instante fora da janela aceite" "Instante antigo"
+verificar "$TESTE_ID-fora-rede" '"componente":"gestor-fontes"' "Formato Rejeicao v1 (componente)"
+verificar "$TESTE_ID-fora-rede" '"esquema":"Rejeicao"' "Formato Rejeicao v1 (esquema)"
 
 echo "========================================"
 
 if [ "$FALHAS" -eq 0 ]; then
-    echo "RESULTADO: 3/3 testes PASS"
+    echo "RESULTADO: 5/5 verificações PASS"
 else
     echo "RESULTADO: $FALHAS testes FAIL"
     exit 1

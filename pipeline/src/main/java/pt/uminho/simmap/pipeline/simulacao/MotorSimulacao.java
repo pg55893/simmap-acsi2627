@@ -154,6 +154,6 @@ public class MotorSimulacao {
         e.setAtraso(v.atraso);
         e.setOrigem("simulado");
         e.setProgressoForma(v.posicao);
-        return e;
+        return e.carimbar();
     }
 }

@@ -14,6 +14,9 @@ import org.junit.jupiter.api.Test;
 
 import pt.uminho.simmap.pipeline.model.EstadoVeiculo;
 import pt.uminho.simmap.pipeline.routes.GestorFontesRoute;
+import pt.uminho.simmap.pipeline.routes.RejeitadosRoute;
+import pt.uminho.simmap.pipeline.model.Rejeicao;
+import org.apache.camel.component.kafka.KafkaConstants;
 import pt.uminho.simmap.pipeline.servicos.ValidadorPosicao;
 import pt.uminho.simmap.pipeline.simulacao.GtfsRepositorio;
 import pt.uminho.simmap.pipeline.simulacao.MotorSimulacao;
@@ -42,21 +45,15 @@ class GestorFontesRouteTest {
         contexto = new DefaultCamelContext();
 
         contexto.addRoutes(new GestorFontesRoute(validador));
+        contexto.addRoutes(new RejeitadosRoute());
 
         AdviceWith.adviceWith(contexto, "gestor-fontes", rota -> {
-
             rota.replaceFromWith("direct:entrada");
-
-            rota.weaveByToUri(
-                    Topicos.kafka(Topicos.POSICOES_NORMALIZADAS))
-                    .replace()
-                    .to("mock:normalizadas");
-
-            rota.weaveByToUri(
-                    Topicos.kafka(Topicos.POSICOES_REJEITADAS))
-                    .replace()
-                    .to("mock:rejeitadas");
+            rota.weaveById("para-normalizadas").replace().to("mock:normalizadas");
         });
+
+        AdviceWith.adviceWith(contexto, "rejeitar", rota ->
+            rota.weaveById("para-rejeitadas").replace().to("mock:rejeitadas"));
 
         contexto.start();
 
@@ -124,14 +121,21 @@ class GestorFontesRouteTest {
         normalizadas().expectedMessageCount(0);
         rejeitadas().expectedMessageCount(1);
 
-        rejeitadas().expectedBodiesReceived(original);
-
         rejeitadas().expectedHeaderReceived(
                 "motivo", "posição fora da área da rede");
 
         produtor.sendBody("direct:entrada", original);
 
         MockEndpoint.assertIsSatisfied(contexto);
+
+        Rejeicao r = rejeicao(0);
+        assertEquals("Rejeicao", r.getEsquema());
+        assertEquals(1, r.getVersao());
+        assertEquals("gestor-fontes", r.getComponente());
+        assertEquals("posição fora da área da rede", r.getMotivo());
+        assertEquals(original, r.getOriginal());
+        assertEquals(estado.getIdMensagem(), r.getIdMensagem());
+        assertTrue(r.getInstante() > 0);
     }
 
     @Test
@@ -167,8 +171,6 @@ class GestorFontesRouteTest {
         normalizadas().expectedMessageCount(0);
         rejeitadas().expectedMessageCount(1);
 
-        rejeitadas().expectedBodiesReceived(original);
-
         produtor.sendBody("direct:entrada", original);
 
         MockEndpoint.assertIsSatisfied(contexto);
@@ -180,6 +182,8 @@ class GestorFontesRouteTest {
 
         assertNotNull(motivo);
         assertFalse(motivo.isBlank());
+        assertEquals(original, rejeicao(0).getOriginal());
+        assertNull(rejeicao(0).getIdMensagem());
     }
 
     @Test
@@ -223,5 +227,54 @@ class GestorFontesRouteTest {
                 JSON.writeValueAsString(estadoValido()));
 
         MockEndpoint.assertIsSatisfied(contexto);
+    }
+
+    @Test
+    void rejeitaVersaoDeEsquemaDesconhecida() throws Exception {
+
+        EstadoVeiculo estado = estadoValido();
+        estado.setVersao(2);
+
+        normalizadas().expectedMessageCount(0);
+        rejeitadas().expectedMessageCount(1);
+        rejeitadas().expectedHeaderReceived("motivo", "versão do esquema não suportada");
+
+        produtor.sendBody("direct:entrada", JSON.writeValueAsString(estado));
+
+        MockEndpoint.assertIsSatisfied(contexto);
+    }
+
+    @Test
+    void ignoraMensagemRepetida() throws Exception {
+
+        String mensagem = JSON.writeValueAsString(estadoValido());
+
+        normalizadas().expectedMessageCount(1);
+        rejeitadas().expectedMessageCount(0);
+
+        produtor.sendBody("direct:entrada", mensagem);
+        produtor.sendBody("direct:entrada", mensagem);
+
+        MockEndpoint.assertIsSatisfied(contexto);
+    }
+
+    @Test
+    void chaveKafkaEhRedeEVeiculo() throws Exception {
+
+        EstadoVeiculo estado = estadoValido();
+
+        normalizadas().expectedMessageCount(1);
+        normalizadas().expectedHeaderReceived(KafkaConstants.KEY,
+                estado.getRede() + "/" + estado.getVeiculo());
+
+        produtor.sendBody("direct:entrada", JSON.writeValueAsString(estado));
+
+        MockEndpoint.assertIsSatisfied(contexto);
+    }
+
+    private Rejeicao rejeicao(int i) throws Exception {
+        return JSON.readValue(
+                rejeitadas().getExchanges().get(i).getMessage().getBody(String.class),
+                Rejeicao.class);
     }
 }

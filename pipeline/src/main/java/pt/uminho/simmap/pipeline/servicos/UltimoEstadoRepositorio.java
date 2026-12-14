@@ -24,10 +24,21 @@ public class UltimoEstadoRepositorio {
         this.redis = redis;
     }
 
-    public void guardar(EstadoVeiculo e) throws JsonProcessingException {
+    /**
+     * Guarda o estado do veículo e as suas previsões. Devolve false, sem gravar nada, se já houver um
+     * estado mais recente do mesmo veículo (mensagem atrasada ou fora de ordem): o feed nunca recua.
+     */
+    public boolean guardar(EstadoVeiculo e) throws JsonProcessingException {
         String rede = e.getRede();
+        Object atual = redis.opsForHash().get("estado:" + rede, e.getVeiculo());
+        if (atual != null && json.readTree(atual.toString()).path("instante").asLong(0) > e.getInstante()) {
+            return false;
+        }
         redis.opsForHash().put("estado:" + rede, e.getVeiculo(), json.writeValueAsString(e));
-        redis.opsForValue().set("ciclo:" + rede, Long.toString(e.getInstante()));
+        String ciclo = redis.opsForValue().get("ciclo:" + rede);
+        if (ciclo == null || Long.parseLong(ciclo) < e.getInstante()) {
+            redis.opsForValue().set("ciclo:" + rede, Long.toString(e.getInstante()));
+        }
         for (Previsao p : e.getPrevisoes()) {
             Map<String, Object> v = new LinkedHashMap<>();
             v.put("veiculo", e.getVeiculo());
@@ -38,5 +49,6 @@ public class UltimoEstadoRepositorio {
             v.put("instante", e.getInstante());
             redis.opsForHash().put("previsoes:" + rede + ":" + p.getParagem(), e.getVeiculo(), json.writeValueAsString(v));
         }
+        return true;
     }
 }

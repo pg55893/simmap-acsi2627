@@ -3,6 +3,7 @@ package pt.uminho.simmap.pipeline.routes;
 import org.apache.camel.builder.RouteBuilder;
 import org.apache.camel.model.dataformat.JsonLibrary;
 import org.springframework.stereotype.Component;
+import pt.uminho.simmap.pipeline.Rotas;
 import pt.uminho.simmap.pipeline.Topicos;
 import pt.uminho.simmap.pipeline.indicadores.CalculadorIndicadores;
 import pt.uminho.simmap.pipeline.indicadores.IndicadoresRepositorio;
@@ -14,7 +15,7 @@ import pt.uminho.simmap.pipeline.model.EstadoVeiculo;
  * a cada simmap.indicadores.publicar-ms e grava uma fotografia em PostgreSQL a cada gravar-ms.
  */
 @Component
-public class CalculadorIndicadoresRoute extends RouteBuilder {
+public class CalculadorIndicadoresRoute extends FiltroBase {
 
     private final CalculadorIndicadores calculador;
     private final IndicadoresRepositorio repositorio;
@@ -26,13 +27,13 @@ public class CalculadorIndicadoresRoute extends RouteBuilder {
 
     @Override
     public void configure() {
-        from(Topicos.kafka(Topicos.ESTADO_ENRIQUECIDO) + "?groupId=indicadores")
-                .routeId("indicadores-registo")
-                .unmarshal().json(JsonLibrary.Jackson, EstadoVeiculo.class)
+        lerSemRepetidas(filtro(Topicos.ENTRADA_INDICADORES, "indicadores", "indicadores-registo"),
+                        "indicadores-registo")
                 .process(ex -> calculador.registar(ex.getIn().getBody(EstadoVeiculo.class)));
 
         from("timer:indicadores-publicar?period={{simmap.indicadores.publicar-ms}}&delay=5000")
                 .routeId("indicadores-publicar")
+                .autoStartup(Rotas.ativa(getContext(), "indicadores-publicar"))
                 .process(ex -> {
                     long agora = System.currentTimeMillis() / 1000;
                     for (String rede : calculador.redes()) {
@@ -42,6 +43,7 @@ public class CalculadorIndicadoresRoute extends RouteBuilder {
 
         from("timer:indicadores-gravar?period={{simmap.indicadores.gravar-ms}}&delay={{simmap.indicadores.gravar-ms}}")
                 .routeId("indicadores-gravar")
+                .autoStartup(Rotas.ativa(getContext(), "indicadores-gravar"))
                 .process(ex -> {
                     long agora = System.currentTimeMillis() / 1000;
                     for (String rede : calculador.redes()) {

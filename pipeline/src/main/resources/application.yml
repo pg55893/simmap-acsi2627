@@ -25,6 +25,12 @@ camel:
       session-timeout-ms: ${KAFKA_SESSION_TIMEOUT_MS:10000}
       heartbeat-interval-ms: ${KAFKA_HEARTBEAT_INTERVAL_MS:3000}
 
+logging:
+  level:
+    # Log de rastreio: uma linha por mensagem e por filtro, com o idMensagem (scripts/seguir_mensagem.sh).
+    # Em ensaios longos de carga pode baixar-se para WARN (só rejeições).
+    simmap.rastreio: ${SIMMAP_LOG_RASTREIO:INFO}
+
 management:
   endpoints:
     web:
@@ -32,6 +38,28 @@ management:
         include: health,info,metrics
 
 simmap:
+  # Pipes (tópicos Kafka, DC01). Os nomes mudam-se aqui ou por variável de ambiente, sem tocar no código.
+  topicos:
+    posicoes-brutas: ${SIMMAP_TOPICO_BRUTAS:posicoes.brutas}
+    posicoes-normalizadas: ${SIMMAP_TOPICO_NORMALIZADAS:posicoes.normalizadas}
+    estado-enriquecido: ${SIMMAP_TOPICO_ENRIQUECIDO:estado.enriquecido}
+    posicoes-rejeitadas: ${SIMMAP_TOPICO_REJEITADAS:posicoes.rejeitadas}
+  # Tópico de entrada de cada filtro. Por omissão é o pipe do M2; apontar para outro tópico insere um
+  # filtro novo entre dois existentes sem alterar nenhum deles (teste de recombinação).
+  entradas:
+    gestor-fontes: ${SIMMAP_ENTRADA_GESTOR:${simmap.topicos.posicoes-brutas}}
+    calculador: ${SIMMAP_ENTRADA_CALCULADOR:${simmap.topicos.posicoes-normalizadas}}
+    publicador: ${SIMMAP_ENTRADA_PUBLICADOR:${simmap.topicos.estado-enriquecido}}
+    gravador: ${SIMMAP_ENTRADA_GRAVADOR:${simmap.topicos.estado-enriquecido}}
+    indicadores: ${SIMMAP_ENTRADA_INDICADORES:${simmap.topicos.estado-enriquecido}}
+  # Rotas que arrancam nesta instância (ids separados por vírgulas, * como coringa). O serviço pipeline
+  # exclui o calculador, que corre em réplicas próprias (serviço calculador do docker-compose).
+  rotas:
+    incluir: ${SIMMAP_ROTAS_INCLUIR:*}
+    excluir: ${SIMMAP_ROTAS_EXCLUIR:}
+  # Idempotent Consumer: quantos idMensagem cada filtro recorda (os mais recentes).
+  idempotencia:
+    tamanho: ${SIMMAP_IDEMPOTENCIA_TAMANHO:10000}
   rede: ${SIMMAP_REDE:guimabus}
   gtfs-dir: ${GTFS_DIR:../data/gtfs}
   # RNF13: alvo de 300 veículos com ciclo de 15 s. Começar com 30 e subir no teste de carga.

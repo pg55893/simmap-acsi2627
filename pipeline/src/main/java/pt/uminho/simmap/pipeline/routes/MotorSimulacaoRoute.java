@@ -1,9 +1,11 @@
 package pt.uminho.simmap.pipeline.routes;
 
+import org.apache.camel.LoggingLevel;
 import org.apache.camel.builder.RouteBuilder;
 import org.apache.camel.component.kafka.KafkaConstants;
 import org.apache.camel.model.dataformat.JsonLibrary;
 import org.springframework.stereotype.Component;
+import pt.uminho.simmap.pipeline.Rotas;
 import pt.uminho.simmap.pipeline.Topicos;
 import pt.uminho.simmap.pipeline.model.EstadoVeiculo;
 import pt.uminho.simmap.pipeline.servicos.FonteAtiva;
@@ -32,16 +34,18 @@ public class MotorSimulacaoRoute extends RouteBuilder {
     public void configure() {
         from("timer:motor-simulacao?period={{simmap.ciclo-ms}}&delay=2000")
                 .routeId("motor-simulacao")
+                .autoStartup(Rotas.ativa(getContext(), "motor-simulacao"))
                 .filter(ex -> !fontes.real(motor.rede()))
                     .process(ex -> ex.getIn().setBody(motor.ciclo(cenarios.ativo(motor.rede()))))
                     .split(body())
-                        .process(ex -> ex.getIn().setHeader(KafkaConstants.KEY,
-                                ex.getIn().getBody(EstadoVeiculo.class).getRede()))
+                        .setHeader(KafkaConstants.KEY, simple("${body.chave()}"))
+                        .log(LoggingLevel.INFO, FiltroBase.RASTREIO,
+                                "id=${body.idMensagem} veiculo=${body.veiculo} criada em motor-simulacao -> posicoes.brutas")
                         .marshal().json(JsonLibrary.Jackson)
                         .convertBodyTo(String.class)
                         .to(Topicos.kafka(Topicos.POSICOES_BRUTAS))
                     .end()
-                    .log("ciclo de simulação publicado em " + Topicos.POSICOES_BRUTAS)
+                    .log("ciclo de simulação publicado em posicoes.brutas")
                 .end();
     }
 }
