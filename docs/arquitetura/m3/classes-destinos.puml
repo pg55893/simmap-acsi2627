@@ -1,0 +1,24 @@
+@startuml classes-destinos
+' Componentes {UC3.1.5.c} publicador e {UC3.1.6.c} gravador de histórico (filtros de destino, lógica simples).
+!include estilo.iuml
+title {UC3.1.5.c} Publicador e {UC3.1.6.c} Gravador — classes
+abstract class FiltroBase
+class PublicadorRoute <<rota publicador>>
+class GravadorRoute <<rota gravador-historico>>
+class UltimoEstadoRepositorio <<{UC3.2.2.d} último estado, Redis>> {
+  + guardar(e : EstadoVeiculo) : boolean  // false se fora de ordem
+}
+class HistoricoRepositorio <<{UC3.1.6.d} histórico, PostgreSQL>> {
+  + inserir(e : EstadoVeiculo)
+}
+FiltroBase <|-- PublicadorRoute
+FiltroBase <|-- GravadorRoute
+PublicadorRoute --> UltimoEstadoRepositorio
+GravadorRoute --> HistoricoRepositorio
+note bottom of UltimoEstadoRepositorio
+  Único que escreve estado:*, ciclo:* e previsoes:* (a API só lê).
+end note
+note bottom of HistoricoRepositorio
+  Único que escreve historico_estado (a API só lê, RF27).
+end note
+@enduml

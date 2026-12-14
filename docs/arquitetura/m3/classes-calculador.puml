@@ -1,0 +1,41 @@
+@startuml classes-calculador
+' Componente {UC3.1.4.c} calculador de atrasos e previsões (rota calculador-previsoes, 3 réplicas).
+!include estilo.iuml
+title {UC3.1.4.c} Calculador de atrasos e previsões — classes
+abstract class FiltroBase
+class CalculadorRoute <<rota calculador-previsoes>> {
+  + {static} ID = "calculador-previsoes"
+  + configure()
+}
+class CalculadorPrevisoes <<serviço, sem estado entre mensagens>> {
+  - quantas : int = 3
+  - cache : Map<forma, List<ParagemNaForma>>
+  + enriquecer(e : EstadoVeiculo) : EstadoVeiculo
+}
+class ParagemNaForma <<record>> {
+  passagem : PassagemParagem
+  progresso : double
+}
+class Projecao <<record>> {
+  progresso : double
+  erro : double
+}
+class GtfsRepositorio <<{UC1.1.5.d} rede>> {
+  + viagem(id) : Viagem
+  + forma(id) : List<double[]>
+  + horario(viagem) : List<PassagemParagem>
+}
+class EstadoVeiculo <<mensagem>>
+class Previsao <<mensagem>>
+FiltroBase <|-- CalculadorRoute
+CalculadorRoute --> CalculadorPrevisoes
+CalculadorPrevisoes --> GtfsRepositorio
+CalculadorPrevisoes *-- ParagemNaForma : cache (só leitura do GTFS)
+CalculadorPrevisoes ..> Projecao : posição no traçado
+CalculadorPrevisoes ..> EstadoVeiculo : acrescenta atraso
+CalculadorPrevisoes ..> Previsao : cria
+note bottom of CalculadorPrevisoes
+  Sem estado entre mensagens (a cache só guarda dados do GTFS):
+  por isso corre em réplicas do mesmo grupo de consumidores.
+end note
+@enduml

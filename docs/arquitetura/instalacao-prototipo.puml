@@ -31,10 +31,13 @@ node "Computador com Docker Engine" as host <<device>> {
     node "frontend\nnginx 1.27 · React + Leaflet\n:8080" as frontend <<container>>
     node "api\nPython 3.12 · FastAPI\n:8000" as api <<container>>
     node "pipeline\nJava 21 · Spring Boot · Apache Camel\n:8081 (saúde)" as pipeline <<container>> {
-      artifact "motor-simulacao\nconector-feed-externo\ngestor-fontes\ncalculador-previsoes\npublicador\ngravador-historico\nindicadores-*" as rotas <<rotas Camel>>
+      artifact "motor-simulacao\nconector-feed-externo\ngestor-fontes\npublicador\ngravador-historico\nindicadores-*\nrejeitar" as rotas <<rotas Camel>>
+    }
+    node "calculador ×3 réplicas\n(mesma imagem, só calculador-previsoes)\ngrupo calculador · 1 partição cada" as calc <<container>> {
+      artifact "calculador-previsoes\nrejeitar" as rotascalc <<rotas Camel>>
     }
     node "kafka\nApache Kafka 3.8 · KRaft\n:29092" as kafka <<container>> {
-      artifact "posicoes.brutas\nposicoes.normalizadas\nestado.enriquecido\nposicoes.rejeitadas" as topicos <<tópicos>>
+      artifact "posicoes.brutas\nposicoes.normalizadas\nestado.enriquecido\nposicoes.rejeitadas\n(3 partições · chave rede/veículo)" as topicos <<tópicos>>
     }
     node "kafka-init\n(cria os tópicos e termina)" as init <<container>>
     node "redis\nRedis 7.4\n:6379" as redis <<container>>
@@ -54,6 +57,8 @@ pipeline --> kafka : Kafka\n(produz e consome)
 pipeline --> redis : RESP
 pipeline --> postgres : JDBC
 pipeline ..> gtfs : leitura
+calc --> kafka : Kafka\n(consome normalizadas,\nproduz enriquecido)
+calc ..> gtfs : leitura
 init ..> kafka : cria tópicos
 postgres ..> vol
 gateway ..> volcaddy

@@ -1,0 +1,45 @@
+@startuml seq-falha-rejeicao
+' Cenário de falha no protótipo: (a) mensagem inválida desviada pelo gestor de fontes (M12) e
+' (b) falha de um repositório num filtro a jusante (Dead Letter Channel). Nenhuma mensagem se perde
+' em silêncio e o ciclo continua para as restantes. O cenário de falha da fonte externa (circuit
+' breaker, C3) está em ../processo/c3-fonte-real.puml.
+!include estilo.iuml
+hide footbox
+title SimMAP — falha: mensagem inválida e repositório indisponível
+autonumber
+participant "{UC3.1.3.c} [motor-simulacao]\nou fonte externa" as fonte
+queue "posicoes.brutas" as brutas
+participant "{UC6.1.5.c}\n[gestor-fontes]" as gestorf
+participant "[rejeitar]\nDead Letter Channel" as rej
+queue "posicoes.rejeitadas" as rejeitadas
+queue "posicoes.normalizadas" as normalizadas
+participant "{UC3.1.4.c}\n[calculador-previsoes]" as calc
+queue "estado.enriquecido" as enriquecido
+participant "{UC3.1.5.c}\n[publicador]" as pub
+database "{UC3.2.2.d}\nRedis" as redis
+
+group (a) mensagem inválida (ex.: posição fora da área da rede)
+  fonte ->> brutas : EstadoVeiculo v1 (idMensagem m1)
+  brutas ->> gestorf : grupo gestor-fontes
+  gestorf -> gestorf : validar() lança MensagemInvalidaException
+  gestorf -> rej : original + exceção + componente=gestor-fontes
+  rej ->> rejeitadas : Rejeicao v1 {idMensagem m1, componente,\nmotivo, instante, original}; cabeçalho motivo
+  note right of gestorf : a mensagem seguinte (m2) é\nprocessada normalmente
+  fonte ->> brutas : EstadoVeiculo v1 (m2)
+  brutas ->> gestorf
+  gestorf ->> normalizadas : m2 válida
+end
+
+group (b) Redis indisponível no publicador
+  normalizadas ->> calc
+  calc ->> enriquecido : m2 enriquecida
+  enriquecido ->> pub : grupo publicador
+  loop até 3 tentativas, 0,5 s entre elas
+    pub -> redis : guardar(m2)
+    redis --> pub : erro de ligação
+  end
+  pub -> rej : original (useOriginalMessage) + exceção
+  rej ->> rejeitadas : Rejeicao v1 {componente=publicador,\nmotivo="…", original}
+  note right of pub : o offset avança: a mensagem não\nbloqueia a partição e não se perde
+end
+@enduml

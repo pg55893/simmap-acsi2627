@@ -1,0 +1,68 @@
+@startuml componentes-prototipo
+' Vista de desenvolvimento do protótipo (guião M3 §5.1). Componentes do pipeline com as interfaces
+' fornecidas (círculo) e requeridas (semicírculo). Os tópicos Kafka são os conectores entre filtros
+' (setas «topic»). Identificadores do 4SRS entre chavetas; rota Camel entre parênteses retos.
+!include estilo.iuml
+skinparam componentStyle uml2
+skinparam nodesep 45
+skinparam ranksep 60
+title SimMAP — componentes do protótipo (M3)
+
+cloud "Feed do operador\n(GTFS-Realtime)" as feed
+interface "IFeedExterno" as iFeed
+feed -- iFeed
+
+package "pipeline · Java 21 · Apache Camel 4.8" {
+  component "{UC3.1.3.c} Motor de simulação\n[motor-simulacao]" as motor
+  component "{UC6.1.3.i} Conector de feed externo\n[conector-feed-externo]" as conector
+  component "{UC6.1.5.c} Gestor de fontes\n[gestor-fontes]" as gestor
+  component "{UC3.1.4.c} Calculador de atrasos\ne previsões [calculador-previsoes]\n3 réplicas" as calc
+  component "{UC3.1.5.c} Publicador\n[publicador]" as pub
+  component "{UC3.1.6.c} Gravador de histórico\n[gravador-historico]" as grav
+  component "{UC4.3.2.c} Calculador de indicadores\n[indicadores-registo/-publicar/-gravar]" as ind
+  component "Canal de rejeitados (M12)\n[rejeitar]" as rej
+}
+
+conector -( iFeed
+queue "posicoes.rejeitadas" as rejeitadas
+
+motor -down-> gestor : «topic» posicoes.brutas\nEstadoVeiculo v1
+conector -down-> gestor : «topic» posicoes.brutas\nEstadoVeiculo v1
+gestor -down-> calc : «topic» posicoes.normalizadas\nEstadoVeiculo v1
+calc -down-> pub : «topic» estado.enriquecido
+calc -down-> grav : «topic» estado.enriquecido
+calc -down-> ind : «topic» estado.enriquecido
+gestor -right-> rej : inválidas
+rej -right-> rejeitadas : «topic» posicoes.rejeitadas\nRejeicao v1
+
+interface "IUltimoEstado" as iEstado
+interface "IHistorico" as iHist
+interface "ICenarioAtivo" as iCen
+interface "IFonteAtiva" as iFonte
+interface "IApi (GTFS-RT, REST)" as iApi
+
+database "{UC3.2.2.d} último estado\nRedis" as redis
+database "PostgreSQL + PostGIS\n{UC3.1.6.d} {UC2.1.5.d} {UC1.1.5.d}" as pg
+component "API · Python 3.12 · FastAPI\n{UC5.1.1.i} {UC5.2.1.i} {UC5.2.3.c}\n{UC2.1.5.c} {UC6.1.5.c} (gestão)" as api
+component "App de demonstração e consola\nReact 18 · Leaflet" as app
+
+redis -up- iEstado
+pg -up- iHist
+pg -up- iCen
+redis -up- iFonte
+pub -( iEstado
+grav -( iHist
+ind -( iHist
+motor -( iCen
+motor -( iFonte
+conector -( iFonte
+api -( iEstado
+api -up- iApi
+app -( iApi
+note bottom of rej
+  Dead Letter Channel: em erro, o calculador,
+  o publicador, o gravador e os indicadores
+  também enviam a mensagem original para
+  [rejeitar] (3 tentativas antes).
+end note
+@enduml

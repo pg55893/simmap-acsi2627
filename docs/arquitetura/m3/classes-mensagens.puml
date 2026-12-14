@@ -1,0 +1,52 @@
+@startuml classes-mensagens
+' Modelo de mensagens (catálogo do M3): os tipos que circulam nos pipes e a sua versão.
+!include estilo.iuml
+hide empty methods
+title SimMAP — modelo de mensagens (catálogo, versão 1)
+
+class EstadoVeiculo <<mensagem v1>> {
+  + esquema : String = "EstadoVeiculo" {obrigatório}
+  + versao : int = 1 {obrigatório}
+  + idMensagem : UUID {obrigatório, único}
+  + rede : String {obrigatório}
+  + veiculo : String {obrigatório}
+  + viagem : String {obrigatório, trip_id GTFS}
+  + linha : String {route_id; preenchida se faltar}
+  + latitude : double {graus WGS84, 6 casas}
+  + longitude : double {graus WGS84, 6 casas}
+  + instante : long {epoch, s}
+  + atraso : int {s, positivo = atrasado}
+  + origem : "simulado" | "real" {obrigatório}
+  + progressoForma : double [0..1] {índice fracionário no traçado}
+  --
+  + carimbar() : EstadoVeiculo
+  + chave() : String  // rede/veículo
+}
+
+class Previsao <<parte da mensagem>> {
+  + paragem : String {stop_id GTFS}
+  + sequencia : int
+  + chegadaPrevista : long {epoch, s}
+}
+
+class Rejeicao <<mensagem v1>> {
+  + esquema : String = "Rejeicao"
+  + versao : int = 1
+  + idMensagem : UUID [0..1] {da original, se legível}
+  + componente : String {rota que rejeitou}
+  + motivo : String
+  + instante : long {epoch, s}
+  + original : String {mensagem sem alterações}
+}
+
+EstadoVeiculo "1" *-- "0..*" Previsao : previsoes\n(só em estado.enriquecido)
+Rejeicao ..> EstadoVeiculo : original (texto)
+
+note right of EstadoVeiculo
+  Pipes (tópicos Kafka, chave rede/veículo, 3 partições, 24 h):
+  posicoes.brutas       → EstadoVeiculo sem previsões
+  posicoes.normalizadas → EstadoVeiculo validado
+  estado.enriquecido    → EstadoVeiculo com atraso e previsões
+  posicoes.rejeitadas   → Rejeicao
+end note
+@enduml
